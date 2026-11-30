@@ -443,7 +443,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t('header.searchPlaceholder', "Qidiruv...")}
-                  className="w-full h-10 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 pl-3.5 pr-7 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:border-slate-900 dark:focus:border-white transition-all outline-none font-medium box-border shadow-2xs [&::-webkit-search-cancel-button]:hidden"
+                  className="w-full h-10 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 pl-3.5 pr-7 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:border-brand-500 dark:focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 transition-all outline-none font-medium box-border shadow-2xs [&::-webkit-search-cancel-button]:hidden"
                   autoComplete="off"
                 />
                 {searchQuery && (
@@ -692,7 +692,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
 
       {/* Mobile Slide-over Drawer Modal */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[100] md:hidden flex" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-[130] md:hidden flex" role="dialog" aria-modal="true">
           {/* Backdrop blur overlay */}
           <div
             className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300"
@@ -727,14 +727,14 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
               <Link
                 to="/admin"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-bold text-xs shadow-md border border-slate-900 dark:border-white active:scale-98 transition-all group"
+                className="w-full flex items-center justify-between p-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-rose-600 text-white font-bold text-xs shadow-md shadow-brand-500/20 border border-brand-400/50 active:scale-98 transition-all group"
               >
                 <span className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 dark:bg-emerald-600 animate-pulse" />
-                  <ShieldCheck className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
+                  <ShieldCheck className="w-4 h-4 text-white" />
                   <span>Admin Panel (Demo)</span>
                 </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-emerald-500/20 dark:bg-emerald-100 text-emerald-300 dark:text-emerald-800">
+                <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-white/20 text-white">
                   Kirish →
                 </span>
               </Link>
@@ -943,7 +943,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
               </div>
 
               {/* Contact & Store Info */}
-              <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5 pb-6">
+              <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5 pb-10">
                 <a
                   href="tel:+998900000000"
                   className="flex items-center gap-2.5 text-xs font-bold text-slate-900 dark:text-white"

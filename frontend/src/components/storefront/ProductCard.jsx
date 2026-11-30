@@ -146,7 +146,7 @@ export default function ProductCard({ product }) {
 
         {/* Rasmlar soni nishoni - joriy rasm indeksini ko'rsatadi (masalan: 📷 1 / 7) */}
         {hasMultipleImages && (
-          <span className="absolute bottom-2.5 left-2.5 z-10 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/75 backdrop-blur-xs text-white shadow-xs pointer-events-none flex items-center gap-1 transition-all">
+          <span className="absolute bottom-2 left-2 sm:bottom-2.5 sm:left-2.5 z-10 px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-bold bg-black/75 backdrop-blur-xs text-white shadow-xs pointer-events-none flex items-center gap-1 transition-all">
             <span>📷</span> {activeImgIndex > 0 || isHovered ? `${activeImgIndex + 1} / ${images.length}` : `${images.length} ta rasm`}
           </span>
         )}
@@ -178,7 +178,7 @@ export default function ProductCard({ product }) {
         {/* Ko'p rasmli mahsulotlar uchun indikator chiziqchalar / nuqtalar */}
         {hasMultipleImages && (
           <div
-            className="absolute bottom-2.5 right-2.5 z-20 flex items-center gap-1 transition-opacity duration-300"
+            className="absolute bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 z-20 flex items-center gap-1 transition-opacity duration-300"
           >
             {images.slice(0, 7).map((_, idx) => (
               <button
@@ -190,15 +190,17 @@ export default function ProductCard({ product }) {
                   setActiveImgIndex(idx);
                 }}
                 className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx >= 5 ? 'hidden sm:inline-block ' : ''
+                }${
                   idx === activeImgIndex
-                    ? 'w-4 bg-white shadow-md'
+                    ? 'w-3.5 sm:w-4 bg-white shadow-md'
                     : 'w-1.5 bg-white/50 hover:bg-white/80 backdrop-blur-xs'
                 }`}
                 title={`Rasm ${idx + 1}`}
               />
             ))}
             {images.length > 7 && (
-              <span className="text-[9px] font-black text-white drop-shadow-sm ml-0.5">+{images.length - 7}</span>
+              <span className="hidden sm:inline text-[9px] font-black text-white drop-shadow-sm ml-0.5">+{images.length - 7}</span>
             )}
           </div>
         )}
@@ -287,16 +289,16 @@ export default function ProductCard({ product }) {
         <div className="mt-auto pt-1">
           {/* Eski narx (faqat chegirma bo'lsa) */}
           {product.oldPrice > product.price && (
-            <div className="text-[11px] text-slate-400 dark:text-slate-500 line-through leading-none mb-1 whitespace-nowrap">
+            <div className="text-[10px] sm:text-[11px] text-slate-400 dark:text-slate-500 line-through leading-none mb-1 break-words">
               {formatPrice(product.oldPrice)}
             </div>
           )}
 
-          {/* Asosiy narx - bitta qatorda, qalin */}
-          <div className="text-[14px] sm:text-[15px] font-black text-slate-950 dark:text-white leading-tight whitespace-nowrap">
+          {/* Asosiy narx - mobil ekranda ham sig'adigan aniq format */}
+          <div className="text-[13px] xs:text-[14px] sm:text-[15px] font-black text-slate-950 dark:text-white leading-tight break-words">
             {formatPrice(product.price)}
             {product.variants && product.variants.length > 0 && (
-              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 ml-1">dan</span>
+              <span className="text-[11px] sm:text-xs font-bold text-emerald-600 dark:text-emerald-400 ml-1">dan</span>
             )}
           </div>
         </div>

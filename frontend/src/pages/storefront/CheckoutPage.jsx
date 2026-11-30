@@ -238,11 +238,11 @@ export default function CheckoutPage() {
               </h2>
 
               {/* Segmented Mode Switcher: Qo'lda kiritish vs Yandex Maps */}
-              <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-xs font-bold self-start sm:self-auto">
+              <div className="w-full sm:w-auto grid grid-cols-1 xs:grid-cols-2 sm:inline-flex gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-xs font-bold self-start sm:self-auto">
                 <button
                   type="button"
                   onClick={() => setAddressMode('manual')}
-                  className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 rounded-lg flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                     addressMode === 'manual'
                       ? 'bg-white dark:bg-slate-900 text-brand-500 dark:text-brand-400 shadow-2xs font-extrabold'
                       : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
@@ -254,7 +254,7 @@ export default function CheckoutPage() {
                 <button
                   type="button"
                   onClick={() => setAddressMode('map')}
-                  className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 rounded-lg flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                     addressMode === 'map'
                       ? 'bg-brand-500 text-white shadow-2xs font-extrabold'
                       : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'

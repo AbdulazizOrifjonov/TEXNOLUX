@@ -415,8 +415,8 @@ export default function ProductDetailPage() {
                     onMouseEnter={() => setSelectedImage(i)}
                     className={`group relative w-16 sm:w-20 aspect-square rounded-xl border-2 p-0 bg-white dark:bg-slate-900 overflow-hidden shrink-0 transition-all duration-200 cursor-pointer hover:scale-105 hover:shadow-lg hover:z-10 ${
                       selectedImage === i
-                        ? 'border-slate-950 dark:border-white shadow-md ring-2 ring-slate-900/40 dark:ring-white/40 scale-102'
-                        : 'border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600'
+                        ? 'border-brand-500 shadow-md ring-2 ring-brand-500/35 scale-102'
+                        : 'border-slate-200 dark:border-slate-800 hover:border-brand-300 dark:hover:border-slate-600'
                     }`}
                     aria-label={`${t('detail.photo', 'Rasm')} ${i + 1}`}
                   >
@@ -456,7 +456,7 @@ export default function ProductDetailPage() {
           <div className="relative flex-1 w-full aspect-square rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs group select-none transition-shadow duration-300 hover:shadow-xl">
             {/* Discount Badge */}
             {product.discountPercent > 0 && (
-              <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded-lg text-xs font-black bg-red-600 text-white shadow-xs pointer-events-none">
+              <span className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-black bg-brand-500 text-white shadow-xs pointer-events-none">
                 -{product.discountPercent}%
               </span>
             )}
@@ -752,10 +752,10 @@ export default function ProductDetailPage() {
               </p>
             </div>
 
-            {/* UNIFIED ACTION BUTTONS ROW (All h-12, single-line, rounded-xl) */}
-            <div className="mt-6 flex flex-wrap sm:flex-nowrap items-center gap-3">
-              {/* Counter (Strict h-12) */}
-              <div className="h-12 flex items-center border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 px-2 shadow-2xs shrink-0">
+            {/* UNIFIED ACTION BUTTONS ROW (All h-11/h-12, clean phone wrapping) */}
+            <div className="mt-5 sm:mt-6 flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3">
+              {/* Counter */}
+              <div className="h-11 sm:h-12 flex items-center border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 px-1.5 sm:px-2 shadow-2xs shrink-0">
                 <button
                   type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -764,7 +764,7 @@ export default function ProductDetailPage() {
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <span className="w-9 text-center font-bold text-sm text-slate-900 dark:text-white select-none">
+                <span className="w-8 sm:w-9 text-center font-bold text-sm text-slate-900 dark:text-white select-none">
                   {quantity}
                 </span>
                 <button
@@ -777,30 +777,30 @@ export default function ProductDetailPage() {
                 </button>
               </div>
 
-              {/* Add to Cart Button (Strict h-12, whitespace-nowrap) */}
+              {/* Add to Cart Button */}
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className="h-12 flex-1 min-w-[170px] inline-flex items-center justify-center gap-2 px-6 rounded-xl bg-brand-500 hover:bg-brand-600 text-white active:scale-98 font-bold text-sm whitespace-nowrap transition-all shadow-md shadow-brand-500/20 cursor-pointer border border-brand-500"
+                className="h-11 sm:h-12 flex-1 min-w-[145px] sm:min-w-[170px] inline-flex items-center justify-center gap-2 px-4 sm:px-6 rounded-xl bg-brand-500 hover:bg-brand-600 text-white active:scale-98 font-bold text-xs sm:text-sm whitespace-nowrap transition-all shadow-md shadow-brand-500/20 cursor-pointer border border-brand-500"
               >
                 {inCart ? <Check className="w-4 h-4" /> : <ShoppingCart className="w-4 h-4" />}
                 <span>{inCart ? t('product.inCart', 'Savatda') : t('detail.addToCart', 'Savatchaga qo‘shish')}</span>
               </button>
 
-              {/* Buy Now Direct Button (Strict h-12, whitespace-nowrap) */}
+              {/* Buy Now Direct Button */}
               <button
                 type="button"
                 onClick={handleBuyNow}
-                className="h-12 px-6 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-98 text-slate-950 dark:text-white font-bold text-sm whitespace-nowrap transition-all cursor-pointer shadow-xs border border-slate-200 dark:border-slate-700 flex items-center justify-center"
+                className="h-11 sm:h-12 flex-1 sm:flex-initial px-4 sm:px-6 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-98 text-slate-950 dark:text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-all cursor-pointer shadow-xs border border-slate-200 dark:border-slate-700 flex items-center justify-center"
               >
                 {t('detail.buyNow', 'Bittalab xarid')}
               </button>
 
-              {/* Wishlist Button (Strict h-12 w-12) */}
+              {/* Wishlist Button */}
               <button
                 type="button"
                 onClick={() => toggleWishlist(product)}
-                className={`h-12 w-12 rounded-xl border border-slate-200 dark:border-slate-800 transition-all cursor-pointer shadow-2xs flex items-center justify-center shrink-0 ${
+                className={`h-11 w-11 sm:h-12 sm:w-12 rounded-xl border border-slate-200 dark:border-slate-800 transition-all cursor-pointer shadow-2xs flex items-center justify-center shrink-0 ${
                   isFavorite
                     ? 'text-red-500 fill-red-500 bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-900'
                     : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900'
@@ -810,11 +810,11 @@ export default function ProductDetailPage() {
                 <Heart className={`w-5 h-5 ${isFavorite ? 'fill-red-500 text-red-500' : ''}`} />
               </button>
 
-              {/* Compare Button (Strict h-12 w-12) */}
+              {/* Compare Button */}
               <button
                 type="button"
                 onClick={() => toggleCompare(product)}
-                className={`h-12 w-12 rounded-xl border border-slate-200 dark:border-slate-800 transition-all cursor-pointer shadow-2xs flex items-center justify-center shrink-0 ${
+                className={`h-11 w-11 sm:h-12 sm:w-12 rounded-xl border border-slate-200 dark:border-slate-800 transition-all cursor-pointer shadow-2xs flex items-center justify-center shrink-0 ${
                   isCompared
                     ? 'text-slate-950 dark:text-white bg-slate-100 dark:bg-slate-800 border-slate-400'
                     : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900'
@@ -826,17 +826,17 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Quick Guarantees */}
-            <div className="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 font-medium">
+            <div className="grid grid-cols-1 xs:grid-cols-3 gap-2.5 sm:gap-3 mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-slate-200 dark:border-slate-800 text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 font-medium">
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+                <Truck className="w-4 h-4 shrink-0 text-brand-500 dark:text-brand-400" />
                 <span>{t('detail.fastDelivery', 'Tezkor yetkazish')}</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+                <ShieldCheck className="w-4 h-4 shrink-0 text-brand-500 dark:text-brand-400" />
                 <span>{t('detail.officialWarranty', 'Rasmiy kafolat')}</span>
               </div>
               <div className="flex items-center gap-2">
-                <RotateCcw className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+                <RotateCcw className="w-4 h-4 shrink-0 text-brand-500 dark:text-brand-400" />
                 <span>{t('detail.returnDays', '14 kun qaytarish')}</span>
               </div>
             </div>

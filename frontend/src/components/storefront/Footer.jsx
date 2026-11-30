@@ -8,11 +8,11 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-slate-950 text-slate-400 pt-12 pb-8 border-t border-slate-800">
+    <footer className="bg-slate-950 text-slate-400 pt-10 sm:pt-12 pb-24 md:pb-8 border-t border-slate-800">
       <div className="mx-auto max-w-[1820px] px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pb-8 sm:pb-10">
           {/* Col 1: About & Contacts */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <div className="mb-3">
               <BrandLogo size="md" showTagline darkSurface />
             </div>

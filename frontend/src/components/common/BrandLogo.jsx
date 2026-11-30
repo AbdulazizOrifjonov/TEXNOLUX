@@ -5,7 +5,7 @@ export default function BrandLogo({ size = 'md', showTagline = false, darkSurfac
     size === 'lg'
       ? 'h-14 sm:h-16 max-w-[260px] sm:max-w-[300px]'
       : size === 'sm'
-      ? 'h-7 sm:h-8 max-w-[140px] sm:max-w-[160px]'
+      ? 'h-7 sm:h-8 max-w-[124px] xs:max-w-[144px] sm:max-w-[160px]'
       : 'h-8 sm:h-9 md:h-10 max-w-[155px] sm:max-w-[195px]';
 
   return (

@@ -114,8 +114,8 @@ export default function CartPage() {
                 </div>
 
                 {/* Quantity Counter + Subtotal + Remove */}
-                <div className="flex items-center justify-between sm:justify-end gap-5 w-full sm:w-auto border-t sm:border-t-0 border-slate-100 dark:border-slate-800/80 pt-3 sm:pt-0 shrink-0">
-                  <div className="flex items-center border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/80 p-0.5 shadow-2xs">
+                <div className="flex items-center justify-between sm:justify-end gap-2.5 sm:gap-5 w-full sm:w-auto border-t sm:border-t-0 border-slate-100 dark:border-slate-800/80 pt-3 sm:pt-0 shrink-0">
+                  <div className="flex items-center border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/80 p-0.5 shadow-2xs shrink-0">
                     <button
                       type="button"
                       onClick={() => updateQuantity(item._id, item.quantity - 1)}
@@ -124,7 +124,7 @@ export default function CartPage() {
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="w-9 text-center text-xs font-extrabold text-slate-900 dark:text-white select-none">
+                    <span className="w-8 sm:w-9 text-center text-xs font-extrabold text-slate-900 dark:text-white select-none">
                       {item.quantity}
                     </span>
                     <button
@@ -137,8 +137,8 @@ export default function CartPage() {
                     </button>
                   </div>
 
-                  <div className="text-right min-w-[110px]">
-                    <div className="text-sm sm:text-base font-black text-slate-950 dark:text-white tracking-tight">
+                  <div className="text-right min-w-[88px] sm:min-w-[110px]">
+                    <div className="text-xs sm:text-base font-black text-slate-950 dark:text-white tracking-tight break-words">
                       {formatPrice(item.price * item.quantity)}
                     </div>
                   </div>
@@ -189,11 +189,11 @@ export default function CartPage() {
                 placeholder="OSON2026"
                 value={couponCode}
                 onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                className="flex-1 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-brand-500 dark:focus:border-brand-400 transition-all"
+                className="flex-1 min-w-0 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-brand-500 dark:focus:border-brand-400 transition-all"
               />
               <button
                 type="submit"
-                className="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs"
+                className="shrink-0 px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs"
               >
                 {t('cart.couponApply', 'Qo‘llash')}
               </button>

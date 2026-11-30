@@ -213,7 +213,7 @@ export default function CategoryDrawer({ isOpen, onClose }) {
       {/* 2. Content Area */}
       <div className="flex-1 w-full max-w-[1920px] mx-auto flex overflow-hidden">
         {/* Left Categories List: Responsive, full width on mobile (< md), sidebar on desktop (md+) */}
-        <div className="w-full md:w-80 lg:w-96 shrink-0 border-r-0 md:border-r border-slate-200 dark:border-slate-800 overflow-y-auto p-3 sm:p-4 bg-slate-50/70 dark:bg-black/60 space-y-1.5 pb-10 md:pb-4 overscroll-contain">
+        <div className="w-full md:w-80 lg:w-96 shrink-0 border-r-0 md:border-r border-slate-200 dark:border-slate-800 overflow-y-auto p-3 sm:p-4 bg-slate-50/70 dark:bg-black/60 space-y-1.5 pb-16 md:pb-4 overscroll-contain">
           {/* Category Search Input */}
           <div className="relative mb-2 shrink-0">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />

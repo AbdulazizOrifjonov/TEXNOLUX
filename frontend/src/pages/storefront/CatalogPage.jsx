@@ -310,17 +310,17 @@ export default function CatalogPage() {
 
       {/* Mobile Filters Drawer */}
       {mobileFilterOpen && (
-        <div className="fixed inset-0 z-50 overflow-hidden lg:hidden">
+        <div className="fixed inset-0 z-[130] overflow-hidden lg:hidden">
           <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs" onClick={() => setMobileFilterOpen(false)} />
           <div className="fixed inset-y-0 right-0 max-w-full flex">
             <div className="w-screen max-w-md bg-white dark:bg-[#111827] shadow-xl flex flex-col">
               <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <span className="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                  <Filter className="w-4 h-4 text-slate-900 dark:text-white" /> {t('catalog.filters', 'Filterlar')}
+                  <Filter className="w-4 h-4 text-brand-500 dark:text-brand-400" /> {t('catalog.filters', 'Filterlar')}
                 </span>
                 <button
                   onClick={() => setMobileFilterOpen(false)}
-                  className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                  className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -341,7 +341,7 @@ export default function CatalogPage() {
                       }}
                       className={`w-full text-left text-xs font-semibold py-2 px-3 rounded-xl transition-colors ${
                         !selectedCategory
-                          ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-bold'
+                          ? 'bg-brand-500 text-white font-bold shadow-xs'
                           : 'text-slate-700 dark:text-slate-300'
                       }`}
                     >
@@ -424,7 +424,7 @@ export default function CatalogPage() {
                 </div>
               </div>
 
-              <div className="p-6 border-t border-slate-200 dark:border-slate-800 flex gap-3">
+              <div className="px-6 pt-4 pb-8 border-t border-slate-200 dark:border-slate-800 flex gap-3 bg-white dark:bg-[#111827]">
                 <button
                   type="button"
                   onClick={resetFilters}

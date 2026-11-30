@@ -680,167 +680,167 @@ export default function AdminDashboard() {
             </div>
 
             {/* 6 High-Impact KPI Metric Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5 animate-admin-card-2">
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-3.5 animate-admin-card-2">
               {/* Card 1: Jami Tushum */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-emerald transition-all duration-300 group">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-emerald transition-all duration-300 group">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
                     Jami Tushum
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
-                    <DollarSign className="w-5 h-5" />
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
+                    <DollarSign className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                 </div>
-                <div className="mt-3">
-                  <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-                    {formatPrice(totalRev)} <span className="text-xs font-bold text-slate-400">so‘m</span>
+                <div className="mt-2.5 sm:mt-3">
+                  <div className="text-base sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight break-words">
+                    {formatPrice(totalRev)} <span className="text-[10px] sm:text-xs font-bold text-slate-400">so‘m</span>
                   </div>
-                  <div className="flex items-center gap-1.5 mt-2 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mt-1.5 sm:mt-2 text-[10px] sm:text-[11px]">
                     <span className="inline-flex items-center gap-0.5 font-extrabold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded-md">
                       <TrendingUp className="w-3 h-3" /> +18.4%
                     </span>
-                    <span className="text-slate-400 font-medium">o‘tgan haftadan</span>
+                    <span className="text-slate-400 font-medium hidden xs:inline">o‘tgan haftadan</span>
                   </div>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-slate-500 dark:text-slate-400 font-semibold truncate">
-                  Shundan B2B: <b className="text-slate-700 dark:text-slate-300">{formatPrice(b2bRev)} so‘m</b>
+                <div className="mt-2.5 sm:mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-slate-500 dark:text-slate-400 font-semibold truncate">
+                  B2B: <b className="text-slate-700 dark:text-slate-300">{formatPrice(b2bRev)} so‘m</b>
                 </div>
               </div>
 
               {/* Card 2: Buyurtmalar va Zayavkalar */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-rose transition-all duration-300 group">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-rose transition-all duration-300 group">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
                     Buyurtmalar
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
-                    <ShoppingBag className="w-5 h-5" />
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
+                    <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                 </div>
-                <div className="mt-3">
-                  <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-                    {totalOrd} <span className="text-xs font-bold text-slate-400">ta</span>
+                <div className="mt-2.5 sm:mt-3">
+                  <div className="text-base sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                    {totalOrd} <span className="text-[10px] sm:text-xs font-bold text-slate-400">ta</span>
                   </div>
-                  <div className="flex items-center gap-1.5 mt-2 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mt-1.5 sm:mt-2 text-[10px] sm:text-[11px]">
                     <span className="inline-flex items-center gap-0.5 font-extrabold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 px-1.5 py-0.5 rounded-md">
                       <TrendingUp className="w-3 h-3" /> +12.5%
                     </span>
-                    <span className="text-slate-400 font-medium">yangi bitim</span>
+                    <span className="text-slate-400 font-medium hidden xs:inline">yangi bitim</span>
                   </div>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-rose-600 dark:text-rose-400 font-black truncate">
-                  {newCount} ta yangi zayavka faol
+                <div className="mt-2.5 sm:mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-rose-600 dark:text-rose-400 font-black truncate">
+                  {newCount} ta yangi zayavka
                 </div>
               </div>
 
               {/* Card 3: O'rtacha Buyurtma Cheki */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-violet transition-all duration-300 group">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-violet transition-all duration-300 group">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
                     O‘rtacha Chek
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
-                    <CreditCard className="w-5 h-5" />
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
+                    <CreditCard className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                 </div>
-                <div className="mt-3">
-                  <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-                    {formatPrice(aov)} <span className="text-xs font-bold text-slate-400">so‘m</span>
+                <div className="mt-2.5 sm:mt-3">
+                  <div className="text-base sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight break-words">
+                    {formatPrice(aov)} <span className="text-[10px] sm:text-xs font-bold text-slate-400">so‘m</span>
                   </div>
-                  <div className="flex items-center gap-1.5 mt-2 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mt-1.5 sm:mt-2 text-[10px] sm:text-[11px]">
                     <span className="inline-flex items-center gap-0.5 font-extrabold text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-950/60 px-1.5 py-0.5 rounded-md">
                       <TrendingUp className="w-3 h-3" /> +6.8%
                     </span>
-                    <span className="text-slate-400 font-medium">AOV darajasi</span>
+                    <span className="text-slate-400 font-medium hidden xs:inline">AOV darajasi</span>
                   </div>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-slate-500 dark:text-slate-400 font-semibold truncate">
-                  B2B & Chakana xaridlar
+                <div className="mt-2.5 sm:mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-slate-500 dark:text-slate-400 font-semibold truncate">
+                  B2B &amp; Chakana xaridlar
                 </div>
               </div>
 
               {/* Card 4: Aktiv Mahsulotlar */}
               <div
                 onClick={() => setActiveTab('products')}
-                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-pink hover:border-brand-400 dark:hover:border-brand-500 transition-all duration-300 group cursor-pointer"
+                className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-pink hover:border-brand-400 dark:hover:border-brand-500 transition-all duration-300 group cursor-pointer"
                 title="Barcha mahsulotlar ro‘yxatini ochish"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
                     Mahsulotlar
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-500 dark:text-brand-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
-                    <Package className="w-5 h-5" />
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-500 dark:text-brand-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
+                    <Package className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                 </div>
-                <div className="mt-3">
-                  <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-                    {totalProd} <span className="text-xs font-bold text-slate-400">tovar</span>
+                <div className="mt-2.5 sm:mt-3">
+                  <div className="text-base sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                    {totalProd} <span className="text-[10px] sm:text-xs font-bold text-slate-400">tovar</span>
                   </div>
-                  <div className="flex items-center gap-1.5 mt-2 text-[11px]">
-                    <span className="inline-flex items-center gap-0.5 font-extrabold text-brand-500 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/60 px-1.5 py-0.5 rounded-md">
-                      Barchasini boshqarish
+                  <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mt-1.5 sm:mt-2 text-[10px] sm:text-[11px]">
+                    <span className="inline-flex items-center gap-0.5 font-extrabold text-brand-500 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/60 px-1.5 py-0.5 rounded-md truncate">
+                      Boshqarish
                     </span>
-                    <span className="text-slate-400 font-medium">CRUD</span>
+                    <span className="text-slate-400 font-medium hidden xs:inline">CRUD</span>
                   </div>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-brand-500 dark:text-brand-400 font-bold flex items-center justify-between">
+                <div className="mt-2.5 sm:mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-brand-500 dark:text-brand-400 font-bold flex items-center justify-between">
                   <span>Ro‘yxatni ochish</span>
                   <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
 
               {/* Card 5: Mijozlar va B2B Korxonalar */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-amber transition-all duration-300 group">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-amber transition-all duration-300 group">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">
                     Mijozlar Bazasi
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
-                    <Users className="w-5 h-5" />
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
+                    <Users className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                 </div>
-                <div className="mt-3">
-                  <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-                    {totalCust} <span className="text-xs font-bold text-slate-400">korxona</span>
+                <div className="mt-2.5 sm:mt-3">
+                  <div className="text-base sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                    {totalCust} <span className="text-[10px] sm:text-xs font-bold text-slate-400">korxona</span>
                   </div>
-                  <div className="flex items-center gap-1.5 mt-2 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mt-1.5 sm:mt-2 text-[10px] sm:text-[11px]">
                     <span className="inline-flex items-center gap-0.5 font-extrabold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-1.5 py-0.5 rounded-md">
                       <TrendingUp className="w-3 h-3" /> +4 yangi
                     </span>
-                    <span className="text-slate-400 font-medium">bu hafta</span>
+                    <span className="text-slate-400 font-medium hidden xs:inline">bu hafta</span>
                   </div>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-slate-500 dark:text-slate-400 font-semibold truncate">
+                <div className="mt-2.5 sm:mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-slate-500 dark:text-slate-400 font-semibold truncate">
                   Buxoro, Navoiy, Samarqand
                 </div>
               </div>
 
               {/* Card 6: Omborda Kam Qolganlar */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-red transition-all duration-300 group">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
+              <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-red transition-all duration-300 group">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold text-rose-600 dark:text-rose-400 uppercase tracking-wider truncate">
                     Kam Qolganlar
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
-                    <AlertTriangle className="w-5 h-5" />
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
+                    <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                 </div>
-                <div className="mt-3">
-                  <div className="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400 tracking-tight">
-                    {lowStockItems.length} <span className="text-xs font-bold text-slate-400">tovar</span>
+                <div className="mt-2.5 sm:mt-3">
+                  <div className="text-base sm:text-2xl font-black text-rose-600 dark:text-rose-400 tracking-tight">
+                    {lowStockItems.length} <span className="text-[10px] sm:text-xs font-bold text-slate-400">tovar</span>
                   </div>
-                  <div className="flex items-center gap-1.5 mt-2 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mt-1.5 sm:mt-2 text-[10px] sm:text-[11px]">
                     <span className="inline-flex items-center gap-0.5 font-black text-rose-700 dark:text-rose-300 bg-rose-100 dark:bg-rose-950 px-1.5 py-0.5 rounded-md animate-pulse">
                       Ogohlantirish!
                     </span>
-                    <span className="text-slate-400 font-medium">qoldiq &lt; 5 ta</span>
+                    <span className="text-slate-400 font-medium hidden xs:inline">qoldiq &lt; 5 ta</span>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveTab('inventory')}
-                  className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-rose-600 dark:text-rose-400 font-black hover:underline flex items-center justify-between cursor-pointer group-hover:text-rose-500 transition-colors"
+                  className="mt-2.5 sm:mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-rose-600 dark:text-rose-400 font-black hover:underline flex items-center justify-between cursor-pointer group-hover:text-rose-500 transition-colors"
                 >
                   <span>Omborga o‘tish</span>
                   <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -872,21 +872,21 @@ export default function AdminDashboard() {
                   </div>
 
                   {/* Visual Chart Bars */}
-                  <div className="pt-6 pb-2">
-                    <div className="h-48 sm:h-56 flex items-end justify-between gap-2 sm:gap-4 px-2">
+                  <div className="pt-5 sm:pt-6 pb-2">
+                    <div className="h-44 sm:h-56 flex items-end justify-between gap-1 sm:gap-4 px-0.5 sm:px-2">
                       {dailySales.map((item, idx) => {
                         const revVal = item.revenue || 0;
                         const heightPct = revVal > 0 ? Math.max(18, Math.round((revVal / maxDailyRev) * 100)) : 14;
                         const isHighest = revVal > 0 && revVal === maxDailyRev;
                         return (
-                          <div key={idx} className="flex-1 flex flex-col items-center h-full justify-end group">
+                          <div key={idx} className="flex-1 min-w-0 flex flex-col items-center h-full justify-end group">
                             {/* Value tooltip on top */}
-                            <div className="text-[10px] sm:text-[11px] font-black text-slate-700 dark:text-slate-300 mb-1.5 group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors">
+                            <div className="text-[9px] sm:text-[11px] font-black text-slate-700 dark:text-slate-300 mb-1 sm:mb-1.5 group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors truncate">
                               {(item.revenue / 1000000).toFixed(1)}M
                             </div>
 
                             {/* Bar Column */}
-                            <div className="w-full max-w-[42px] relative flex flex-col justify-end rounded-t-xl overflow-hidden bg-slate-100 dark:bg-slate-800/80 group-hover:bg-brand-50 dark:group-hover:bg-slate-800 transition-all" style={{ height: `${heightPct}%` }}>
+                            <div className="w-full max-w-[34px] sm:max-w-[42px] relative flex flex-col justify-end rounded-t-xl overflow-hidden bg-slate-100 dark:bg-slate-800/80 group-hover:bg-brand-50 dark:group-hover:bg-slate-800 transition-all" style={{ height: `${heightPct}%` }}>
                               <div
                                 className={`w-full h-full rounded-t-xl transition-all duration-300 group-hover:brightness-110 ${
                                   isHighest
@@ -897,12 +897,12 @@ export default function AdminDashboard() {
                             </div>
 
                             {/* Orders count badge */}
-                            <span className="mt-1.5 px-1.5 py-0.2 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                            <span className="mt-1 sm:mt-1.5 px-1 sm:px-1.5 py-0.2 rounded-md bg-slate-100 dark:bg-slate-800 text-[9px] sm:text-[10px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">
                               {item.orders} ta
                             </span>
 
                             {/* Day Name */}
-                            <span className={`mt-1 text-xs font-black uppercase tracking-wider ${
+                            <span className={`mt-1 text-[10px] sm:text-xs font-black uppercase tracking-tight sm:tracking-wider ${
                               isHighest ? 'text-brand-500 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'
                             }`}>
                               {item.day}
@@ -1070,8 +1070,8 @@ export default function AdminDashboard() {
 
                   <div className="mt-3 divide-y divide-slate-100 dark:divide-slate-800/80">
                     {topSellingItems.map((prod, idx) => (
-                      <div key={prod._id || idx} className="py-2.5 flex items-center gap-3 hover:bg-slate-50/60 dark:hover:bg-slate-800/30 rounded-xl px-2 transition-colors">
-                        <span className={`w-6 h-6 rounded-lg text-xs font-black flex items-center justify-center shrink-0 ${
+                      <div key={prod._id || idx} className="py-2.5 flex items-center gap-2 sm:gap-3 hover:bg-slate-50/60 dark:hover:bg-slate-800/30 rounded-xl px-1 sm:px-2 transition-colors">
+                        <span className={`w-6 h-6 rounded-lg text-[11px] sm:text-xs font-black flex items-center justify-center shrink-0 ${
                           idx === 0
                             ? 'bg-amber-400 text-slate-950 font-black shadow-xs'
                             : idx === 1
@@ -1086,27 +1086,27 @@ export default function AdminDashboard() {
                         <img
                           src={prod.images?.[0] || 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=600&auto=format&fit=crop&q=80'}
                           alt={prod.title}
-                          className="w-11 h-11 object-cover rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0"
+                          className="w-9 h-9 sm:w-11 sm:h-11 object-cover rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0"
                         />
 
                         <div className="flex-1 min-w-0">
                           <h4 className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
                             {prod.title}
                           </h4>
-                          <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
-                            <span className="truncate">{prod.category}</span>
-                            <span>•</span>
-                            <span className="font-bold text-slate-700 dark:text-slate-300">
+                          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] sm:text-[11px] text-slate-400 mt-0.5">
+                            <span className="truncate max-w-[115px] sm:max-w-none">{prod.category}</span>
+                            <span className="hidden xs:inline">•</span>
+                            <span className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                               Omborda: {prod.stock || 10} ta
                             </span>
                           </div>
                         </div>
 
                         <div className="text-right shrink-0">
-                          <div className="text-xs font-black text-slate-900 dark:text-white">
-                            {formatPrice(prod.price)} <span className="text-[10px] font-normal">so‘m</span>
+                          <div className="text-[11px] sm:text-xs font-black text-slate-900 dark:text-white whitespace-nowrap">
+                            {formatPrice(prod.price)} <span className="text-[9px] sm:text-[10px] font-normal">so‘m</span>
                           </div>
-                          <span className="inline-block mt-0.5 px-2 py-0.2 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 text-[10px] font-black">
+                          <span className="inline-block mt-0.5 px-1.5 sm:px-2 py-0.2 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 text-[9px] sm:text-[10px] font-black whitespace-nowrap">
                             {prod.soldCount || 10 + idx * 5} ta sotilgan
                           </span>
                         </div>
@@ -1135,29 +1135,29 @@ export default function AdminDashboard() {
 
                   <div className="mt-3 divide-y divide-slate-100 dark:divide-slate-800/80">
                     {lowStockItems.map((item, idx) => (
-                      <div key={item._id || idx} className="py-2.5 flex items-center gap-3 hover:bg-rose-50/30 dark:hover:bg-rose-950/20 rounded-xl px-2 transition-colors">
+                      <div key={item._id || idx} className="py-2.5 flex items-center gap-2 sm:gap-3 hover:bg-rose-50/30 dark:hover:bg-rose-950/20 rounded-xl px-1 sm:px-2 transition-colors">
                         <img
                           src={item.images?.[0] || 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=600&auto=format&fit=crop&q=80'}
                           alt={item.title}
-                          className="w-11 h-11 object-cover rounded-xl bg-slate-100 dark:bg-slate-800 border border-rose-200 dark:border-rose-900 shrink-0"
+                          className="w-9 h-9 sm:w-11 sm:h-11 object-cover rounded-xl bg-slate-100 dark:bg-slate-800 border border-rose-200 dark:border-rose-900 shrink-0"
                         />
 
                         <div className="flex-1 min-w-0">
                           <h4 className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
                             {item.title}
                           </h4>
-                          <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
-                            <span className="font-mono text-[10px] text-slate-500">{item.sku || 'SKU-00' + idx}</span>
-                            <span>•</span>
-                            <span>{item.category}</span>
+                          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] sm:text-[11px] text-slate-400 mt-0.5">
+                            <span className="font-mono text-[10px] text-slate-500 whitespace-nowrap">{item.sku || 'SKU-00' + idx}</span>
+                            <span className="hidden xs:inline">•</span>
+                            <span className="truncate max-w-[115px] sm:max-w-none">{item.category}</span>
                           </div>
                         </div>
 
                         <div className="text-right shrink-0">
-                          <div className="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/80 text-rose-600 dark:text-rose-300 font-black text-xs">
+                          <div className="px-2 sm:px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/80 text-rose-600 dark:text-rose-300 font-black text-[11px] sm:text-xs whitespace-nowrap">
                             Qoldiq: {item.stock} ta
                           </div>
-                          <span className="text-[10px] text-rose-500 font-bold block mt-0.5">
+                          <span className="text-[9px] sm:text-[10px] text-rose-500 font-bold block mt-0.5 whitespace-nowrap">
                             Tugash arafasida
                           </span>
                         </div>
@@ -1219,9 +1219,66 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              {/* Table */}
-              <div className="overflow-x-auto mt-2">
-                <table className="w-full text-xs text-left">
+              {/* Mobile Orders Card View (< md) */}
+              <div className="block md:hidden divide-y divide-slate-100 dark:divide-slate-800 mt-2">
+                {filteredOrders.length > 0 ? (
+                  filteredOrders.map((o) => {
+                    const statusBadge = {
+                      new: 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-300/40',
+                      processing: 'bg-pink-100 dark:bg-pink-950 text-brand-600 dark:text-pink-300 border border-pink-300/40',
+                      shipped: 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-300/40',
+                      delivered: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-300/40',
+                      cancelled: 'bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-300/40'
+                    }[o.orderStatus] || 'bg-slate-100 text-slate-700';
+
+                    return (
+                      <div key={o._id} className="py-3 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs font-extrabold text-brand-500 dark:text-brand-400">
+                            {o.orderNumber}
+                          </span>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${statusBadge}`}>
+                            {o.orderStatus}
+                          </span>
+                        </div>
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="text-xs font-black text-slate-900 dark:text-white truncate">
+                              {o.customerDetails?.fullName}
+                            </div>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                              {o.customerDetails?.phone || o.customerDetails?.city || '—'}
+                            </div>
+                          </div>
+                          <div className="text-right shrink-0">
+                            <div className="text-xs font-black text-slate-950 dark:text-white">
+                              {formatPrice(o.totalAmount)} so‘m
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedOrder(o);
+                                setActiveTab('orders');
+                              }}
+                              className="mt-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300 font-bold text-[10px] cursor-pointer"
+                            >
+                              <Eye className="w-3 h-3" /> Ko‘rish
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="py-8 text-center text-xs text-slate-400">
+                    {searchTerm ? `"${searchTerm}" bo‘yicha buyurtmalar topilmadi` : 'Ushbu toifada buyurtmalar mavjud emas'}
+                  </div>
+                )}
+              </div>
+
+              {/* Desktop Table (>= md) */}
+              <div className="hidden md:block overflow-x-auto mt-2">
+                <table className="w-full text-xs text-left min-w-[700px]">
                   <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-extrabold uppercase text-[10px] tracking-wider">
                     <tr>
                       <th className="p-3">Raqam</th>
@@ -2300,8 +2357,67 @@ export default function AdminDashboard() {
               </div>
 
               <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs transition-colors animate-admin-card-2">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left">
+                {/* Mobile Orders Cards (< md) */}
+                <div className="block md:hidden divide-y divide-slate-100 dark:divide-slate-800 p-3">
+                  {orders
+                    .filter((o) => {
+                      if (!searchTerm) return true;
+                      const q = searchTerm.toLowerCase();
+                      return (
+                        o.orderNumber?.toLowerCase().includes(q) ||
+                        o.customerDetails?.fullName?.toLowerCase().includes(q) ||
+                        o.customerDetails?.phone?.toLowerCase().includes(q) ||
+                        o.customerDetails?.address?.toLowerCase().includes(q) ||
+                        o.orderStatus?.toLowerCase().includes(q)
+                      );
+                    })
+                    .map((o) => (
+                      <div key={o._id} className="py-3 first:pt-1 last:pb-1 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono font-extrabold text-xs text-brand-500 dark:text-brand-400">
+                            {o.orderNumber}
+                          </span>
+                          <span className="text-xs font-black text-slate-950 dark:text-white">
+                            {formatPrice(o.totalAmount)} so‘m
+                          </span>
+                        </div>
+                        <div className="min-w-0">
+                          <div className="font-bold text-xs text-slate-900 dark:text-white truncate">
+                            {o.customerDetails?.fullName}
+                          </div>
+                          <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                            {o.customerDetails?.phone}
+                          </div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                            {o.customerDetails?.city}, {o.customerDetails?.address}
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 pt-1">
+                          <select
+                            value={o.orderStatus}
+                            onChange={(e) => handleUpdateOrderStatus(o._id, e.target.value)}
+                            className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl px-2.5 py-2 font-bold text-xs outline-none focus:border-brand-500"
+                          >
+                            <option value="new">Yangi</option>
+                            <option value="processing">Yetkazilmoqda</option>
+                            <option value="delivered">Yetkazildi</option>
+                            <option value="cancelled">Bekor qilindi</option>
+                          </select>
+                          <button
+                            onClick={() => setSelectedOrder(o)}
+                            className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs shrink-0 cursor-pointer"
+                            title="Batafsil ko‘rish"
+                          >
+                            <Eye className="w-3.5 h-3.5" /> Ko‘rish
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                </div>
+
+                {/* Desktop Orders Table (>= md) */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-xs text-left min-w-[680px]">
                     <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-bold">
                       <tr>
                         <th className="p-3.5">Buyurtma №</th>
@@ -2386,8 +2502,43 @@ export default function AdminDashboard() {
           </div>
 
           <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs animate-admin-card-2">
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left">
+            {/* Mobile Customers Card View (< md) */}
+            <div className="block md:hidden divide-y divide-slate-100 dark:divide-slate-800 p-3">
+              {customers
+                .filter((c) => {
+                  if (!searchTerm) return true;
+                  const q = searchTerm.toLowerCase();
+                  return (
+                    c.fullName?.toLowerCase().includes(q) ||
+                    c.phone?.toLowerCase().includes(q) ||
+                    c.city?.toLowerCase().includes(q)
+                  );
+                })
+                .map((c) => (
+                  <div key={c._id} className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-500 to-pink-500 text-white font-extrabold text-xs flex items-center justify-center shadow-xs shrink-0">
+                        {c.fullName ? c.fullName.charAt(0).toUpperCase() : 'M'}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="font-extrabold text-xs text-slate-900 dark:text-white truncate">{c.fullName}</div>
+                        <a href={`tel:${c.phone?.replace(/[^\d+]/g, '')}`} className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                          {c.phone}
+                        </a>
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="text-xs font-black text-slate-950 dark:text-white">{formatPrice(c.totalSpent ?? 0)} so‘m</div>
+                      <span className="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-black bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300">
+                        {c.ordersCount ?? 0} ta • {c.status || 'Faol'}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-xs text-left min-w-[640px]">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-extrabold uppercase text-[10px] tracking-wider">
                   <tr>
                     <th className="p-3.5">Mijoz / Kompaniya</th>
@@ -2841,8 +2992,43 @@ export default function AdminDashboard() {
           </div>
 
           <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs animate-admin-card-2">
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left">
+            {/* Mobile Reviews Card View (< md) */}
+            <div className="block md:hidden divide-y divide-slate-100 dark:divide-slate-800 p-3">
+              {reviews.map((r) => (
+                <div key={r._id} className="py-3 first:pt-1 last:pb-1 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-xs text-slate-900 dark:text-white truncate">{r.userName || 'Mijoz'}</span>
+                    <div className="flex items-center gap-0.5 text-amber-500 shrink-0">
+                      {[...Array(r.rating || 5)].map((_, i) => (
+                        <Star key={i} className="w-3 h-3 fill-amber-500" />
+                      ))}
+                    </div>
+                  </div>
+                  <div className="text-[11px] font-semibold text-brand-500 dark:text-brand-400 truncate">
+                    {r.productTitle || 'Mahsulot'}
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">"{r.comment}"</p>
+                  <div className="flex items-center justify-between pt-1">
+                    <span className="text-[10px] font-mono text-slate-400">{r.createdAt}</span>
+                    <button
+                      onClick={async () => {
+                        if (window.confirm('Sharhni o‘chirmoqchimisiz?')) {
+                          try { await api.delete(`/reviews/${r._id}`); } catch (_) {}
+                          setReviews((prev) => prev.filter((item) => item._id !== r._id));
+                        }
+                      }}
+                      className="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 text-red-600 dark:text-red-400 cursor-pointer"
+                      aria-label="Sharhni o'chirish"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-xs text-left min-w-[640px]">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-extrabold uppercase text-[10px] tracking-wider">
                   <tr>
                     <th className="p-3.5">Mijoz</th>

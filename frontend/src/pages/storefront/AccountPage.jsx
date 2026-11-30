@@ -291,7 +291,7 @@ export default function AccountPage() {
                   {done ? <Check className="w-3.5 h-3.5 stroke-[2.8]" /> : idx + 1}
                 </div>
                 <span
-                  className={`mt-1.5 text-[10px] leading-tight font-bold ${
+                  className={`mt-1.5 text-[9px] sm:text-[10px] leading-tight font-bold ${
                     done ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-slate-500'
                   }`}
                 >
@@ -903,7 +903,7 @@ export default function AccountPage() {
               </div>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-[11px] font-bold shrink-0 w-fit">
+          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-500 text-white text-[11px] font-bold shrink-0 w-fit shadow-xs">
             <span>Eslatmalarni ko‘rish</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </span>
@@ -915,16 +915,16 @@ export default function AccountPage() {
         <button
           type="button"
           onClick={() => setActiveTab('orders')}
-          className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+          className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
             activeTab === 'orders'
-              ? 'bg-white dark:bg-[#111827] text-slate-950 dark:text-white shadow-xs'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-brand-500 text-white shadow-xs shadow-brand-500/20'
+              : 'text-slate-500 dark:text-slate-400 hover:text-brand-500 dark:hover:text-white'
           }`}
         >
-          <Package className="w-4 h-4" />
+          <Package className="w-4 h-4 shrink-0" />
           <span>Buyurtmalarim</span>
           {orders.length > 0 && (
-            <span className="px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-[10px]">
+            <span className={`px-1.5 py-0.5 rounded-md text-[10px] ${activeTab === 'orders' ? 'bg-white/25 text-white' : 'bg-slate-200/80 dark:bg-slate-800'}`}>
               {orders.length}
             </span>
           )}
@@ -933,13 +933,13 @@ export default function AccountPage() {
         <button
           type="button"
           onClick={() => setActiveTab('notifications')}
-          className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+          className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
             activeTab === 'notifications'
-              ? 'bg-white dark:bg-[#111827] text-slate-950 dark:text-white shadow-xs'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-brand-500 text-white shadow-xs shadow-brand-500/20'
+              : 'text-slate-500 dark:text-slate-400 hover:text-brand-500 dark:hover:text-white'
           }`}
         >
-          <Bell className="w-4 h-4" />
+          <Bell className="w-4 h-4 shrink-0" />
           <span>Eslatmalar</span>
           {unreadNotifications.length > 0 && (
             <span className="px-1.5 py-0.5 rounded-md bg-amber-500 text-slate-950 text-[10px] font-black">
@@ -951,13 +951,13 @@ export default function AccountPage() {
         <button
           type="button"
           onClick={() => setActiveTab('settings')}
-          className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+          className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
             activeTab === 'settings'
-              ? 'bg-white dark:bg-[#111827] text-slate-950 dark:text-white shadow-xs'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-brand-500 text-white shadow-xs shadow-brand-500/20'
+              : 'text-slate-500 dark:text-slate-400 hover:text-brand-500 dark:hover:text-white'
           }`}
         >
-          <Settings className="w-4 h-4" />
+          <Settings className="w-4 h-4 shrink-0" />
           <span>Profil va rasm</span>
         </button>
       </div>
