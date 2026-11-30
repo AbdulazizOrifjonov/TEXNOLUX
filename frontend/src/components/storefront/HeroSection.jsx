@@ -8,14 +8,14 @@ export default function HeroSection() {
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
-  // 4 Full-Bleed Background Slides for TEXNOLUX Home Appliances
+  // 4 Full-Bleed Background Slides for OSON NASIYA Home Appliances
   const slides = [
     {
       id: 'kir-yuvish-main',
       badge: {
-        uz: "TEXNOLUX — ISHONCHLI VA BARAKALI",
-        ru: "TEXNOLUX — НАДЕЖНАЯ ТЕХНИКА",
-        en: "TEXNOLUX — HOME APPLIANCES"
+        uz: "OSON NASIYA — SKLAD • SAVDO",
+        ru: "OSON NASIYA — НАДЕЖНАЯ ТЕХНИКА",
+        en: "OSON NASIYA — HOME APPLIANCES"
       },
       title: {
         uz: "Avtomat Kir Yuvish Mashinalari",
@@ -72,7 +72,7 @@ export default function HeroSection() {
         en: "All Products"
       },
       btnSecondaryLink: "/shop",
-      gradient: "from-[#061326]/95 via-[#0b1f3a]/85 to-black/35"
+      gradient: "from-[#1c0410]/95 via-[#2a0717]/85 to-black/35"
     },
     {
       id: 'televizorlar-main',
@@ -104,7 +104,7 @@ export default function HeroSection() {
         en: "All Deals"
       },
       btnSecondaryLink: "/shop",
-      gradient: "from-[#0a0a14]/95 via-[#131836]/85 to-black/35"
+      gradient: "from-[#12040b]/95 via-[#2e081a]/85 to-black/35"
     },
     {
       id: 'konditsionerlar-main',
@@ -283,7 +283,7 @@ export default function HeroSection() {
                     <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
                       <Link
                         to={s.btnPrimaryLink}
-                        className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-black text-xs sm:text-sm tracking-wide transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2 group/btn cursor-pointer active:scale-95"
+                        className="px-6 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-black text-xs sm:text-sm tracking-wide transition-all shadow-lg shadow-brand-500/30 hover:shadow-brand-500/45 inline-flex items-center gap-2 group/btn cursor-pointer active:scale-95"
                       >
                         {getLoc(s.btnPrimaryText)}
                         <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
@@ -306,7 +306,7 @@ export default function HeroSection() {
                     </div>
                     <span className="text-white/40">•</span>
                     <div className="flex items-center gap-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5 text-cyan-300" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-pink-300" />
                       <span>{t('hero.guarantee', '100% Original kafolat')}</span>
                     </div>
                   </div>
@@ -369,10 +369,10 @@ export default function HeroSection() {
           {/* Tile 1: Kir Yuvish Mashinalari */}
           <Link
             to="/shop?category=kir-yuvish-mashinalari"
-            className="group relative rounded-2xl p-6 bg-slate-900/90 hover:bg-slate-800/95 border-2 border-slate-700/80 shadow-md flex flex-col justify-between hover:-translate-y-0.5 transition-all"
+            className="group relative rounded-2xl p-6 bg-gradient-to-br from-slate-900 via-[#1f0713] to-slate-950 hover:from-slate-900 hover:to-[#2b091a] border-2 border-brand-500/30 hover:border-brand-400/70 shadow-md flex flex-col justify-between hover:-translate-y-0.5 transition-all"
           >
             <div>
-              <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider text-sky-400 bg-sky-500/15 px-2.5 py-1 rounded-lg border border-sky-500/30">
+              <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider text-pink-300 bg-brand-500/20 px-2.5 py-1 rounded-lg border border-brand-400/40">
                 Kir Yuvish Mashinalari
               </span>
               <h3 className="mt-2 text-[19px] font-black tracking-tight text-white leading-snug">
@@ -382,12 +382,12 @@ export default function HeroSection() {
                 6 kg dan 12 kg gacha Rulls, LG, Samsung va Artel brendlarining rasmiy kafolatli modellari.
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-700/80 flex items-center justify-between">
-              <span className="text-[13px] font-bold text-white group-hover:underline inline-flex items-center gap-1">
-                Katalogga o‘tish <ArrowRight className="w-3.5 h-3.5 text-sky-400" />
+            <div className="mt-4 pt-3 border-t border-brand-500/20 flex items-center justify-between">
+              <span className="text-[13px] font-bold text-white group-hover:text-pink-200 inline-flex items-center gap-1 transition-colors">
+                Katalogga o‘tish <ArrowRight className="w-3.5 h-3.5 text-brand-400" />
               </span>
-              <span className="text-[13px] font-black text-sky-400">
-                TEXNOLUX
+              <span className="text-[13px] font-black text-brand-400">
+                OSON NASIYA
               </span>
             </div>
           </Link>
@@ -395,10 +395,10 @@ export default function HeroSection() {
           {/* Tile 2: Muzlatgichlar & Konditsionerlar */}
           <Link
             to="/shop?category=muzlatgichlar"
-            className="group relative rounded-2xl p-6 bg-slate-900/90 hover:bg-slate-800/95 border-2 border-slate-700/80 shadow-md flex flex-col justify-between hover:-translate-y-0.5 transition-all"
+            className="group relative rounded-2xl p-6 bg-gradient-to-br from-slate-900 via-[#1a0812] to-slate-950 hover:from-slate-900 hover:to-[#260919] border-2 border-slate-700/80 hover:border-pink-400/60 shadow-md flex flex-col justify-between hover:-translate-y-0.5 transition-all"
           >
             <div>
-              <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-lg border border-emerald-500/30">
+              <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider text-rose-300 bg-rose-500/20 px-2.5 py-1 rounded-lg border border-rose-400/40">
                 Muzlatgich &amp; Iqlim
               </span>
               <h3 className="mt-2 text-[19px] font-black tracking-tight text-white leading-snug">
@@ -408,11 +408,11 @@ export default function HeroSection() {
                 Uy va ofis uchun tejamkor No Frost muzlatgichlar hamda qish-yoz invertor konditsionerlar.
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-700/80 flex items-center justify-between">
-              <span className="text-[13px] font-bold text-emerald-300 group-hover:underline inline-flex items-center gap-1">
-                Batafsil ko‘rish <ArrowRight className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="mt-4 pt-3 border-t border-rose-500/20 flex items-center justify-between">
+              <span className="text-[13px] font-bold text-pink-200 group-hover:underline inline-flex items-center gap-1">
+                Batafsil ko‘rish <ArrowRight className="w-3.5 h-3.5 text-brand-400" />
               </span>
-              <span className="text-[13px] font-black text-emerald-400">
+              <span className="text-[13px] font-black text-pink-400">
                 100% Kafolat
               </span>
             </div>

@@ -8,9 +8,9 @@ export const translations = {
     "topbar.night": "Tun",
 
     // VIP Banner
-    "vip.badge": "TEXNOLUX",
+    "vip.badge": "OSON NASIYA",
     "vip.text": "Maishiy texnika, kir yuvish mashinalari, muzlatgich va konditsionerlarga qulay narxlar!",
-    "vip.textMobile": "TEXNOLUX — Ishonchli va Barakali!",
+    "vip.textMobile": "OSON NASIYA — Sklad • Savdo!",
     "vip.join": "Qo‘shilish →",
 
     // Header
@@ -38,7 +38,7 @@ export const translations = {
     "nav.b2b": "Ulgurji savdo (B2B)",
 
     // Hero Section
-    "hero.badge": "WYUE — Rasmiy kafolat",
+    "hero.badge": "OSON NASIYA — Sklad • Savdo",
     "hero.title": "Professional elektr asboblar va yo‘l xavfsizligi jihozlari",
     "hero.desc": "4&1 asboblar to‘plami, zarbli drel-shurupovyortlar, TPU yo‘l konuslari, suriluvchi to‘siqlar va isitgichlar. 100% original, rasmiy kafolat bilan.",
     "hero.btnCatalog": "Katalogga o‘tish",
@@ -236,7 +236,7 @@ export const translations = {
     "drawer.monSat": "Dush - Shanba: 09:00 - 19:00",
 
     // Footer
-    "footer.desc": "TEXNOLUX — maishiy texnika, kir yuvish mashinalari, muzlatgichlar, televizor va konditsionerlar rasmiy do‘koni.",
+    "footer.desc": "OSON NASIYA — maishiy texnika, kir yuvish mashinalari, muzlatgichlar, televizor va konditsionerlar rasmiy do‘koni.",
     "footer.catalog": "Katalog",
     "footer.company": "Kompaniya",
     "footer.customers": "Xaridorlarga",
@@ -256,9 +256,9 @@ export const translations = {
     "topbar.night": "Ночь",
 
     // VIP Banner
-    "vip.badge": "TEXNOLUX",
+    "vip.badge": "OSON NASIYA",
     "vip.text": "Выгодные цены на стиральные машины, холодильники, телевизоры и кондиционеры!",
-    "vip.textMobile": "TEXNOLUX — Надежная техника!",
+    "vip.textMobile": "OSON NASIYA — Sklad • Savdo!",
     "vip.join": "Перейти →",
 
     // Header
@@ -286,7 +286,7 @@ export const translations = {
     "nav.b2b": "Оптовые заказы (B2B)",
 
     // Hero Section
-    "hero.badge": "WYUE — 100% Оригинал",
+    "hero.badge": "OSON NASIYA — Официальная гарантия",
     "hero.title": "Оригинальная спортивная одежда и кроссовки",
     "hero.desc": "Кроссовки, спортивная одежда и фитнес-аксессуары Nike, Adidas, Puma, Jordan, Under Armour с гарантией оригинальности.",
     "hero.btnCatalog": "В каталог",
@@ -484,7 +484,7 @@ export const translations = {
     "drawer.monSat": "Пн - Сб: 09:00 - 19:00",
 
     // Footer
-    "footer.desc": "TEXNOLUX — магазин бытовой техники: стиральные машины, холодильники, телевизоры, кондиционеры и кухонная техника.",
+    "footer.desc": "OSON NASIYA — магазин бытовой техники: стиральные машины, холодильники, телевизоры, кондиционеры и кухонная техника.",
     "footer.catalog": "Каталог",
     "footer.company": "Компания",
     "footer.customers": "Покупателям",
@@ -504,9 +504,9 @@ export const translations = {
     "topbar.night": "Night",
 
     // VIP Banner
-    "vip.badge": "TEXNOLUX",
+    "vip.badge": "OSON NASIYA",
     "vip.text": "Great prices on washing machines, refrigerators, Smart TVs, and air conditioners!",
-    "vip.textMobile": "TEXNOLUX Home Appliances!",
+    "vip.textMobile": "OSON NASIYA — Sklad • Savdo!",
     "vip.join": "Join →",
 
     // Header
@@ -534,7 +534,7 @@ export const translations = {
     "nav.b2b": "Wholesale (B2B)",
 
     // Hero Section
-    "hero.badge": "WYUE — 100% Authentic",
+    "hero.badge": "OSON NASIYA — Official Warranty",
     "hero.title": "Original Sportswear & Sneakers",
     "hero.desc": "Nike, Adidas, Puma, Jordan, Under Armour original sneakers, athletic apparel and workout accessories with authentic warranty.",
     "hero.btnCatalog": "Browse Catalog",
@@ -732,7 +732,7 @@ export const translations = {
     "drawer.monSat": "Mon - Sat: 09:00 - 19:00",
 
     // Footer
-    "footer.desc": "TEXNOLUX — reliable home appliances store: washing machines, refrigerators, Smart TVs, air conditioners and kitchen gear.",
+    "footer.desc": "OSON NASIYA — reliable home appliances store: washing machines, refrigerators, Smart TVs, air conditioners and kitchen gear.",
     "footer.catalog": "Catalog",
     "footer.company": "Company",
     "footer.customers": "Customers",

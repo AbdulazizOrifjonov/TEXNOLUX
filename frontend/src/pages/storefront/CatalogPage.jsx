@@ -188,8 +188,8 @@ export default function CatalogPage() {
                 onClick={() => handleSelectCategory('')}
                 className={`w-full text-left text-xs font-semibold py-2 px-3 rounded-xl transition-colors cursor-pointer ${
                   !selectedCategory
-                    ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-bold'
-                    : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                    ? 'bg-brand-500 text-white font-bold shadow-xs shadow-brand-500/20'
+                    : 'hover:bg-brand-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 {t('catalog.all', 'Barchasi')}
@@ -201,8 +201,8 @@ export default function CatalogPage() {
                   onClick={() => handleSelectCategory(c.slug)}
                   className={`w-full text-left text-xs font-semibold py-2 px-3 rounded-xl transition-colors truncate cursor-pointer ${
                     selectedCategory === c.slug
-                      ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-bold'
-                      : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                      ? 'bg-brand-500 text-white font-bold shadow-xs shadow-brand-500/20'
+                      : 'hover:bg-brand-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                   }`}
                 >
                   {t(`cat.${c.slug}`, c.name)}
@@ -299,7 +299,7 @@ export default function CatalogPage() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-5 py-2.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-bold shadow-xs hover:bg-slate-800 dark:hover:bg-slate-100 transition-colors"
+                className="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
               >
                 {t('catalog.reset', 'Filtrlarni tozalash')}
               </button>
@@ -357,7 +357,7 @@ export default function CatalogPage() {
                         }}
                         className={`w-full text-left text-xs font-semibold py-2 px-3 rounded-xl transition-colors ${
                           selectedCategory === c.slug
-                            ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-bold'
+                            ? 'bg-brand-500 text-white font-bold shadow-xs'
                             : 'text-slate-700 dark:text-slate-300'
                         }`}
                       >
@@ -435,7 +435,7 @@ export default function CatalogPage() {
                 <button
                   type="button"
                   onClick={() => setMobileFilterOpen(false)}
-                  className="flex-1 py-3 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-bold text-xs shadow-xs"
+                  className="flex-1 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs shadow-xs cursor-pointer"
                 >
                   {t('catalog.apply', 'Qo‘llash')}
                 </button>

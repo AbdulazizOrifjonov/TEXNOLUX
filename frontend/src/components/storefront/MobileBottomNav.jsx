@@ -37,8 +37,8 @@ export default function MobileBottomNav({ onToggleCatalog, onCloseCatalog, isCat
           onClick={handleNavClick}
           className={`flex flex-col items-center justify-center h-full py-1 group active:scale-90 transition-transform ${
             isHome
-              ? 'text-slate-950 dark:text-white'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'text-brand-500 dark:text-brand-400'
+              : 'text-slate-500 dark:text-slate-400 hover:text-brand-500 dark:hover:text-brand-400'
           }`}
         >
           <div className="relative">
@@ -55,8 +55,8 @@ export default function MobileBottomNav({ onToggleCatalog, onCloseCatalog, isCat
           onClick={onToggleCatalog}
           className={`flex flex-col items-center justify-center h-full py-1 group active:scale-90 transition-transform cursor-pointer ${
             isCatalog
-              ? 'text-slate-950 dark:text-white'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'text-brand-500 dark:text-brand-400'
+              : 'text-slate-500 dark:text-slate-400 hover:text-brand-500 dark:hover:text-brand-400'
           }`}
         >
           <div className="relative">
@@ -73,14 +73,14 @@ export default function MobileBottomNav({ onToggleCatalog, onCloseCatalog, isCat
           onClick={handleNavClick}
           className={`flex flex-col items-center justify-center h-full py-1 group active:scale-90 transition-transform ${
             isCart
-              ? 'text-slate-950 dark:text-white'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'text-brand-500 dark:text-brand-400'
+              : 'text-slate-500 dark:text-slate-400 hover:text-brand-500 dark:hover:text-brand-400'
           }`}
         >
           <div className="relative">
             <ShoppingCart className={`w-5 h-5 transition-transform ${isCart ? 'scale-110 stroke-[2.5]' : ''}`} />
             {cartCount > 0 && (
-              <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-[9px] font-black flex items-center justify-center shadow-xs animate-scale">
+              <span className="absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-brand-500 text-white text-[9px] font-black flex items-center justify-center shadow-xs animate-scale">
                 {cartCount > 99 ? '99+' : cartCount}
               </span>
             )}
@@ -96,14 +96,14 @@ export default function MobileBottomNav({ onToggleCatalog, onCloseCatalog, isCat
           onClick={handleNavClick}
           className={`flex flex-col items-center justify-center h-full py-1 group active:scale-90 transition-transform ${
             isWishlist
-              ? 'text-slate-950 dark:text-white'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'text-brand-500 dark:text-brand-400'
+              : 'text-slate-500 dark:text-slate-400 hover:text-brand-500 dark:hover:text-brand-400'
           }`}
         >
           <div className="relative">
-            <Heart className={`w-5 h-5 transition-transform ${isWishlist ? 'scale-110 stroke-[2.5] fill-red-500 text-red-500' : ''}`} />
+            <Heart className={`w-5 h-5 transition-transform ${isWishlist ? 'scale-110 stroke-[2.5] fill-brand-500 text-brand-500' : ''}`} />
             {wishlist.length > 0 && (
-              <span className="absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-0.5 rounded-full bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-[9px] font-black flex items-center justify-center shadow-xs">
+              <span className="absolute -top-1.5 -right-2 min-w-[16px] h-[16px] px-0.5 rounded-full bg-brand-500 text-white text-[9px] font-black flex items-center justify-center shadow-xs">
                 {wishlist.length > 99 ? '99+' : wishlist.length}
               </span>
             )}
@@ -119,8 +119,8 @@ export default function MobileBottomNav({ onToggleCatalog, onCloseCatalog, isCat
           onClick={handleNavClick}
           className={`flex flex-col items-center justify-center h-full py-1 group active:scale-90 transition-transform ${
             isAccount
-              ? 'text-slate-950 dark:text-white'
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'text-brand-500 dark:text-brand-400'
+              : 'text-slate-500 dark:text-slate-400 hover:text-brand-500 dark:hover:text-brand-400'
           }`}
         >
           <div className="relative">
@@ -129,7 +129,7 @@ export default function MobileBottomNav({ onToggleCatalog, onCloseCatalog, isCat
                 src={user?.avatar || guestAvatar}
                 alt={user?.name || 'Profil'}
                 className={`w-5 h-5 rounded-full object-cover ring-1 transition-transform ${
-                  isAccount ? 'scale-110 ring-slate-950 dark:ring-white' : 'ring-slate-300 dark:ring-slate-600'
+                  isAccount ? 'scale-110 ring-brand-500 dark:ring-brand-400' : 'ring-slate-300 dark:ring-slate-600'
                 }`}
               />
             ) : (

@@ -1402,7 +1402,7 @@ async function processMediaGroup(key, groupData) {
 
   const statusTitle = isUpdate
     ? `🔄 <b>Mavjud mahsulot yangilandi!</b>`
-    : `✅ <b>Yangi mahsulot TEXNOLUX do‘koniga qo‘shildi!</b>`;
+    : `✅ <b>Yangi mahsulot OSON NASIYA do‘koniga qo‘shildi!</b>`;
 
   const msgPayload = {
     chat_id: chatId,
@@ -1479,7 +1479,7 @@ async function sendChannelJoinPrompt(chatId) {
   await sendTelegram('sendMessage', {
     chat_id: chatId,
     parse_mode: 'HTML',
-    text: `👋 <b>Assalomu alaykum!</b>\n\n<b>TEXNOLUX — Ishonchli va Barakali</b> online do‘konimizga xush kelibsiz!\n\nDo‘konni ochish uchun avval kanalimizga qo‘shiling:\n👉 ${REQUIRED_CHANNEL_URL}\n\nSo‘ng pastdagi <b>«✅ Qo‘shildim»</b> tugmasini bosing:`,
+    text: `👋 <b>Assalomu alaykum!</b>\n\n<b>OSON NASIYA — Sklad • Savdo</b> online do‘konimizga xush kelibsiz!\n\nDo‘konni ochish uchun avval kanalimizga qo‘shiling:\n👉 ${REQUIRED_CHANNEL_URL}\n\nSo‘ng pastdagi <b>«✅ Qo‘shildim»</b> tugmasini bosing:`,
     reply_markup: {
       inline_keyboard: [
         [{ text: '📢 Kanalga qo‘shilish', url: REQUIRED_CHANNEL_URL }],
@@ -1502,7 +1502,7 @@ async function sendStoreReadyMessage(chatId, userProfile = {}) {
     await sendTelegram('sendMessage', {
       chat_id: chatId,
       parse_mode: 'HTML',
-      text: `✅ ${greeting}\n\nEndi pastdagi tugma orqali <b>TEXNOLUX</b> online do‘konini ochishingiz mumkin:`,
+      text: `✅ ${greeting}\n\nEndi pastdagi tugma orqali <b>OSON NASIYA</b> online do‘konini ochishingiz mumkin:`,
       reply_markup: {
         inline_keyboard: [[
           { text: '🛍 Online do‘konni ochish', web_app: { url: userAppUrl } }
@@ -1564,7 +1564,7 @@ async function handleUpdate(update) {
             chat_id: chatId,
             message_id: cq.message.message_id,
             parse_mode: 'HTML',
-            text: `✅ <b>Rahmat!</b> Endi pastdagi tugmani bosib <b>TEXNOLUX</b> online do‘konini ochishingiz mumkin:`,
+            text: `✅ <b>Rahmat!</b> Endi pastdagi tugmani bosib <b>OSON NASIYA</b> online do‘konini ochishingiz mumkin:`,
             reply_markup: {
               inline_keyboard: [[
                 { text: '🛍 Online do‘konni ochish', web_app: { url: userAppUrl } }
@@ -1633,7 +1633,7 @@ async function handleUpdate(update) {
         (shortPhone && normalizeShortPhone(o.customerDetails?.phone || o.customer_phone) === shortPhone)
     );
 
-    let summaryText = `👤 <b>Sizning TEXNOLUX profilingiz</b>\n\n`;
+    let summaryText = `👤 <b>Sizning OSON NASIYA profilingiz</b>\n\n`;
     if (myOrders.length > 0) {
       summaryText += `📦 <b>Buyurtmalar soni:</b> ${myOrders.length} ta\n\n`;
       for (const o of myOrders.slice(0, 5)) {

@@ -58,7 +58,7 @@ export default function CartPage() {
         </p>
         <Link
           to="/shop"
-          className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 font-bold text-sm shadow-xs transition-all active:scale-95 cursor-pointer"
+          className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-xs shadow-brand-500/20 transition-all active:scale-95 cursor-pointer"
         >
           {t('cart.startShopping', 'Xaridni boshlash')} <ArrowRight className="w-4 h-4" />
         </Link>
@@ -186,14 +186,14 @@ export default function CartPage() {
             <form onSubmit={handleApplyCoupon} className="flex gap-2">
               <input
                 type="text"
-                placeholder="NSB2026"
+                placeholder="OSON2026"
                 value={couponCode}
                 onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                className="flex-1 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-slate-900 dark:focus:border-slate-400 transition-all"
+                className="flex-1 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-brand-500 dark:focus:border-brand-400 transition-all"
               />
               <button
                 type="submit"
-                className="px-4 py-2.5 rounded-xl bg-slate-950 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs border border-slate-900 dark:border-slate-700"
+                className="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs"
               >
                 {t('cart.couponApply', 'Qo‘llash')}
               </button>
@@ -246,7 +246,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={() => navigate('/checkout', { state: { couponDiscount } })}
-              className="w-full py-3.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 active:scale-98 font-extrabold text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white active:scale-98 font-extrabold text-sm transition-all shadow-md shadow-brand-500/20 flex items-center justify-center gap-2 cursor-pointer"
             >
               {t('cart.checkout', 'Rasmiylashtirishga o‘tish')} <ArrowRight className="w-4 h-4" />
             </button>

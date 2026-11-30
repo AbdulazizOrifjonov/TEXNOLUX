@@ -1,16 +1,16 @@
 {
-  "short_name": "TEXNOLUX",
-  "name": "TEXNOLUX — Ishonchli va Barakali",
+  "short_name": "OSON NASIYA",
+  "name": "OSON NASIYA — Sklad • Savdo",
   "icons": [
     {
-      "src": "/texnolux-logo.jpg?v=2",
-      "sizes": "512x512",
-      "type": "image/jpeg"
+      "src": "/oson-nasiya-icon.png?v=3",
+      "sizes": "256x256",
+      "type": "image/png"
     }
   ],
   "start_url": "/",
   "background_color": "#ffffff",
-  "theme_color": "#0f172a",
+  "theme_color": "#e80158",
   "display": "standalone",
   "orientation": "portrait"
 }

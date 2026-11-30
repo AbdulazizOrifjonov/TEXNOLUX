@@ -650,7 +650,7 @@ export const dataService = {
       category: productData.category || 'Trenajorlar & Kardio',
       category_slug: productData.categorySlug || productData.category_slug || 'trenajorlar',
       subcategory: productData.subcategory || '',
-      brand: productData.brand || 'WYUE',
+      brand: productData.brand || 'OSON NASIYA',
       stock,
       in_stock: inStock,
       rating: 5.0,

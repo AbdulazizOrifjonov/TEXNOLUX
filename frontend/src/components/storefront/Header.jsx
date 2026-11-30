@@ -232,13 +232,13 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                   onClick={() => !isDark && toggleTheme()}
                   className={`h-full px-2.5 flex items-center gap-1.5 rounded-md text-[11px] cursor-pointer transition-all duration-150 ${
                     isDark
-                      ? 'bg-white dark:bg-slate-900 text-indigo-400 font-black shadow-xs'
+                      ? 'bg-white dark:bg-slate-900 text-brand-400 font-black shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white font-semibold hover:bg-slate-300/40 dark:hover:bg-slate-700/50'
                   }`}
                   title={t('topbar.night', 'Tun')}
                   aria-label={t('topbar.night', 'Tun')}
                 >
-                  <Moon className="w-3.5 h-3.5 fill-indigo-400/20" />
+                  <Moon className="w-3.5 h-3.5 fill-brand-400/20" />
                   <span className="hidden sm:inline">{t('topbar.night', 'Tun')}</span>
                 </button>
               </div>
@@ -268,7 +268,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
               <button
                 type="button"
                 onClick={onToggleCatalog}
-                className="hidden md:inline-flex h-12 items-center gap-2 px-3.5 lg:px-5 rounded-xl text-[13px] lg:text-[14px] font-black active:scale-98 transition-all cursor-pointer shadow-md shrink-0 bg-slate-950 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 shadow-slate-950/20 dark:shadow-white/10"
+                className="hidden md:inline-flex h-12 items-center gap-2 px-3.5 lg:px-5 rounded-xl text-[13px] lg:text-[14px] font-black active:scale-98 transition-all cursor-pointer shadow-md shrink-0 bg-brand-500 hover:bg-brand-600 text-white shadow-brand-500/25"
                 aria-expanded={isCatalogOpen}
                 aria-label={t('header.catalog', 'Katalog')}
               >
@@ -285,7 +285,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
             <div ref={searchRef} className="flex-1 min-w-0 relative max-w-3xl xl:max-w-4xl mx-auto h-12">
               <form
                 onSubmit={handleSearchSubmit}
-                className="relative h-12 flex items-center w-full rounded-xl bg-slate-100 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700/80 focus-within:border-emerald-500 dark:focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-500/10 focus-within:bg-white dark:focus-within:bg-slate-900 overflow-hidden transition-all shadow-xs"
+                className="relative h-12 flex items-center w-full rounded-xl bg-slate-100 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700/80 focus-within:border-brand-500 dark:focus-within:border-brand-400 focus-within:ring-4 focus-within:ring-brand-500/15 focus-within:bg-white dark:focus-within:bg-slate-900 overflow-hidden transition-all shadow-xs"
               >
                 <input
                   type="search"
@@ -307,7 +307,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 )}
                 <button
                   type="submit"
-                  className="h-full px-3.5 lg:px-6 bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-950 text-xs sm:text-[13px] font-black tracking-wide transition-colors cursor-pointer shrink-0 flex items-center justify-center border-l-2 border-slate-300 dark:border-slate-700/80 active:opacity-90"
+                  className="h-full px-3.5 lg:px-6 bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-[13px] font-black tracking-wide transition-colors cursor-pointer shrink-0 flex items-center justify-center border-l-2 border-brand-500 active:opacity-90"
                 >
                   Qidirish
                 </button>
@@ -335,7 +335,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                           <div className="text-[11px] uppercase font-bold text-slate-400 dark:text-slate-400 tracking-wider">
                             {p.category}
                           </div>
-                          <div className="text-[14px] font-semibold text-slate-900 dark:text-white truncate mt-0.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                          <div className="text-[14px] font-semibold text-slate-900 dark:text-white truncate mt-0.5 group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors">
                             {p.title}
                           </div>
                           <div className="text-[14px] font-black text-slate-950 dark:text-white mt-1">
@@ -401,7 +401,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 <span className="relative">
                   <Heart className="w-4 h-4 text-slate-950 dark:text-white stroke-[2.2]" />
                   {wishlist.length > 0 && (
-                    <span className="absolute -top-1.5 -right-2 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center shadow-xs">
+                    <span className="absolute -top-1.5 -right-2 min-w-[17px] h-[17px] px-1 rounded-full bg-brand-500 text-white text-[9px] font-black flex items-center justify-center shadow-xs">
                       {wishlist.length}
                     </span>
                   )}
@@ -418,7 +418,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 <span className="relative">
                   <ShoppingCart className="w-5 h-5 text-slate-950 dark:text-white" />
                   {cartCount > 0 && (
-                    <span className="absolute -top-2 -right-2.5 min-w-4.5 h-4.5 px-1 rounded-full bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-[10px] font-black flex items-center justify-center shadow-xs">
+                    <span className="absolute -top-2 -right-2.5 min-w-4.5 h-4.5 px-1 rounded-full bg-brand-500 text-white text-[10px] font-black flex items-center justify-center shadow-xs">
                       {cartCount}
                     </span>
                   )}
@@ -499,7 +499,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                   setMobileMenuOpen(true);
                 }
               }}
-              className="h-10 w-10 flex items-center justify-center rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 border border-slate-900 dark:border-white transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95"
+              className="h-10 w-10 flex items-center justify-center rounded-xl bg-brand-500 hover:bg-brand-600 text-white border border-brand-500 transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95"
               aria-label={isCatalogOpen ? "Katalogni yopish" : "Menyu va sozlamalar"}
               title={isCatalogOpen ? "Katalogni yopish" : "Menyu"}
             >
@@ -543,11 +543,11 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                   to="/shop?category=kir-yuvish-mashinalari"
                   className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
-                      ? 'bg-blue-600 text-white shadow-md ring-2 ring-blue-500/30 font-black'
+                      ? 'bg-brand-500 text-white shadow-md ring-2 ring-brand-500/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
                   }`}
                 >
-                  <Sparkles className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-blue-500'}`} />
+                  <Sparkles className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-brand-500'}`} />
                   <span>Kir Yuvish Mashinalari</span>
                 </Link>
               );
@@ -562,11 +562,11 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                   to="/shop?category=muzlatgichlar"
                   className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
-                      ? 'bg-cyan-600 text-white shadow-md ring-2 ring-cyan-500/30 font-black'
+                      ? 'bg-pink-600 text-white shadow-md ring-2 ring-pink-500/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
                   }`}
                 >
-                  <Snowflake className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-cyan-500'}`} />
+                  <Snowflake className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-pink-500'}`} />
                   <span>Muzlatgichlar</span>
                 </Link>
               );
@@ -581,11 +581,11 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                   to="/shop?category=televizorlar"
                   className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
-                      ? 'bg-indigo-600 text-white shadow-md ring-2 ring-indigo-500/30 font-black'
+                      ? 'bg-rose-600 text-white shadow-md ring-2 ring-rose-500/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
                   }`}
                 >
-                  <Tv className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-indigo-500'}`} />
+                  <Tv className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-rose-500'}`} />
                   <span>Televizorlar</span>
                 </Link>
               );
@@ -600,11 +600,11 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                   to="/shop?category=konditsionerlar"
                   className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
-                      ? 'bg-sky-600 text-white shadow-md ring-2 ring-sky-500/30 font-black'
+                      ? 'bg-fuchsia-600 text-white shadow-md ring-2 ring-fuchsia-500/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
                   }`}
                 >
-                  <Wind className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-sky-500'}`} />
+                  <Wind className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-fuchsia-500'}`} />
                   <span>Konditsionerlar</span>
                 </Link>
               );
@@ -680,7 +680,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
                   }`}
                 >
-                  <Truck className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-400' : 'text-sky-500'}`} />
+                  <Truck className={`w-4 h-4 shrink-0 ${isActive ? 'text-pink-300' : 'text-brand-500'}`} />
                   <span>{t('nav.delivery', 'Yetkazib berish va to‘lov')}</span>
                 </Link>
               );
@@ -764,7 +764,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                       onClick={() => !isDark && toggleTheme()}
                       className={`h-full px-2.5 flex items-center gap-1.5 rounded-md text-xs cursor-pointer transition-all ${
                         isDark
-                          ? 'bg-slate-900 text-indigo-400 font-black shadow-xs'
+                          ? 'bg-slate-900 text-brand-400 font-black shadow-xs'
                           : 'text-slate-500 hover:text-slate-900 dark:hover:text-white font-medium'
                       }`}
                     >
@@ -847,25 +847,25 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                   <Link
                     to="/shop?category=kir-yuvish-mashinalari"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/50"
+                    className="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-brand-600 dark:text-brand-400 bg-brand-50/80 dark:bg-brand-950/20 border border-brand-200/80 dark:border-brand-900/50"
                   >
                     <span className="flex items-center gap-2.5">
                       <Sparkles className="w-4 h-4" />
                       <span>Kir Yuvish Mashinalari</span>
                     </span>
-                    <ChevronRight className="w-4 h-4 text-blue-400" />
+                    <ChevronRight className="w-4 h-4 text-brand-400" />
                   </Link>
 
                   <Link
                     to="/shop?category=muzlatgichlar"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-cyan-600 dark:text-cyan-400 bg-cyan-50/70 dark:bg-cyan-950/20 border border-cyan-200/80 dark:border-cyan-900/50"
+                    className="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-pink-600 dark:text-pink-400 bg-pink-50/80 dark:bg-pink-950/20 border border-pink-200/80 dark:border-pink-900/50"
                   >
                     <span className="flex items-center gap-2.5">
                       <Snowflake className="w-4 h-4" />
                       <span>Muzlatgichlar &amp; Morozilniklar</span>
                     </span>
-                    <ChevronRight className="w-4 h-4 text-cyan-400" />
+                    <ChevronRight className="w-4 h-4 text-pink-400" />
                   </Link>
 
                   <Link
@@ -874,7 +874,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                     className="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-850 transition-colors"
                   >
                     <span className="flex items-center gap-2.5">
-                      <Tv className="w-4 h-4 text-indigo-500" />
+                      <Tv className="w-4 h-4 text-rose-500" />
                       <span>Televizorlar &amp; Audio</span>
                     </span>
                     <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -886,7 +886,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                     className="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-850 transition-colors"
                   >
                     <span className="flex items-center gap-2.5">
-                      <Wind className="w-4 h-4 text-sky-500" />
+                      <Wind className="w-4 h-4 text-fuchsia-500" />
                       <span>Konditsionerlar &amp; Iqlim</span>
                     </span>
                     <ChevronRight className="w-4 h-4 text-slate-400" />

@@ -12,7 +12,7 @@ export default function WishlistPage() {
   if (wishlist.length === 0) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center transition-colors duration-200">
-        <div className="w-20 h-20 rounded-2xl bg-slate-100 dark:bg-slate-800 text-[var(--color-primary-500)] flex items-center justify-center mx-auto mb-4 border border-slate-200 dark:border-slate-700 shadow-xs">
+        <div className="w-20 h-20 rounded-2xl bg-brand-50 dark:bg-brand-950/30 text-brand-500 dark:text-brand-400 flex items-center justify-center mx-auto mb-4 border border-brand-200/70 dark:border-brand-800/50 shadow-xs">
           <Heart className="w-10 h-10" />
         </div>
         <h2 className="text-2xl md:text-3xl font-black text-slate-950 dark:text-white tracking-tight">Sevimlilar ro‘yxati bo‘sh</h2>
@@ -21,7 +21,7 @@ export default function WishlistPage() {
         </p>
         <Link
           to="/shop"
-          className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 border border-slate-900 dark:border-white text-white font-bold text-sm shadow-xs transition-all active:scale-95 cursor-pointer"
+          className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-xs shadow-brand-500/20 transition-all active:scale-95 cursor-pointer"
         >
           Katalogga o‘tish <ArrowRight className="w-4 h-4" />
         </Link>

@@ -129,7 +129,7 @@ export default function ProductCard({ product }) {
         setIsHovered(false);
         setActiveImgIndex(0);
       }}
-      className="group relative flex flex-col h-full min-w-0 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 overflow-hidden cursor-pointer"
+      className="group relative flex flex-col h-full min-w-0 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/10 hover:-translate-y-1 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-500/50 overflow-hidden cursor-pointer"
     >
       {/* 1. Top Image Area - Kvadrat (1:1) va har tomoniga to'liq tegib turadi */}
       <div
@@ -139,7 +139,7 @@ export default function ProductCard({ product }) {
       >
         {/* Chegirma foizi belgisi */}
         {product.discountPercent > 0 && (
-          <span className="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-red-600 text-white tracking-wider shadow-sm pointer-events-none">
+          <span className="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-brand-500 text-white tracking-wider shadow-sm pointer-events-none">
             -{product.discountPercent}%
           </span>
         )}
@@ -310,7 +310,7 @@ export default function ProductCard({ product }) {
                 e.preventDefault();
                 e.stopPropagation();
               }}
-              className="w-full h-9 flex items-center justify-between rounded-xl border-2 border-slate-900 dark:border-white bg-slate-100 dark:bg-slate-900 p-0.5 shadow-xs"
+              className="w-full h-9 flex items-center justify-between rounded-xl border-2 border-brand-500 bg-brand-50 dark:bg-brand-950/30 p-0.5 shadow-xs"
             >
               {/* Kamaytirish tugmasi (-) */}
               <button
@@ -320,15 +320,15 @@ export default function ProductCard({ product }) {
                   e.stopPropagation();
                   updateQuantity(product._id, quantity - 1);
                 }}
-                className="w-8 h-full flex items-center justify-center rounded-lg bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 transition-all cursor-pointer shadow-xs active:scale-90 font-bold"
+                className="w-8 h-full flex items-center justify-center rounded-lg bg-brand-500 hover:bg-brand-600 text-white transition-all cursor-pointer shadow-xs active:scale-90 font-bold"
                 aria-label="Kamaytirish"
                 title="Kamaytirish"
               >
-                <Minus className="w-3.5 h-3.5 text-white dark:text-slate-950 stroke-[2.5]" />
+                <Minus className="w-3.5 h-3.5 text-white stroke-[2.5]" />
               </button>
 
               {/* Miqdor ko'rsatkichi (1, 2, 3...) */}
-              <span className="font-black text-xs text-slate-950 dark:text-white select-none px-2">
+              <span className="font-black text-xs text-brand-600 dark:text-brand-300 select-none px-2">
                 {quantity}
               </span>
 
@@ -340,11 +340,11 @@ export default function ProductCard({ product }) {
                   e.stopPropagation();
                   updateQuantity(product._id, quantity + 1);
                 }}
-                className="w-8 h-full flex items-center justify-center rounded-lg bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 transition-all cursor-pointer shadow-xs active:scale-90 font-bold"
+                className="w-8 h-full flex items-center justify-center rounded-lg bg-brand-500 hover:bg-brand-600 text-white transition-all cursor-pointer shadow-xs active:scale-90 font-bold"
                 aria-label="Ko'paytirish"
                 title="Ko'paytirish"
               >
-                <Plus className="w-3.5 h-3.5 text-white dark:text-slate-950 stroke-[2.5]" />
+                <Plus className="w-3.5 h-3.5 text-white stroke-[2.5]" />
               </button>
             </div>
           ) : (
@@ -356,11 +356,11 @@ export default function ProductCard({ product }) {
                 e.stopPropagation();
                 addToCart(product, 1);
               }}
-              className="w-full h-9 flex items-center justify-center gap-2 rounded-xl bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 border border-slate-900 dark:border-white font-extrabold text-xs transition-all duration-150 cursor-pointer shadow-xs active:scale-[0.98]"
+              className="w-full h-9 flex items-center justify-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white border border-brand-500 font-extrabold text-xs transition-all duration-150 cursor-pointer shadow-xs shadow-brand-500/20 active:scale-[0.98]"
               aria-label={t('product.addToCart')}
             >
-              <ShoppingCart className="w-4 h-4 text-white dark:text-slate-950" />
-              <span className="text-white dark:text-slate-950 font-extrabold">{t('product.addToCart', 'Savatga')}</span>
+              <ShoppingCart className="w-4 h-4 text-white" />
+              <span className="text-white font-extrabold">{t('product.addToCart', 'Savatga')}</span>
             </button>
           )}
         </div>

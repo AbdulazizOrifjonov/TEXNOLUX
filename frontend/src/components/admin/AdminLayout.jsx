@@ -150,8 +150,8 @@ export default function AdminLayout({ activeTab, setActiveTab, searchTerm = '', 
                   }}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer group ${
                     isSelected
-                      ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950 shadow-md translate-x-1'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-950 dark:hover:text-white hover:translate-x-1'
+                      ? 'bg-brand-500 text-white shadow-md shadow-brand-500/25 translate-x-1'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-brand-950/30 hover:text-brand-600 dark:hover:text-brand-300 hover:translate-x-1'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -163,7 +163,7 @@ export default function AdminLayout({ activeTab, setActiveTab, searchTerm = '', 
                   {item.id === 'orders' && newOrdersCount > 0 && (
                     <span
                       className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${
-                        isSelected ? 'bg-white text-slate-950 dark:bg-slate-950 dark:text-white' : 'bg-red-500 text-white animate-pulse'
+                        isSelected ? 'bg-white text-brand-600' : 'bg-brand-500 text-white animate-pulse'
                       }`}
                     >
                       {newOrdersCount}
@@ -209,8 +209,8 @@ export default function AdminLayout({ activeTab, setActiveTab, searchTerm = '', 
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="h-10 hidden xl:flex items-center px-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-500 dark:text-slate-400 font-medium shrink-0">
-              TEXNOLUX Platform /&nbsp;
+            <div className="h-10 hidden xl:flex items-center px-3.5 rounded-xl bg-brand-50/70 dark:bg-brand-950/20 border border-brand-200/70 dark:border-brand-800/40 text-xs text-slate-500 dark:text-slate-400 font-medium shrink-0">
+              <span className="font-bold text-brand-500 dark:text-brand-400">OSON NASIYA</span>&nbsp;/&nbsp;
               <span className="font-extrabold text-slate-900 dark:text-white capitalize">
                 {menuLabels[activeTab]?.[lang] || activeTab}
               </span>
@@ -231,7 +231,7 @@ export default function AdminLayout({ activeTab, setActiveTab, searchTerm = '', 
                   ? 'Search...'
                   : 'Qidiruv...'
               }
-              className="w-full h-10 pl-9 pr-7 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-slate-900 dark:focus:border-white outline-none transition-all box-border truncate"
+              className="w-full h-10 pl-9 pr-7 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-brand-500 dark:focus:border-brand-400 outline-none transition-all box-border truncate"
             />
             {searchTerm && (
               <button
@@ -252,7 +252,7 @@ export default function AdminLayout({ activeTab, setActiveTab, searchTerm = '', 
               onClick={() => {
                 setActiveTab('orders');
               }}
-              className="relative h-10 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 rounded-xl bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 font-extrabold text-xs shadow-xs hover:shadow active:scale-95 transition-all cursor-pointer box-border shrink-0 border border-slate-900 dark:border-white"
+              className="relative h-10 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-xs shadow-xs shadow-brand-500/20 hover:shadow active:scale-95 transition-all cursor-pointer box-border shrink-0 border border-brand-500"
               title="Tushgan barcha zayavkalar paneliga o'tish"
             >
               <Bell className="w-4 h-4" />
@@ -260,11 +260,11 @@ export default function AdminLayout({ activeTab, setActiveTab, searchTerm = '', 
                 {lang === 'ru' ? 'Заявки' : lang === 'en' ? 'Leads' : 'Zayavkalar'}
               </span>
               {newOrdersCount > 0 ? (
-                <span className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-black shadow-2xs">
+                <span className="px-1.5 py-0.5 rounded-full bg-white text-brand-600 text-[10px] font-black shadow-2xs">
                   {newOrdersCount}
                 </span>
               ) : (
-                <span className="text-[10px] opacity-80">({zayavkalar.length})</span>
+                <span className="text-[10px] opacity-85">({zayavkalar.length})</span>
               )}
             </button>
 
@@ -274,14 +274,14 @@ export default function AdminLayout({ activeTab, setActiveTab, searchTerm = '', 
               onClick={toggleTheme}
               className={`h-10 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer border shadow-2xs box-border shrink-0 ${
                 isDark
-                  ? 'bg-slate-800 hover:bg-slate-700 border-indigo-500/50 text-indigo-300'
+                  ? 'bg-slate-800 hover:bg-slate-700 border-brand-500/40 text-pink-300'
                   : 'bg-amber-100/80 hover:bg-amber-100 border-amber-300 text-amber-900'
               }`}
               title={isDark ? "Kunduzgi rejim (Kun) ga o'tish" : "Tungi rejim (Tun) ga o'tish"}
             >
               {isDark ? (
                 <>
-                  <Moon className="w-4 h-4 text-indigo-400 fill-indigo-400" />
+                  <Moon className="w-4 h-4 text-brand-400 fill-brand-400" />
                   <span className="hidden md:inline font-extrabold">Tun</span>
                 </>
               ) : (
@@ -311,8 +311,8 @@ export default function AdminLayout({ activeTab, setActiveTab, searchTerm = '', 
                   onClick={() => setLang(l)}
                   className={`h-full px-2.5 sm:px-3 flex items-center justify-center rounded-lg text-xs uppercase cursor-pointer transition-all ${
                     lang === l
-                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xs font-black'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-extrabold'
+                      ? 'bg-brand-500 text-white shadow-2xs font-black'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-300 font-extrabold'
                   }`}
                 >
                   {l}
@@ -329,8 +329,8 @@ export default function AdminLayout({ activeTab, setActiveTab, searchTerm = '', 
                   {isSupabaseConfigured ? "Bog'langan" : "Tayyor (Online)"}
                 </span>
               </div>
-              <div className="h-10 w-10 rounded-xl bg-black border border-white/20 text-white flex items-center justify-center font-black text-sm shadow-2xs shrink-0 cursor-default" title="Admin (TEXNOLUX)">
-                A
+              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-500 to-rose-600 border border-brand-400/50 text-white flex items-center justify-center font-black text-sm shadow-xs shadow-brand-500/20 shrink-0 cursor-default" title="Admin (OSON NASIYA)">
+                ON
               </div>
             </div>
           </div>

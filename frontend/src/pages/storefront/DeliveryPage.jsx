@@ -8,7 +8,7 @@ export default function DeliveryPage() {
         Yetkazib berish va to‘lov shartlari
       </h1>
       <p className="text-sm text-slate-500 dark:text-slate-400 mb-8 font-medium">
-        NSB NEW STAR BUKHARA do‘koni barcha mijozlarga eng qulay va tezkor xizmatni taqdim etadi.
+        OSON NASIYA do‘koni barcha mijozlarga eng qulay va tezkor xizmatni taqdim etadi.
       </p>
 
       {/* Grid of 3 Information Cards */}
@@ -21,8 +21,8 @@ export default function DeliveryPage() {
           </p>
         </div>
 
-        <div className="p-6 rounded-2xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/50 shadow-xs transition-colors">
-          <CreditCard className="w-8 h-8 text-blue-600 dark:text-blue-400 mb-3" />
+        <div className="p-6 rounded-2xl bg-brand-50/70 dark:bg-brand-950/20 border border-brand-100 dark:border-brand-900/50 shadow-xs transition-colors">
+          <CreditCard className="w-8 h-8 text-brand-500 dark:text-brand-400 mb-3" />
           <h3 className="font-extrabold text-base text-slate-900 dark:text-white mb-1">Barcha to‘lov turlari</h3>
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             Click, Payme, Uzcard, Humo, naqd pul yoki korxonalar uchun QQS hisob-faktura orqali.

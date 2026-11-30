@@ -17,14 +17,14 @@ export default function Footer() {
               <BrandLogo size="md" showTagline darkSurface />
             </div>
             <p className="text-xs leading-relaxed text-slate-400 mb-4">
-              {t('footer.desc', 'TEXNOLUX — maishiy texnika, kir yuvish mashinalari, muzlatgichlar, televizor va konditsionerlar rasmiy do‘koni.')}
+              {t('footer.desc', 'OSON NASIYA — maishiy texnika, kir yuvish mashinalari, muzlatgichlar, televizor va konditsionerlar rasmiy do‘koni.')}
             </p>
             <div className="flex flex-col gap-2.5 text-xs">
               <a
                 href="tel:+998900000000"
                 className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
               >
-                <Phone className="w-4 h-4 text-slate-400" />
+                <Phone className="w-4 h-4 text-brand-400" />
                 +998 (90) 000-00-00
               </a>
               <a
@@ -33,7 +33,7 @@ export default function Footer() {
                 rel="noreferrer"
                 className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
               >
-                <Send className="w-4 h-4 text-sky-400" />
+                <Send className="w-4 h-4 text-brand-400" />
                 {import.meta.env.VITE_TELEGRAM_HANDLE || '@ReferalPeople_bot'}
               </a>
               <a
@@ -161,7 +161,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-slate-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© 2026 "TEXNOLUX" — Ishonchli va Barakali. {t('footer.rights')}</p>
+          <p>© 2026 "OSON NASIYA" — Sklad • Savdo. {t('footer.rights')}</p>
           <p className="flex items-center gap-2">
             <span>{t('footer.vatRegistered')}</span>
           </p>

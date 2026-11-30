@@ -9,12 +9,12 @@ export default function PromoTiles() {
   const tiles = [
     {
       badge: 'Kir Yuvish Mashinalari',
-      badgeColor: 'text-blue-600 dark:text-sky-400',
+      badgeColor: 'text-brand-500 dark:text-brand-400',
       title: 'Avtomat & Inverter Modellar',
       desc: '6 kg dan 12 kg gacha tejamkor va shovqinsiz kir yuvish mashinalari',
       link: '/shop?category=kir-yuvish-mashinalari',
-      bgColor: 'bg-[var(--color-tile-1)] dark:bg-[#131c29]',
-      borderColor: 'border-sky-100 dark:border-[#1e2f47]',
+      bgColor: 'bg-brand-50/75 dark:bg-[#1e0a14]',
+      borderColor: 'border-brand-100 dark:border-brand-500/25',
       img: 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&auto=format&fit=crop&q=80',
     },
     {
@@ -56,7 +56,7 @@ export default function PromoTiles() {
                 {tile.title}
               </div>
               <div className="mt-1 text-[12px] text-slate-600 dark:text-slate-300">{tile.desc}</div>
-              <div className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-bold text-slate-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
+              <div className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-bold text-slate-950 dark:text-white group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors">
                 {t('promo.go', 'Ko‘rish')} <ArrowRight className="w-3.5 h-3.5" />
               </div>
             </div>

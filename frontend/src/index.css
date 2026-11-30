@@ -8,36 +8,36 @@
   :root {
     --nsb-navbar-height: 104px;
     --nsb-header-height: 104px;
-    --color-primary-50: #f4f4f5;
-    --color-primary-100: #e4e4e7;
-    --color-primary-200: #d4d4d8;
-    --color-primary-300: #a1a1aa;
-    --color-primary-400: #52525b;
-    --color-primary-500: #09090b;
-    --color-primary-600: #18181b;
-    --color-primary-700: #27272a;
-    --color-soft: #f4f4f5;
+    --color-primary-50: #fff1f5;
+    --color-primary-100: #ffe4ec;
+    --color-primary-200: #fecdd9;
+    --color-primary-300: #fda4ba;
+    --color-primary-400: #fb7195;
+    --color-primary-500: #e80158;
+    --color-primary-600: #d0014f;
+    --color-primary-700: #ad0042;
+    --color-soft: #fff8fa;
     --color-ink: #09090b;
     --color-ink-2: #27272a;
     --color-mute: #71717a;
     --color-hairline: #e4e4e7;
     --color-surface: #ffffff;
-    --color-sale: #ef4444;
-    --color-accent-2: #e4e4e7;
-    --color-tile-1: #f8fafc;
+    --color-sale: #e80158;
+    --color-accent-2: #ffe4ec;
+    --color-tile-1: #fff5f8;
     --color-tile-2: #f4f4f5;
     --color-tile-3: #f1f5f9;
   }
 
   html.dark {
-    --color-primary-50: #18181b;
-    --color-primary-100: #27272a;
-    --color-primary-200: #3f3f46;
-    --color-primary-300: #52525b;
-    --color-primary-400: #a1a1aa;
-    --color-primary-500: #ffffff;
-    --color-primary-600: #f4f4f5;
-    --color-primary-700: #e4e4e7;
+    --color-primary-50: #290717;
+    --color-primary-100: #450a24;
+    --color-primary-200: #6b0f37;
+    --color-primary-300: #90043b;
+    --color-primary-400: #fda4ba;
+    --color-primary-500: #fb7195;
+    --color-primary-600: #f43f5e;
+    --color-primary-700: #fda4ba;
     --color-soft: #09090b;
     --color-ink: #ffffff;
     --color-ink-2: #e4e4e7;
@@ -223,11 +223,29 @@ html.dark .hover-glow-violet:hover {
   box-shadow: 0 14px 32px -6px rgba(139, 92, 246, 0.35) !important;
 }
 
+.hover-glow-pink:hover {
+  border-color: rgba(232, 1, 88, 0.75) !important;
+  box-shadow: 0 14px 30px -8px rgba(232, 1, 88, 0.25) !important;
+}
+html.dark .hover-glow-pink:hover {
+  border-color: rgba(244, 114, 182, 0.85) !important;
+  box-shadow: 0 14px 32px -6px rgba(232, 1, 88, 0.38) !important;
+}
+
 .hover-glow-sky:hover {
   border-color: rgba(14, 165, 233, 0.75) !important;
   box-shadow: 0 14px 30px -8px rgba(14, 165, 233, 0.25) !important;
 }
-html.dark .hover-glow-sky:hover {
+html.dark .hover-glow-pink:hover {
+  border-color: rgba(232, 1, 88, 0.75) !important;
+  box-shadow: 0 14px 30px -8px rgba(232, 1, 88, 0.25) !important;
+}
+html.dark .hover-glow-pink:hover {
+  border-color: rgba(244, 114, 182, 0.85) !important;
+  box-shadow: 0 14px 32px -6px rgba(232, 1, 88, 0.38) !important;
+}
+
+.hover-glow-sky:hover {
   border-color: rgba(56, 189, 248, 0.85) !important;
   box-shadow: 0 14px 32px -6px rgba(14, 165, 233, 0.35) !important;
 }

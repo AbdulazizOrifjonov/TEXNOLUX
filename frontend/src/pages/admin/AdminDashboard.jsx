@@ -102,7 +102,7 @@ export default function AdminDashboard() {
 
   // Settings state
   const [settings, setSettings] = useState({
-    storeName: 'TEXNOLUX',
+    storeName: 'OSON NASIYA',
     phone: '+998 90 000 00 00',
     telegram: '@ReferalPeople_bot',
     address: 'Toshkent / O‘zbekiston',
@@ -142,67 +142,66 @@ export default function AdminDashboard() {
       { _id: 'cash', count: 1, total: 850000 }
     ],
     categoryCounts: [
-      { _id: 'Podstavka & Skameykalar', count: 3 },
-      { _id: 'Trenajorlar & Kardio', count: 3 },
-      { _id: 'Gantellar & Shtangalar', count: 2 },
-      { _id: 'Sport Kiyimlari', count: 2 },
-      { _id: 'Krossovkalar & Poyabzal', count: 1 },
-      { _id: 'Fitnes Aksessuarlari', count: 1 }
+      { _id: 'Kir Yuvish Mashinalari', count: 14 },
+      { _id: 'Oshxona Texnikasi', count: 12 },
+      { _id: 'Muzlatgichlar', count: 8 },
+      { _id: 'Uy Tozalash Texnikasi', count: 6 },
+      { _id: 'Konditsionerlar', count: 4 }
     ],
     lowStockProducts: [
-      { _id: 'low1', title: 'Gantel podstavka SC80263', sku: '0455763', stock: 5, category: 'Podstavka & Skameykalar', price: 960000, images: ['/uploads/gantel-podstavka-sc80263.png'] },
-      { _id: 'low2', title: 'Ko‘p Funksiyali Kuch Trenajori Multi-Gym HG-500', sku: 'GYM-HG500-STATION', stock: 2, category: 'Trenajorlar & Kardio', price: 22800000, images: ['https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&auto=format&fit=crop&q=80'] },
-      { _id: 'low3', title: '2-Qavatli Universal Gantel Stoykasi SC80270', sku: '0455770', stock: 4, category: 'Podstavka & Skameykalar', price: 1850000, images: ['https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=600&auto=format&fit=crop&q=80'] }
+      { _id: 'low1', title: 'Rulls 10 kg Avtomat Kir Yuvish Mashinasi', sku: 'OSN-1001', stock: 3, category: 'Kir Yuvish Mashinalari', price: 3540000, images: ['https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&auto=format&fit=crop&q=80'] },
+      { _id: 'low2', title: 'Immer 4-Eshikli Total No Frost Muzlatgich', sku: 'OSN-2044', stock: 2, category: 'Muzlatgichlar', price: 7850000, images: ['https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&auto=format&fit=crop&q=80'] },
+      { _id: 'low3', title: 'AUX ASW-H12A4 Inverter Konditsioner', sku: 'OSN-3012', stock: 4, category: 'Konditsionerlar', price: 4250000, images: ['https://images.unsplash.com/photo-1628744876497-eb30460be9f6?w=600&auto=format&fit=crop&q=80'] }
     ],
     topProducts: [
-      { _id: 'top1', title: 'Gantel podstavka SC80263', category: 'Podstavka & Skameykalar', price: 960000, stock: 15, images: ['/uploads/gantel-podstavka-sc80263.png'], soldCount: 48 },
-      { _id: 'top2', title: 'Professional Yugurish Yo‘lakchasi ProForm T800', category: 'Trenajorlar & Kardio', price: 14500000, stock: 4, images: ['https://images.unsplash.com/photo-1576678927484-cc907957088c?w=600&auto=format&fit=crop&q=80'], soldCount: 22 },
-      { _id: 'top3', title: 'Hexagonal Kauchuk Gantellar To‘plami (2x10kg)', category: 'Gantellar & Shtangalar', price: 680000, stock: 18, images: ['https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&auto=format&fit=crop&q=80'], soldCount: 35 },
-      { _id: 'top4', title: 'Ko‘p Funksiyali Kuch Trenajori Multi-Gym HG-500', category: 'Trenajorlar & Kardio', price: 22800000, stock: 2, images: ['https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&auto=format&fit=crop&q=80'], soldCount: 12 },
-      { _id: 'top5', title: 'Kombinatsiyalangan Devoriy Turnik-Brus 3-in-1', category: 'Trenajorlar & Kardio', price: 850000, stock: 25, images: ['https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=600&auto=format&fit=crop&q=80'], soldCount: 29 }
+      { _id: 'top1', title: 'Rulls 10 kg Avtomat Kir Yuvish Mashinasi', category: 'Kir Yuvish Mashinalari', price: 3540000, stock: 12, images: ['https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&auto=format&fit=crop&q=80'], soldCount: 48 },
+      { _id: 'top2', title: 'Immer 4-Eshikli No Frost Muzlatgich', category: 'Muzlatgichlar', price: 7850000, stock: 6, images: ['https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&auto=format&fit=crop&q=80'], soldCount: 24 },
+      { _id: 'top3', title: 'Snappro Bohn V18 Simsiz Changyutgich', category: 'Uy Tozalash Texnikasi', price: 1450000, stock: 18, images: ['https://images.unsplash.com/photo-1558317374-067fb5f30001?w=600&auto=format&fit=crop&q=80'], soldCount: 35 },
+      { _id: 'top4', title: 'Ziffler Idish Yuvish Mashinasi', category: 'Oshxona Texnikasi', price: 4950000, stock: 5, images: ['https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=600&auto=format&fit=crop&q=80'], soldCount: 15 },
+      { _id: 'top5', title: 'AUX Inverter Split Konditsioner 12/18', category: 'Konditsionerlar', price: 4250000, stock: 9, images: ['https://images.unsplash.com/photo-1628744876497-eb30460be9f6?w=600&auto=format&fit=crop&q=80'], soldCount: 29 }
     ],
     recentOrders: [
       {
         _id: 'ord1',
-        orderNumber: 'NSB-902101',
-        customerDetails: { fullName: 'Farrux Saidov', phone: '+998 94 222 10 30', city: 'Buxoro shahri', address: 'Ibn Sino ko‘chasi, 24-uy' },
-        totalAmount: 1640000,
+        orderNumber: 'OSN-902101',
+        customerDetails: { fullName: 'Farrux Saidov', phone: '+998 94 222 10 30', city: 'Toshkent shahri', address: 'Chilonzor 12, 24-uy' },
+        totalAmount: 3540000,
         paymentMethod: 'click',
         orderStatus: 'new',
         createdAt: new Date().toISOString()
       },
       {
         _id: 'ord2',
-        orderNumber: 'NSB-902102',
-        customerDetails: { fullName: 'Nodira Xoliqova', phone: '+998 93 333 88 99', city: 'Kogon tumani', address: 'Navoiy shoh ko‘chasi, 8-uy' },
-        totalAmount: 14500000,
+        orderNumber: 'OSN-902102',
+        customerDetails: { fullName: 'Nodira Xoliqova', phone: '+998 93 333 88 99', city: 'Samarqand shahri', address: 'Mirzo Ulug‘bek ko‘chasi, 8-uy' },
+        totalAmount: 7850000,
         paymentMethod: 'payme',
         orderStatus: 'processing',
         createdAt: new Date(Date.now() - 3600000 * 4).toISOString()
       },
       {
         _id: 'ord3',
-        orderNumber: 'NSB-902103',
-        customerDetails: { fullName: 'Sherzod Po‘latov («Bukhara Fitness»)', phone: '+998 97 123 98 76', city: 'Buxoro shahri', address: 'Abu Ali Ibn Sino 88, Fitnes Zal' },
-        totalAmount: 22800000,
+        orderNumber: 'OSN-902103',
+        customerDetails: { fullName: 'Sherzod Po‘latov («Mega Savdo»)', phone: '+998 97 123 98 76', city: 'Buxoro shahri', address: 'Abu Ali Ibn Sino 88, Savdo Markazi' },
+        totalAmount: 14500000,
         paymentMethod: 'bank_transfer',
         orderStatus: 'delivered',
         createdAt: new Date(Date.now() - 86400000).toISOString()
       },
       {
         _id: 'ord4',
-        orderNumber: 'NSB-902104',
-        customerDetails: { fullName: 'Shahzod Aliyev', phone: '+998 91 445 11 22', city: 'Buxoro shahri', address: 'Somoniylar ko‘chasi, 12-uy' },
-        totalAmount: 850000,
+        orderNumber: 'OSN-902104',
+        customerDetails: { fullName: 'Shahzod Aliyev', phone: '+998 91 445 11 22', city: 'Toshkent shahri', address: 'Yunusobod 4-mavze, 12-uy' },
+        totalAmount: 1450000,
         paymentMethod: 'cash',
         orderStatus: 'delivered',
         createdAt: new Date(Date.now() - 86400000 * 2).toISOString()
       },
       {
         _id: 'ord5',
-        orderNumber: 'NSB-902105',
-        customerDetails: { fullName: 'Jamshid Ergashev', phone: '+998 91 445 78 90', city: 'G‘ijduvon tumani', address: 'Yusuf Hamadoniy ko‘chasi, 45-uy' },
-        totalAmount: 1850000,
+        orderNumber: 'OSN-902105',
+        customerDetails: { fullName: 'Jamshid Ergashev', phone: '+998 91 445 78 90', city: 'Farg‘ona shahri', address: 'Al-Farg‘oniy ko‘chasi, 45-uy' },
+        totalAmount: 4250000,
         paymentMethod: 'click',
         orderStatus: 'new',
         createdAt: new Date(Date.now() - 3600000 * 2).toISOString()
@@ -271,32 +270,32 @@ export default function AdminDashboard() {
   const fallbackBanners = [
     {
       _id: 'ban-1',
-      title: 'Original Sport Kiyimlari va Poyabzallar',
-      subtitle: 'Nike, Adidas, Jordan, Under Armour va Gymshark mahsulotlari eng yaxshi narxlarda.',
-      badge: 'WYUE RASMIY KOLLEKSIYASI',
-      link: '/shop',
+      title: 'Zamonaviy Kir Yuvish Mashinalari',
+      subtitle: 'Rulls, LG, Samsung va Artel inverter modellariga rasmiy kafolat bilan qulay narxlar.',
+      badge: 'OSON NASIYA RASMIY DO‘KONI',
+      link: '/shop?category=kir-yuvish-mashinalari',
       type: 'hero',
-      image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?w=1600&auto=format&fit=crop&q=80',
+      image: 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=1600&auto=format&fit=crop&q=80',
       isActive: true
     },
     {
       _id: 'ban-2',
-      title: 'Nike Air Jordan & Streetwear Kolleksiyasi',
-      subtitle: 'Krossovkalar, hudi va sport shimlari original sifatda. 100% kafolatlangan brend tovarlar.',
-      badge: 'YANGI KOLLEKSIYA 2026',
-      link: '/shop/krossovkalar',
+      title: 'No Frost Muzlatgichlar & Morozilniklar',
+      subtitle: 'Uy va savdo do‘konlari uchun keng assortimentdagi tejamkor muzlatgichlar.',
+      badge: 'YANGI KELGANLAR 2026',
+      link: '/shop?category=muzlatgichlar',
       type: 'hero',
-      image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=1600&auto=format&fit=crop&q=80',
+      image: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=1600&auto=format&fit=crop&q=80',
       isActive: true
     },
     {
       _id: 'ban-3',
-      title: 'Fitnes & Mashg‘ulot Jihozlari',
-      subtitle: 'Uy va zal uchun professional gantellar, skameykalar, sport sumkalari va aksessuarlar.',
-      badge: 'ZAL VA FITNES UCHUN',
-      link: '/shop/fitnes-trenajor',
+      title: 'Oshxona & Tozalash Texnikalari',
+      subtitle: 'Gaz plitalar, mikroto‘lqinli pechlar, changyutgichlar va bug‘li dazmollar.',
+      badge: 'SKLAD • SAVDO',
+      link: '/shop?category=oshxona-texnikasi',
       type: 'hero',
-      image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=1600&auto=format&fit=crop&q=80',
+      image: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1600&auto=format&fit=crop&q=80',
       isActive: true
     }
   ];
@@ -304,7 +303,7 @@ export default function AdminDashboard() {
   const fallbackCoupons = [
     {
       _id: 'coup-1',
-      code: 'NSB2026',
+      code: 'OSON2026',
       discountPercent: 10,
       minOrderAmount: 200000,
       expiryDate: '2026-12-31',
@@ -312,26 +311,26 @@ export default function AdminDashboard() {
     },
     {
       _id: 'coup-2',
-      code: 'SPORT_START',
+      code: 'SKLAD15',
       discountPercent: 15,
       minOrderAmount: 500000,
-      expiryDate: '2026-06-01',
+      expiryDate: '2026-12-31',
       status: 'Faol'
     },
     {
       _id: 'coup-3',
-      code: 'VIP_BUKHARA',
+      code: 'VIP_MIJOZ',
       discountPercent: 20,
       minOrderAmount: 1500000,
-      expiryDate: '2026-09-01',
+      expiryDate: '2026-12-31',
       status: 'Faol'
     },
     {
       _id: 'coup-4',
-      code: 'RAMAZON_SPECIAL',
+      code: 'TEXNIKA12',
       discountPercent: 12,
       minOrderAmount: 300000,
-      expiryDate: '2026-05-15',
+      expiryDate: '2026-12-31',
       status: 'Faol'
     }
   ];
@@ -341,27 +340,27 @@ export default function AdminDashboard() {
       _id: 'rev-1',
       userName: 'Bekzod Karimov',
       rating: 5,
-      productTitle: 'Nike Air Jordan 1 Retro High OG',
-      comment: 'Nike Air Jordan 1 original sifati ajoyib, oyoqqa juda qulay o‘tirdi. WYUE ga tezkor yetkazib berish uchun rahmat!',
-      createdAt: '2026-03-01',
+      productTitle: 'Rulls 10 kg Avtomat Kir Yuvish Mashinasi',
+      comment: 'Rulls 10 kg kir yuvish mashinasi sifati ajoyib, juda jim ishlaydi. OSON NASIYA ga tezkor yetkazib berish uchun rahmat!',
+      createdAt: '2026-11-01',
       status: 'approved'
     },
     {
       _id: 'rev-2',
       userName: 'Dilnoza Rustamova',
       rating: 5,
-      productTitle: 'Gymshark Vital Seamless Leggins',
-      comment: 'Fitnes uchun eng zo‘r tanlov. Mato sifati cho‘ziluvchan, mashg‘ulot paytida judayam qulay. Tavsiya qilaman!',
-      createdAt: '2026-02-24',
+      productTitle: 'Immer 4-Eshikli Total No Frost Muzlatgich',
+      comment: 'Juda chiroyli dizayn, jim ishlaydi va muzxonasi keng. Yetkazib berish xizmati ham a’lo darajada!',
+      createdAt: '2026-10-24',
       status: 'approved'
     },
     {
       _id: 'rev-3',
       userName: 'Azizbek Mirzayev',
       rating: 5,
-      productTitle: 'Hexagonal Gantellar To‘plami (2x10kg)',
-      comment: 'Hexagonal gantellar sifati juda baland, rezina qoplami sifatli. Uy sharoitida trenirovka uchun ayni muddao.',
-      createdAt: '2026-02-15',
+      productTitle: 'Snappro Bohn V18 Simsiz Changyutgich',
+      comment: 'Quvvati juda kuchli, gilamlarni ham toza tortadi. Rasmiy kafolat bilan keldi.',
+      createdAt: '2026-10-15',
       status: 'approved'
     }
   ];
@@ -468,8 +467,8 @@ export default function AdminDashboard() {
         oldPrice: product.oldPrice || '',
         stock: product.stock,
         category: product.category,
-        categorySlug: product.categorySlug || 'stoykalar',
-        brand: product.brand || 'Sport Line',
+        categorySlug: product.categorySlug || 'oshxona-texnikasi',
+        brand: product.brand || 'OSON NASIYA',
         description: product.description || '',
         images: product.images?.length ? product.images : [''],
         isBestseller: product.isBestseller || false,
@@ -485,8 +484,8 @@ export default function AdminDashboard() {
         price: '',
         oldPrice: '',
         stock: 10,
-        category: categories?.[0]?.name || 'Trenajorlar & Kardio',
-        categorySlug: categories?.[0]?.slug || 'trenajorlar',
+        category: categories?.[0]?.name || 'Oshxona Texnikasi',
+        categorySlug: categories?.[0]?.slug || 'oshxona-texnikasi',
         brand: '',
         description: '',
         images: [],
@@ -572,7 +571,7 @@ export default function AdminDashboard() {
         const b2bRev = curStats.b2bRevenue ?? fallbackStats.b2bRevenue;
         const retailRev = Math.max(0, totalRev - b2bRev);
         const totalOrd = curStats.totalOrders ?? fallbackStats.totalOrders;
-        const aov = curStats.averageOrderValue || (totalOrd > 0 ? Math.round(totalRev / totalOrd) : fallbackStats.averageOrderValue);
+        const aov = curStats.averageOrderValue ?? (totalOrd > 0 ? Math.round(totalRev / totalOrd) : 0);
         const totalProd = curStats.totalProducts ?? fallbackStats.totalProducts;
         const totalCust = curStats.totalCustomers ?? fallbackStats.totalCustomers;
 
@@ -582,10 +581,19 @@ export default function AdminDashboard() {
         const delivCount = curStats.statusCounts?.find(s => s._id === 'delivered')?.count ?? fallbackStats.statusCounts.find(s => s._id === 'delivered')?.count ?? 2;
         const cancCount = curStats.statusCounts?.find(s => s._id === 'cancelled')?.count ?? 0;
 
-        const dailySales = curStats.dailySales || fallbackStats.dailySales;
-        const maxDailyRev = Math.max(...dailySales.map(d => d.revenue), 1);
+        const dailySales = (curStats.dailySales && curStats.dailySales.length) ? curStats.dailySales : fallbackStats.dailySales;
+        const maxDailyRev = Math.max(...dailySales.map(d => d.revenue || 0), 1);
+        const peakDay = dailySales.reduce((best, cur) => ((cur.revenue || 0) > (best?.revenue || 0) ? cur : best), dailySales[0]);
 
-        const paymentCounts = curStats.paymentCounts || fallbackStats.paymentCounts;
+        const rawPayments = (curStats.paymentCounts && curStats.paymentCounts.length > 0)
+          ? curStats.paymentCounts
+          : [
+              { _id: 'click', count: 0, total: 0 },
+              { _id: 'payme', count: 0, total: 0 },
+              { _id: 'cash', count: 0, total: 0 },
+              { _id: 'bank_transfer', count: 0, total: 0 }
+            ];
+        const paymentCounts = rawPayments;
         const totalPaymentSum = paymentCounts.reduce((sum, p) => sum + (p.total || 0), 0) || totalRev;
 
         const lowStockItems = curStats.lowStockProducts?.length ? curStats.lowStockProducts : fallbackStats.lowStockProducts;
@@ -620,7 +628,7 @@ export default function AdminDashboard() {
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                  WYUE E-Commerce Tizimi — Savdo hajmi, tushumlar dinamikasi, ombor qoldiqlari va mijozlar tahlili.
+                  OSON NASIYA Platformasi — Savdo hajmi, tushumlar dinamikasi, ombor qoldiqlari va mijozlar tahlili.
                 </p>
               </div>
 
@@ -639,8 +647,8 @@ export default function AdminDashboard() {
                       onClick={() => setOverviewPeriod(p.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
                         overviewPeriod === p.id
-                          ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                          ? 'bg-brand-500 text-white shadow-xs'
+                          : 'text-slate-600 dark:text-slate-400 hover:text-brand-500 dark:hover:text-brand-300'
                       }`}
                     >
                       {p.label}
@@ -655,14 +663,14 @@ export default function AdminDashboard() {
                   className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold transition-all shadow-2xs cursor-pointer active:scale-95"
                   title="Ma'lumotlarni yangilash"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 ${refreshingStats ? 'animate-spin text-[var(--color-primary-500)]' : ''}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 ${refreshingStats ? 'animate-spin text-brand-500' : ''}`} />
                   <span className="hidden sm:inline">Yangilash</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={exportOrdersToCSV}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 text-xs font-black shadow-xs active:scale-95 transition-all cursor-pointer border border-slate-900 dark:border-white hover:shadow-md"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-black shadow-xs shadow-brand-500/20 active:scale-95 transition-all cursor-pointer border border-brand-500 hover:shadow-md"
                   title="Hisobotni CSV formatida yuklab olish"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -754,14 +762,14 @@ export default function AdminDashboard() {
               {/* Card 4: Aktiv Mahsulotlar */}
               <div
                 onClick={() => setActiveTab('products')}
-                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-sky hover:border-sky-400 dark:hover:border-sky-500 transition-all duration-300 group cursor-pointer"
+                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover-lift hover-glow-pink hover:border-brand-400 dark:hover:border-brand-500 transition-all duration-300 group cursor-pointer"
                 title="Barcha mahsulotlar ro‘yxatini ochish"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                     Mahsulotlar
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
+                  <div className="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-500 dark:text-brand-400 flex items-center justify-center font-black group-hover:scale-115 group-hover:rotate-6 transition-all duration-300 shadow-2xs">
                     <Package className="w-5 h-5" />
                   </div>
                 </div>
@@ -770,13 +778,13 @@ export default function AdminDashboard() {
                     {totalProd} <span className="text-xs font-bold text-slate-400">tovar</span>
                   </div>
                   <div className="flex items-center gap-1.5 mt-2 text-[11px]">
-                    <span className="inline-flex items-center gap-0.5 font-extrabold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-1.5 py-0.5 rounded-md">
+                    <span className="inline-flex items-center gap-0.5 font-extrabold text-brand-500 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/60 px-1.5 py-0.5 rounded-md">
                       Barchasini boshqarish
                     </span>
                     <span className="text-slate-400 font-medium">CRUD</span>
                   </div>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-sky-600 dark:text-sky-400 font-bold flex items-center justify-between">
+                <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[10px] text-brand-500 dark:text-brand-400 font-bold flex items-center justify-between">
                   <span>Ro‘yxatni ochish</span>
                   <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -855,9 +863,11 @@ export default function AdminDashboard() {
                         Kunlik sotuv summasi va qabul qilingan buyurtmalar soni
                       </p>
                     </div>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/60 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-black self-start sm:self-auto">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/60 border border-brand-200/70 dark:border-brand-800/60 text-brand-600 dark:text-brand-300 text-xs font-black self-start sm:self-auto">
                       <Sparkles className="w-3.5 h-3.5" />
-                      Eng faol kun: Shanba (41.4M so‘m)
+                      {(peakDay?.revenue || 0) > 0
+                        ? `Eng faol kun: ${peakDay.day} (${(peakDay.revenue / 1000000).toFixed(1)}M so‘m)`
+                        : 'Hozircha buyurtmalar kutilmoqda'}
                     </div>
                   </div>
 
@@ -865,22 +875,23 @@ export default function AdminDashboard() {
                   <div className="pt-6 pb-2">
                     <div className="h-48 sm:h-56 flex items-end justify-between gap-2 sm:gap-4 px-2">
                       {dailySales.map((item, idx) => {
-                        const heightPct = Math.max(18, Math.round((item.revenue / maxDailyRev) * 100));
-                        const isHighest = item.revenue === maxDailyRev;
+                        const revVal = item.revenue || 0;
+                        const heightPct = revVal > 0 ? Math.max(18, Math.round((revVal / maxDailyRev) * 100)) : 14;
+                        const isHighest = revVal > 0 && revVal === maxDailyRev;
                         return (
                           <div key={idx} className="flex-1 flex flex-col items-center h-full justify-end group">
                             {/* Value tooltip on top */}
-                            <div className="text-[10px] sm:text-[11px] font-black text-slate-700 dark:text-slate-300 mb-1.5 group-hover:text-[var(--color-primary-600)] transition-colors">
+                            <div className="text-[10px] sm:text-[11px] font-black text-slate-700 dark:text-slate-300 mb-1.5 group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors">
                               {(item.revenue / 1000000).toFixed(1)}M
                             </div>
 
                             {/* Bar Column */}
-                            <div className="w-full max-w-[42px] relative flex flex-col justify-end rounded-t-xl overflow-hidden bg-slate-100 dark:bg-slate-800/80 group-hover:bg-slate-200/80 transition-all" style={{ height: `${heightPct}%` }}>
+                            <div className="w-full max-w-[42px] relative flex flex-col justify-end rounded-t-xl overflow-hidden bg-slate-100 dark:bg-slate-800/80 group-hover:bg-brand-50 dark:group-hover:bg-slate-800 transition-all" style={{ height: `${heightPct}%` }}>
                               <div
                                 className={`w-full h-full rounded-t-xl transition-all duration-300 group-hover:brightness-110 ${
                                   isHighest
-                                    ? 'bg-gradient-to-t from-[var(--color-primary-600)] to-pink-500 shadow-md'
-                                    : 'bg-gradient-to-t from-slate-400/80 to-slate-300 dark:from-slate-700 dark:to-slate-600 group-hover:from-[var(--color-primary-500)] group-hover:to-rose-400'
+                                    ? 'bg-gradient-to-t from-brand-600 to-pink-400 shadow-md shadow-brand-500/25'
+                                    : 'bg-gradient-to-t from-pink-200 to-rose-200 dark:from-slate-700 dark:to-slate-600 group-hover:from-brand-500 group-hover:to-pink-400'
                                 }`}
                               />
                             </div>
@@ -892,7 +903,7 @@ export default function AdminDashboard() {
 
                             {/* Day Name */}
                             <span className={`mt-1 text-xs font-black uppercase tracking-wider ${
-                              isHighest ? 'text-[var(--color-primary-600)] dark:text-white' : 'text-slate-500 dark:text-slate-400'
+                              isHighest ? 'text-brand-500 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'
                             }`}>
                               {item.day}
                             </span>
@@ -924,7 +935,7 @@ export default function AdminDashboard() {
                   {/* Payment Methods List */}
                   <div className="mt-4 space-y-4">
                     {paymentCounts.map((pay, i) => {
-                      const sharePct = Math.round(((pay.total || 0) / totalPaymentSum) * 100) || 25;
+                      const sharePct = totalPaymentSum > 0 ? Math.round(((pay.total || 0) / totalPaymentSum) * 100) : 0;
                       const methodNames = {
                         click: 'Click Up',
                         payme: 'Payme',
@@ -932,23 +943,23 @@ export default function AdminDashboard() {
                         bank_transfer: 'B2B Bank Shartnoma (12% QQS)'
                       };
                       const methodColors = {
-                        click: 'from-sky-500 to-blue-600',
+                        click: 'from-brand-500 to-pink-600',
                         payme: 'from-teal-400 to-emerald-500',
                         cash: 'from-amber-400 to-orange-500',
-                        bank_transfer: 'from-violet-500 to-indigo-600'
+                        bank_transfer: 'from-fuchsia-500 to-rose-600'
                       };
                       const badgeColors = {
-                        click: 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300',
+                        click: 'bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300',
                         payme: 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300',
                         cash: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300',
-                        bank_transfer: 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300'
+                        bank_transfer: 'bg-fuchsia-50 dark:bg-fuchsia-950/60 text-fuchsia-700 dark:text-fuchsia-300'
                       };
 
                       return (
                         <div key={pay._id || i} className="space-y-1.5">
                           <div className="flex items-center justify-between text-xs">
                             <span className="font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                              <span className={`w-2 h-2 rounded-full ${sharePct > 30 ? 'bg-sky-500' : 'bg-slate-400'}`} />
+                              <span className={`w-2 h-2 rounded-full ${sharePct > 30 ? 'bg-brand-500' : 'bg-slate-400'}`} />
                               {methodNames[pay._id] || pay._id}
                             </span>
                             <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${badgeColors[pay._id] || 'bg-slate-100 text-slate-700'}`}>
@@ -1003,7 +1014,7 @@ export default function AdminDashboard() {
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 {[
                   { id: 'new', label: 'Yangi Zayavkalar', count: newCount, color: 'border-rose-400 bg-rose-50/40 text-rose-700 dark:bg-rose-950/30 dark:text-rose-300', dot: 'bg-rose-500', note: 'Ko‘rib chiqilmoqda' },
-                  { id: 'processing', label: 'Qayta ishlanmoqda', count: procCount, color: 'border-blue-400 bg-blue-50/40 text-blue-700 dark:bg-blue-950/30 dark:text-blue-300', dot: 'bg-blue-500', note: 'Ombordan yig‘ilmoqda' },
+                  { id: 'processing', label: 'Qayta ishlanmoqda', count: procCount, color: 'border-pink-400 bg-pink-50/50 text-brand-600 dark:bg-pink-950/30 dark:text-pink-300', dot: 'bg-brand-500', note: 'Ombordan yig‘ilmoqda' },
                   { id: 'shipped', label: 'Kuryerda / Yo‘lda', count: shipCount, color: 'border-amber-400 bg-amber-50/40 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300', dot: 'bg-amber-500', note: 'Yetkazib berilmoqda' },
                   { id: 'delivered', label: 'Muvaffaqiyatli Yetkazildi', count: delivCount, color: 'border-emerald-400 bg-emerald-50/40 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300', dot: 'bg-emerald-500', note: 'Yakunlangan bitim' },
                   { id: 'cancelled', label: 'Bekor Qilingan', count: cancCount, color: 'border-slate-300 bg-slate-50 text-slate-700 dark:bg-slate-800/40 dark:text-slate-400', dot: 'bg-slate-400', note: 'Mijoz rad etdi' }
@@ -1016,8 +1027,8 @@ export default function AdminDashboard() {
                       onClick={() => setOrderStatusFilter(isActive ? 'all' : st.id)}
                       className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-md hover:-translate-y-1 active:scale-[0.98] ${
                         isActive
-                          ? 'border-[var(--color-primary-500)] ring-2 ring-[var(--color-primary-500)]/30 bg-white dark:bg-[#111827]'
-                          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-slate-400 dark:hover:border-slate-700'
+                          ? 'border-brand-500 ring-2 ring-brand-500/30 bg-white dark:bg-[#111827]'
+                          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-brand-300 dark:hover:border-brand-500/40'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -1105,7 +1116,7 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-400 text-center font-medium">
-                  Nike krossovkalari va sport kiyimlari savdoda yetakchilik qilmoqda
+                  Rulls, LG, Samsung va Artel maishiy texnikalari savdoda yetakchilik qilmoqda
                 </div>
               </div>
 
@@ -1156,11 +1167,11 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                  <span className="text-xs text-slate-400 font-medium">Buxoro markaziy ombori</span>
+                  <span className="text-xs text-slate-400 font-medium">OSON NASIYA markaziy ombori</span>
                   <button
                     type="button"
                     onClick={() => setActiveTab('inventory')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-xs transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-xs shadow-xs shadow-brand-500/20 transition-all cursor-pointer"
                   >
                     <span>Omborni to‘ldirish</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1198,8 +1209,8 @@ export default function AdminDashboard() {
                       onClick={() => setOrderStatusFilter(tab.id)}
                       className={`px-2.5 py-1 rounded-lg font-bold text-xs transition-all cursor-pointer ${
                         orderStatusFilter === tab.id
-                          ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950 shadow-2xs font-bold'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                          ? 'bg-brand-500 text-white shadow-2xs font-bold'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-slate-700 hover:text-brand-600 dark:hover:text-brand-300'
                       }`}
                     >
                       {tab.label}
@@ -1229,17 +1240,17 @@ export default function AdminDashboard() {
                       filteredOrders.map((o) => {
                         const statusBadge = {
                           new: 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-300/40',
-                          processing: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-300/40',
+                          processing: 'bg-pink-100 dark:bg-pink-950 text-brand-600 dark:text-pink-300 border border-pink-300/40',
                           shipped: 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-300/40',
                           delivered: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-300/40',
                           cancelled: 'bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-300/40'
                         }[o.orderStatus] || 'bg-slate-100 text-slate-700';
 
                         const paymentBadge = {
-                          click: 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300',
+                          click: 'bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300',
                           payme: 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300',
                           cash: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300',
-                          bank_transfer: 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300'
+                          bank_transfer: 'bg-fuchsia-50 dark:bg-fuchsia-950/60 text-fuchsia-700 dark:text-fuchsia-300'
                         }[o.paymentMethod] || 'bg-slate-100 text-slate-700';
 
                         return (
@@ -1353,7 +1364,7 @@ export default function AdminDashboard() {
                   <button
                     type="submit"
                     form="product-form-panel"
-                    className="h-10 px-6 rounded-xl bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 font-black text-xs shadow-xs active:scale-95 transition-all cursor-pointer flex items-center gap-2 border border-slate-900 dark:border-white"
+                    className="h-10 px-6 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-black text-xs shadow-xs shadow-brand-500/20 active:scale-95 transition-all cursor-pointer flex items-center gap-2 border border-brand-500"
                   >
                     <Save className="w-4 h-4" />
                     <span>Saqlash</span>
@@ -1380,8 +1391,8 @@ export default function AdminDashboard() {
                         required
                         value={productForm.title}
                         onChange={(e) => setProductForm({ ...productForm, title: e.target.value })}
-                        placeholder="Masalan: 4&1 Akkumulyatorli Asboblar To‘plami yoki TPU Yo‘l Konusi 75 sm"
-                        className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-[var(--color-primary-500)] outline-none"
+                        placeholder="Masalan: Rulls 10 kg Avtomat Kir Yuvish Mashinasi"
+                        className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-brand-500 outline-none"
                       />
                     </div>
 
@@ -1394,8 +1405,8 @@ export default function AdminDashboard() {
                           type="text"
                           value={productForm.sku}
                           onChange={(e) => setProductForm({ ...productForm, sku: e.target.value })}
-                          placeholder="NSB-001 (ixtiyoriy)"
-                          className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl font-mono text-slate-900 dark:text-white outline-none"
+                          placeholder="OSN-001 (ixtiyoriy)"
+                          className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl font-mono text-slate-900 dark:text-white outline-none focus:border-brand-500"
                         />
                       </div>
                       <div>
@@ -1406,7 +1417,7 @@ export default function AdminDashboard() {
                           type="text"
                           value={productForm.brand}
                           onChange={(e) => setProductForm({ ...productForm, brand: e.target.value })}
-                          placeholder="Sport Line, Nike, Everlast, WYUE..."
+                          placeholder="Rulls, LG, Samsung, Artel, OSON NASIYA..."
                           className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl font-semibold text-slate-900 dark:text-white outline-none"
                         />
                       </div>
@@ -1524,7 +1535,7 @@ export default function AdminDashboard() {
                           Asosiy va qo‘shimcha rasmlar
                         </p>
                       </div>
-                      <label className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-bold text-white bg-slate-950 dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-900 dark:border-white transition-all shadow-xs active:scale-95">
+                      <label className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brand-500 hover:bg-brand-600 px-3 py-1.5 rounded-xl border border-brand-500 transition-all shadow-xs shadow-brand-500/20 active:scale-95">
                         <Upload className="w-3.5 h-3.5" />
                         <span>{uploadingImage ? 'Yuklanmoqda...' : 'Fayl tanlash'}</span>
                         <input
@@ -1847,7 +1858,7 @@ export default function AdminDashboard() {
                 <button
                   type="button"
                   onClick={() => handleOpenProductForm()}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 font-bold text-xs shadow-sm transition-all cursor-pointer active:scale-95 border border-slate-900 dark:border-white hover:shadow-md"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs shadow-sm shadow-brand-500/20 transition-all cursor-pointer active:scale-95 border border-brand-500 hover:shadow-md"
                 >
                   <Plus className="w-4 h-4" /> Yangi Mahsulot Qo‘shish
                 </button>
@@ -1938,7 +1949,7 @@ export default function AdminDashboard() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenProductForm(p)}
-                                className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-blue-600 dark:text-blue-400 transition-colors cursor-pointer"
+                                className="w-8 h-8 flex items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-950/50 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-brand-500 dark:text-brand-400 transition-colors cursor-pointer"
                                 title="Tahrirlash"
                                 aria-label="Tahrirlash"
                               >
@@ -1991,7 +2002,7 @@ export default function AdminDashboard() {
                               </td>
                               <td className="p-3">
                                 <div className="font-extrabold text-sm text-slate-900 dark:text-white line-clamp-2 max-w-sm">{p.title}</div>
-                                <div className="text-[11px] text-slate-400 font-mono mt-0.5">SKU: {p.sku || 'N/A'} • {p.brand || 'NSB'}</div>
+                                <div className="text-[11px] text-slate-400 font-mono mt-0.5">SKU: {p.sku || 'N/A'} • {p.brand || 'OSON NASIYA'}</div>
                               </td>
                               <td className="p-3 font-semibold text-slate-600 dark:text-slate-300">{p.category}</td>
                               <td className="p-3 font-black text-slate-950 dark:text-white whitespace-nowrap">{formatPrice(p.price)}</td>
@@ -2010,7 +2021,7 @@ export default function AdminDashboard() {
                                 <button
                                   type="button"
                                   onClick={() => handleOpenProductForm(p)}
-                                  className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-blue-600 dark:text-blue-400 transition-colors cursor-pointer"
+                                  className="p-2 rounded-xl bg-brand-50 dark:bg-brand-950/50 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-brand-500 dark:text-brand-400 transition-colors cursor-pointer"
                                   title="Tahrirlash"
                                 >
                                   <Edit className="w-4 h-4" />
@@ -2118,7 +2129,7 @@ export default function AdminDashboard() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-xl bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 font-bold text-xs shadow-xs transition-all cursor-pointer active:scale-95 border border-slate-900 dark:border-white"
+                  className="w-full py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs shadow-xs shadow-brand-500/20 transition-all cursor-pointer active:scale-95 border border-brand-500"
                 >
                   Qo‘shish
                 </button>
@@ -2669,7 +2680,7 @@ export default function AdminDashboard() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 border border-slate-900 dark:border-white text-white font-bold text-xs shadow-xs transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white border border-brand-500 font-bold text-xs shadow-xs shadow-brand-500/20 transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" /> Bannerni Saqlash
                 </button>
@@ -2811,7 +2822,7 @@ export default function AdminDashboard() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 border border-slate-900 dark:border-white text-white font-bold text-xs shadow-xs transition-all cursor-pointer active:scale-95"
+                  className="w-full py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white border border-brand-500 font-bold text-xs shadow-xs shadow-brand-500/20 transition-all cursor-pointer active:scale-95"
                 >
                   Kuponni Saqlash
                 </button>
@@ -2907,7 +2918,7 @@ export default function AdminDashboard() {
               </p>
               <button
                 onClick={handleExportData}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 font-bold text-xs shadow-xs active:scale-95 transition-all cursor-pointer border border-slate-900 dark:border-white"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs shadow-xs shadow-brand-500/20 active:scale-95 transition-all cursor-pointer border border-brand-500"
               >
                 <Download className="w-4 h-4" /> Mahsulotlarni Yuklab Olish (JSON)
               </button>
@@ -2977,7 +2988,7 @@ export default function AdminDashboard() {
             </div>
             <button
               onClick={() => alert('Sozlamalar saqlandi!')}
-              className="mt-4 px-6 py-2.5 bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95 border border-slate-900 dark:border-white"
+              className="mt-4 px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-xs shadow-brand-500/20 cursor-pointer active:scale-95 border border-brand-500"
             >
               <Save className="w-4 h-4" /> Saqlash
             </button>

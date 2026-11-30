@@ -9,7 +9,7 @@ export default function VIPBanner() {
   if (!visible) return null;
 
   return (
-    <div className="relative bg-slate-950 dark:bg-black text-white dark:text-slate-200 py-1.5 border-b border-blue-500/40 dark:border-slate-800 transition-colors duration-200">
+    <div className="relative bg-gradient-to-r from-[#240614] via-slate-950 to-[#240614] dark:from-[#18040e] dark:via-black dark:to-[#18040e] text-white dark:text-slate-200 py-1.5 border-b border-brand-500/45 dark:border-brand-500/35 transition-colors duration-200">
       <div className="max-w-[1820px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between">
         <a
           href={import.meta.env.VITE_TELEGRAM_URL || 'https://t.me/ReferalPeople_bot'}
@@ -17,16 +17,16 @@ export default function VIPBanner() {
           rel="noopener noreferrer"
           className="flex-1 text-center flex items-center justify-center gap-2 hover:opacity-95 transition-opacity"
         >
-          <span className="font-extrabold bg-blue-600/30 border border-blue-400/30 px-2 py-0.5 rounded-md text-[11px] uppercase tracking-wider text-sky-300">
-            TEXNOLUX
+          <span className="font-extrabold bg-brand-500 border border-brand-400/50 px-2.5 py-0.5 rounded-md text-[11px] uppercase tracking-wider text-white shadow-xs">
+            OSON NASIYA
           </span>
           <span className="hidden sm:inline font-semibold">
             {t('vip.text', 'Maishiy texnika, kir yuvish mashinalari, muzlatgich va konditsionerlarga qulay narxlar!')}
           </span>
           <span className="sm:hidden font-semibold">
-            {t('vip.textMobile', 'TEXNOLUX — Ishonchli va Barakali maishiy texnika!')}
+            {t('vip.textMobile', 'OSON NASIYA — Sklad • Savdo online do‘koni!')}
           </span>
-          <span className="font-extrabold underline underline-offset-2 ml-1">
+          <span className="font-extrabold text-pink-300 underline underline-offset-2 ml-1">
             {t('vip.join', 'Qo‘shilish →')}
           </span>
         </a>

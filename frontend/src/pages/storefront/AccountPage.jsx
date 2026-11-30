@@ -35,8 +35,8 @@ const ORDER_STEPS = [
 
 const STATUS_BADGE = {
   new: { label: 'Yangi buyurtma', cls: 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/60' },
-  processing: { label: 'Tayyorlanmoqda', cls: 'bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/60' },
-  shipped: { label: 'Yo‘lga chiqdi', cls: 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60' },
+  processing: { label: 'Tayyorlanmoqda', cls: 'bg-pink-100 dark:bg-pink-950/60 text-brand-600 dark:text-pink-300 border-pink-200 dark:border-pink-800/60' },
+  shipped: { label: 'Yo‘lga chiqdi', cls: 'bg-fuchsia-100 dark:bg-fuchsia-950/60 text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-200 dark:border-fuchsia-800/60' },
   delivered: { label: 'Yetkazib berildi', cls: 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60' },
   cancelled: { label: 'Bekor qilindi', cls: 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60' }
 };
@@ -309,7 +309,7 @@ export default function AccountPage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-          <Package className="w-5 h-5 text-blue-600 dark:text-sky-400" />
+          <Package className="w-5 h-5 text-brand-500 dark:text-brand-400" />
           Buyurtmalarim va xaridlar ({orders.length})
         </h2>
       </div>
@@ -428,7 +428,7 @@ export default function AccountPage() {
           </p>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 mt-2 px-5 py-2.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-bold text-xs shadow-xs hover:opacity-90 transition-all"
+            className="inline-flex items-center gap-2 mt-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs shadow-xs transition-all"
           >
             <span>Do‘kon katalogiga o‘tish</span>
             <ChevronRight className="w-4 h-4" />
@@ -477,7 +477,7 @@ export default function AccountPage() {
                 onClick={() => handleMarkNotificationRead(n)}
                 className={`rounded-2xl border p-4 sm:p-5 transition-all cursor-pointer ${
                   !n.read
-                    ? 'bg-blue-50/60 dark:bg-blue-950/25 border-blue-200 dark:border-blue-800/70 shadow-xs'
+                    ? 'bg-brand-50/70 dark:bg-brand-950/25 border-brand-200 dark:border-brand-800/70 shadow-xs'
                     : 'bg-white dark:bg-[#111827] border-slate-200 dark:border-slate-800'
                 }`}
               >
@@ -489,10 +489,10 @@ export default function AccountPage() {
                         : isDelivered
                         ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400'
                         : isShipped
-                        ? 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400'
+                        ? 'bg-fuchsia-100 dark:bg-fuchsia-950/60 text-fuchsia-600 dark:text-fuchsia-400'
                         : isCancelled
                         ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400'
-                        : 'bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400'
+                        : 'bg-brand-100 dark:bg-brand-950/60 text-brand-500 dark:text-brand-400'
                     }`}
                   >
                     {isReview ? (
@@ -512,7 +512,7 @@ export default function AccountPage() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
                         {!n.read && (
-                          <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-sky-400 shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-brand-500 dark:bg-brand-400 shrink-0" />
                         )}
                         <h3 className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
                           {n.title}
@@ -591,11 +591,11 @@ export default function AccountPage() {
       {/* Avatar Manager */}
       <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs space-y-4">
         <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-          <Camera className="w-5 h-5 text-blue-600 dark:text-sky-400" />
+          <Camera className="w-5 h-5 text-brand-500 dark:text-brand-400" />
           Profil rasmi (Avatar)
         </h3>
         <div className="flex items-center gap-4">
-          <div className="w-20 h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white font-black text-2xl shrink-0 border border-slate-200 dark:border-slate-700">
+          <div className="w-20 h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-brand-500 to-rose-500 flex items-center justify-center text-white font-black text-2xl shrink-0 border border-slate-200 dark:border-slate-700">
             {activeAvatar ? (
               <img src={activeAvatar} alt={displayName} className="w-full h-full object-cover" />
             ) : (
@@ -607,7 +607,7 @@ export default function AccountPage() {
               type="button"
               disabled={avatarBusy}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-bold text-xs hover:opacity-90 transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs transition-all cursor-pointer disabled:opacity-50"
             >
               <Camera className="w-3.5 h-3.5" />
               <span>{activeAvatar ? 'Rasmni almashtirish' : 'Yangi rasm yuklash'}</span>
@@ -652,7 +652,7 @@ export default function AccountPage() {
           {(user?.username || tgUser?.username) && (
             <div className="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
               <span className="text-slate-500 dark:text-slate-400">Telegram:</span>
-              <span className="font-bold text-blue-600 dark:text-sky-400">
+              <span className="font-bold text-brand-500 dark:text-brand-400">
                 @{user?.username || tgUser?.username}
               </span>
             </div>
@@ -683,11 +683,11 @@ export default function AccountPage() {
       {/* Sleek Hero Banner Profile Card */}
       <div className="bg-white dark:bg-[#111827] rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm transition-colors">
         {/* Decorative Gradient Cover */}
-        <div className="relative h-28 sm:h-36 bg-gradient-to-br from-slate-950 via-blue-950 to-emerald-950 overflow-hidden px-5 sm:px-8 py-4 flex items-start justify-between">
+        <div className="relative h-28 sm:h-36 bg-gradient-to-br from-slate-950 via-[#4a0522] to-[#7a0836] overflow-hidden px-5 sm:px-8 py-4 flex items-start justify-between">
           <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_top_right,_rgba(56,189,248,0.45),_transparent_50%),radial-gradient(circle_at_bottom_left,_rgba(16,185,129,0.35),_transparent_45%)]" />
           <div className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold">
             <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-            <span>TEXNOLUX Shaxsiy Kabinet</span>
+            <span>OSON NASIYA Shaxsiy Kabinet</span>
           </div>
 
           <button
@@ -712,7 +712,7 @@ export default function AccountPage() {
               <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0">
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full h-full rounded-3xl ring-4 ring-white dark:ring-[#111827] bg-gradient-to-br from-blue-600 via-indigo-600 to-emerald-500 text-white flex items-center justify-center font-black text-3xl sm:text-4xl shadow-xl overflow-hidden cursor-pointer group"
+                  className="w-full h-full rounded-3xl ring-4 ring-white dark:ring-[#111827] bg-gradient-to-br from-brand-500 via-pink-500 to-rose-500 text-white flex items-center justify-center font-black text-3xl sm:text-4xl shadow-xl overflow-hidden cursor-pointer group"
                   title="Profil rasmini o‘zgartirish"
                 >
                   {activeAvatar ? (
@@ -730,7 +730,7 @@ export default function AccountPage() {
                   type="button"
                   disabled={avatarBusy}
                   onClick={() => fileInputRef.current?.click()}
-                  className="absolute -bottom-1 -right-1 w-9 h-9 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 shadow-lg flex items-center justify-center border-2 border-white dark:border-[#111827] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+                  className="absolute -bottom-1 -right-1 w-9 h-9 rounded-xl bg-brand-500 hover:bg-brand-600 text-white shadow-lg flex items-center justify-center border-2 border-white dark:border-[#111827] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
                   title="Rasm yuklash"
                   aria-label="Rasm yuklash"
                 >
@@ -744,7 +744,7 @@ export default function AccountPage() {
                     {displayName}
                   </h1>
                   {isAdmin ? (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-500 text-white text-[10px] font-bold shadow-xs">
                       <ShieldCheck className="w-3 h-3" /> Administrator
                     </span>
                   ) : user?.isTelegramRegistered ? (
@@ -829,11 +829,11 @@ export default function AccountPage() {
         <button
           type="button"
           onClick={() => setActiveTab('orders')}
-          className="text-left bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs hover:border-blue-400/60 transition-all cursor-pointer"
+          className="text-left bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs hover:border-brand-400/60 transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Buyurtmalar</span>
-            <span className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 flex items-center justify-center">
+            <span className="w-8 h-8 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-500 dark:text-brand-400 flex items-center justify-center">
               <Package className="w-4 h-4" />
             </span>
           </div>
@@ -843,11 +843,11 @@ export default function AccountPage() {
         <button
           type="button"
           onClick={() => setActiveTab('orders')}
-          className="text-left bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs hover:border-indigo-400/60 transition-all cursor-pointer"
+          className="text-left bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs hover:border-pink-400/60 transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Jarayonda</span>
-            <span className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <span className="w-8 h-8 rounded-xl bg-pink-50 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 flex items-center justify-center">
               <Truck className="w-4 h-4" />
             </span>
           </div>
@@ -888,7 +888,7 @@ export default function AccountPage() {
       {unreadNotifications.length > 0 && activeTab !== 'notifications' && (
         <div
           onClick={() => setActiveTab('notifications')}
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-white to-blue-50 dark:from-amber-950/30 dark:via-[#111827] dark:to-blue-950/30 border border-amber-200/80 dark:border-amber-800/60 cursor-pointer hover:shadow-xs transition-all"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-white to-pink-50 dark:from-amber-950/30 dark:via-[#111827] dark:to-pink-950/30 border border-amber-200/80 dark:border-amber-800/60 cursor-pointer hover:shadow-xs transition-all"
         >
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 shadow-xs">
@@ -996,7 +996,7 @@ export default function AccountPage() {
             <button
               onClick={() => { setIsLoginTab(true); setError(''); }}
               className={`flex-1 pb-3 text-center transition-colors border-b-2 cursor-pointer ${
-                isLoginTab ? 'border-[var(--color-primary-500)] text-[var(--color-primary-600)] dark:text-white' : 'border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                isLoginTab ? 'border-brand-500 text-brand-500 dark:text-brand-400 font-black' : 'border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
               }`}
             >
               Kirish
@@ -1004,7 +1004,7 @@ export default function AccountPage() {
             <button
               onClick={() => { setIsLoginTab(false); setError(''); }}
               className={`flex-1 pb-3 text-center transition-colors border-b-2 cursor-pointer ${
-                !isLoginTab ? 'border-[var(--color-primary-500)] text-[var(--color-primary-600)] dark:text-white' : 'border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                !isLoginTab ? 'border-brand-500 text-brand-500 dark:text-brand-400 font-black' : 'border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
               }`}
             >
               Ro‘yxatdan o‘tish
@@ -1071,7 +1071,7 @@ export default function AccountPage() {
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 border border-slate-900 dark:border-white font-extrabold text-sm transition-all shadow-xs cursor-pointer active:scale-95"
+              className="w-full py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white border border-brand-500 font-extrabold text-sm transition-all shadow-md shadow-brand-500/20 cursor-pointer active:scale-95"
             >
               {isLoginTab ? 'Tizimga kirish' : 'Ro‘yxatdan o‘tish'}
             </button>

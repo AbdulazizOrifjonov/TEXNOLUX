@@ -28,24 +28,23 @@ export default function AppSplashScreen() {
       }`}
       aria-hidden="true"
     >
-      <div className="flex flex-col items-center">
-        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white ring-2 ring-slate-200 dark:ring-blue-500/40 shadow-lg animate-pulse flex items-center justify-center">
+      <div className="flex flex-col items-center px-6">
+        <div className="relative flex items-center justify-center">
+          <div className="absolute -inset-4 rounded-full bg-[#e80158]/10 dark:bg-pink-500/15 blur-xl animate-pulse" />
           <img
-            src="/texnolux-logo.jpg?v=2"
-            alt="TEXNOLUX"
-            className="w-full h-full object-cover scale-[1.03]"
+            src="/oson-nasiya-logo.png?v=3"
+            alt="OSON NASIYA"
+            className="relative h-14 sm:h-16 w-auto max-w-[82vw] object-contain block dark:hidden animate-pulse"
+          />
+          <img
+            src="/oson-nasiya-logo-dark.png?v=3"
+            alt="OSON NASIYA"
+            className="relative h-14 sm:h-16 w-auto max-w-[82vw] object-contain hidden dark:block animate-pulse"
           />
         </div>
 
-        <h1 className="mt-4 font-black text-2xl sm:text-3xl tracking-wider text-slate-950 dark:text-white uppercase font-sans">
-          TEXNO<span className="text-blue-600 dark:text-sky-400">LUX</span>
-        </h1>
-        <p className="mt-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-blue-600 dark:text-sky-400">
-          Ishonchli va Barakali
-        </p>
-
-        <div className="w-28 h-1 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mt-5">
-          <div className="w-1/2 h-full bg-blue-600 dark:bg-sky-400 rounded-full animate-[wyueBar_1.2s_ease-in-out_infinite_alternate]" />
+        <div className="w-32 h-1 bg-pink-100 dark:bg-slate-800 rounded-full overflow-hidden mt-6">
+          <div className="w-1/2 h-full bg-[#e80158] dark:bg-pink-400 rounded-full animate-[wyueBar_1.2s_ease-in-out_infinite_alternate]" />
         </div>
       </div>
     </div>

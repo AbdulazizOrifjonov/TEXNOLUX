@@ -34,27 +34,27 @@ import { useLanguage } from '../../context/LanguageContext';
 import api from '../../services/api';
 
 const iconMap = {
-  Footprints: <Footprints className="w-5 h-5 text-amber-500" />,
-  Shirt: <Shirt className="w-5 h-5 text-blue-500" />,
-  Sparkles: <Sparkles className="w-5 h-5 text-pink-500" />,
-  Dumbbell: <Dumbbell className="w-5 h-5 text-emerald-500" />,
-  Package: <Package className="w-5 h-5 text-violet-500" />,
+  Footprints: <Footprints className="w-5 h-5 text-brand-500" />,
+  Shirt: <Shirt className="w-5 h-5 text-pink-500" />,
+  Sparkles: <Sparkles className="w-5 h-5 text-brand-500" />,
+  Dumbbell: <Dumbbell className="w-5 h-5 text-rose-500" />,
+  Package: <Package className="w-5 h-5 text-fuchsia-500" />,
   Shield: <Shield className="w-5 h-5 text-rose-500" />,
   Trophy: <Trophy className="w-5 h-5 text-amber-400" />,
-  Activity: <Activity className="w-5 h-5 text-sky-400" />,
-  Layers: <Layers className="w-5 h-5 text-indigo-400" />,
+  Activity: <Activity className="w-5 h-5 text-pink-400" />,
+  Layers: <Layers className="w-5 h-5 text-fuchsia-400" />,
   Award: <Award className="w-5 h-5 text-amber-500" />,
   Cone: <Cone className="w-5 h-5 text-orange-500" />,
   AlertTriangle: <AlertTriangle className="w-5 h-5 text-amber-500" />,
-  Construction: <Construction className="w-5 h-5 text-yellow-500" />,
-  Wrench: <Wrench className="w-5 h-5 text-blue-500" />,
-  HardHat: <HardHat className="w-5 h-5 text-teal-500" />,
-  Hammer: <Hammer className="w-5 h-5 text-indigo-500" />,
+  Construction: <Construction className="w-5 h-5 text-rose-500" />,
+  Wrench: <Wrench className="w-5 h-5 text-pink-600" />,
+  HardHat: <HardHat className="w-5 h-5 text-rose-500" />,
+  Hammer: <Hammer className="w-5 h-5 text-fuchsia-600" />,
   Zap: <Zap className="w-5 h-5 text-red-500" />,
-  Tv: <Tv className="w-5 h-5 text-indigo-500" />,
-  Snowflake: <Snowflake className="w-5 h-5 text-cyan-500" />,
-  Wind: <Wind className="w-5 h-5 text-sky-500" />,
-  Flame: <Flame className="w-5 h-5 text-amber-500" />
+  Tv: <Tv className="w-5 h-5 text-rose-500" />,
+  Snowflake: <Snowflake className="w-5 h-5 text-pink-500" />,
+  Wind: <Wind className="w-5 h-5 text-fuchsia-500" />,
+  Flame: <Flame className="w-5 h-5 text-brand-500" />
 };
 
 export default function CategoryDrawer({ isOpen, onClose }) {
@@ -193,7 +193,7 @@ export default function CategoryDrawer({ isOpen, onClose }) {
       {!isDesktop && (
         <div className="h-10 px-4 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/90 dark:bg-slate-900/80 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
-            <LayoutGrid className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <LayoutGrid className="w-4 h-4 text-brand-500 dark:text-brand-400" />
             <span className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200">
               {t('header.catalog', 'Mahsulotlar katalogi')}
             </span>
@@ -222,7 +222,7 @@ export default function CategoryDrawer({ isOpen, onClose }) {
               value={catSearch}
               onChange={(e) => setCatSearch(e.target.value)}
               placeholder="Toifalar bo‘yicha qidirish..."
-              className="w-full h-10 pl-9 pr-8 text-xs font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-slate-900 dark:focus:border-white transition-all shadow-2xs"
+              className="w-full h-10 pl-9 pr-8 text-xs font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 dark:focus:border-brand-400 transition-all shadow-2xs"
             />
             {catSearch && (
               <button
@@ -242,7 +242,7 @@ export default function CategoryDrawer({ isOpen, onClose }) {
               onClose();
               navigate('/shop');
             }}
-            className="w-full md:hidden flex items-center justify-between px-4 py-3 rounded-xl text-left text-xs font-bold bg-slate-950 dark:bg-white text-white dark:text-slate-950 mb-2 shadow-xs cursor-pointer"
+            className="w-full md:hidden flex items-center justify-between px-4 py-3 rounded-xl text-left text-xs font-bold bg-brand-500 hover:bg-brand-600 text-white mb-2 shadow-xs cursor-pointer"
           >
             <div className="flex items-center gap-2.5">
               <LayoutGrid className="w-4 h-4" />
@@ -323,12 +323,12 @@ export default function CategoryDrawer({ isOpen, onClose }) {
                     }}
                     className="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm font-bold transition-all cursor-pointer border border-slate-200 dark:border-slate-700"
                   >
-                    <LayoutGrid className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <LayoutGrid className="w-4 h-4 text-brand-500 dark:text-brand-400" />
                     <span>Barcha mahsulotlar</span>
                   </button>
                   <button
                     onClick={() => handleCategoryClick(activeCategory.slug)}
-                    className="self-start sm:self-auto shrink-0 inline-flex items-center gap-2 px-4 py-2 sm:py-2.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer"
+                    className="self-start sm:self-auto shrink-0 inline-flex items-center gap-2 px-4 py-2 sm:py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold transition-all shadow-xs shadow-brand-500/20 cursor-pointer"
                   >
                     {t('drawer.viewAll', "Ushbu toifaga o‘tish")} <ArrowRight className="w-4 h-4" />
                   </button>

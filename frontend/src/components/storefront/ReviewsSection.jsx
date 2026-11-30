@@ -11,7 +11,7 @@ export default function ReviewsSection() {
         author: 'Aziz Raximov',
         role: 'Xonadon egasi, Toshkent',
         date: '3 noyabr 2026',
-        comment: 'TEXNOLUX dan Rulls 10 kg kir yuvish mashinasi xarid qildik. Sifati ajoyib, juda jim ishlaydi va o‘sha kuniyoq yetkazib berishdi!',
+        comment: 'OSON NASIYA dan Rulls 10 kg kir yuvish mashinasi xarid qildik. Sifati ajoyib, juda jim ishlaydi va o‘sha kuniyoq yetkazib berishdi!',
         rating: 5,
       },
       {
@@ -25,7 +25,7 @@ export default function ReviewsSection() {
         author: 'Jamshid Toirov',
         role: 'Ofis menejeri',
         date: '15 oktyabr 2026',
-        comment: 'Ofisimiz uchun invertor konditsioner va Smart TV oldik. Tezkor xizmat va halol maslahat uchun TEXNOLUX jamoasiga rahmat.',
+        comment: 'Ofisimiz uchun invertor konditsioner va Smart TV oldik. Tezkor xizmat va halol maslahat uchun OSON NASIYA jamoasiga rahmat.',
         rating: 5,
       },
       {
@@ -41,7 +41,7 @@ export default function ReviewsSection() {
         author: 'Азиз Рахимов',
         role: 'Покупатель, Ташкент',
         date: '3 ноября 2026',
-        comment: 'Купили в TEXNOLUX стиральную машину Rulls 10 кг. Отличное качество, работает тихо, доставили в тот же день!',
+        comment: 'Купили в OSON NASIYA стиральную машину Rulls 10 кг. Отличное качество, работает тихо, доставили в тот же день!',
         rating: 5,
       },
       {
@@ -62,7 +62,7 @@ export default function ReviewsSection() {
         author: 'Дильшод Каримов',
         role: 'Постоянный клиент',
         date: '8 октября 2026',
-        comment: 'Покупали кухонную технику и пылесос в TEXNOLUX. Очень надежный магазин, рекомендую всем!',
+        comment: 'Покупали кухонную технику и пылесос в OSON NASIYA. Очень надежный магазин, рекомендую всем!',
         rating: 5,
       },
     ],
@@ -71,7 +71,7 @@ export default function ReviewsSection() {
         author: 'Aziz Rakhimov',
         role: 'Homeowner, Tashkent',
         date: 'November 3, 2026',
-        comment: 'Bought a Rulls 10 kg washing machine from TEXNOLUX. Great quality, super quiet operation, and same-day delivery!',
+        comment: 'Bought a Rulls 10 kg washing machine from OSON NASIYA. Great quality, super quiet operation, and same-day delivery!',
         rating: 5,
       },
       {
@@ -104,14 +104,14 @@ export default function ReviewsSection() {
     <section className="max-w-[1820px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-12 bg-slate-50 dark:bg-[#050505] border-y border-slate-200 dark:border-slate-800/80 transition-colors duration-200">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <span className="inline-block px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-sky-400 text-xs font-bold uppercase tracking-wider mb-2">
+          <span className="inline-block px-3 py-1 rounded-full bg-brand-500/10 text-brand-500 dark:text-brand-400 text-xs font-bold uppercase tracking-wider mb-2">
             {t('reviews.badge', 'Mijozlar ishonchi')}
           </span>
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             {t('reviews.title', 'Mijozlarimiz fikrlari')}
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            {t('reviews.desc', 'TEXNOLUX do‘konidan xarid qilgan mijozlarning haqiqiy fikrlari.')}
+            {t('reviews.desc', 'OSON NASIYA do‘konidan xarid qilgan mijozlarning haqiqiy fikrlari.')}
           </p>
         </div>
 
@@ -122,7 +122,7 @@ export default function ReviewsSection() {
             ))}
           </div>
           <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
-            4.9 / 5.0 <span className="text-slate-400 font-normal">• TEXNOLUX</span>
+            4.9 / 5.0 <span className="text-slate-400 font-normal">• OSON NASIYA</span>
           </div>
         </div>
       </div>

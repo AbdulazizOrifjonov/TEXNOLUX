@@ -24,7 +24,7 @@ export default function ComparePage() {
         </p>
         <Link
           to="/shop"
-          className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 border border-slate-900 dark:border-white text-white font-bold text-sm shadow-xs transition-all active:scale-95 cursor-pointer"
+          className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-xs shadow-brand-500/20 transition-all active:scale-95 cursor-pointer"
         >
           Katalogga o‘tish <ArrowRight className="w-4 h-4" />
         </Link>
@@ -73,7 +73,7 @@ export default function ComparePage() {
                     </div>
                     <button
                       onClick={() => addToCart(p)}
-                      className="mt-3 w-full py-2 bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 border border-slate-900 dark:border-white text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"
+                      className="mt-3 w-full py-2 bg-brand-500 hover:bg-brand-600 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"
                     >
                       <ShoppingCart className="w-3.5 h-3.5" /> Savatchaga
                     </button>
@@ -92,7 +92,7 @@ export default function ComparePage() {
             <tr>
               <td className="p-4 font-bold text-slate-500 dark:text-slate-400 bg-slate-50/50 dark:bg-slate-800/30">Brend</td>
               {compareList.map((p) => (
-                <td key={p._id} className="p-4 border-l border-slate-200 dark:border-slate-800 font-semibold">{p.brand || 'NSB'}</td>
+                <td key={p._id} className="p-4 border-l border-slate-200 dark:border-slate-800 font-semibold">{p.brand || 'OSON NASIYA'}</td>
               ))}
             </tr>
             <tr>
