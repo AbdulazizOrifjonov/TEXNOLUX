@@ -40,7 +40,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import api from '../../services/api';
 
-export default function Header({ onToggleCatalog, onCloseCatalog, isCatalogOpen = false }) {
+export default function Header({ onToggleCatalog, onCloseCatalog, isCatalogOpen = false, children }) {
   const { cartItems, cartTotal, cartCount } = useCart();
   const { wishlist } = useWishlist();
   const { compareList } = useCompare();
@@ -186,13 +186,20 @@ export default function Header({ onToggleCatalog, onCloseCatalog, isCatalogOpen 
 
   return (
     <>
-      {/* Fixed Active Navbar Header — doimiy ekran tepasida qotib turadi (Katalog ochilganda ham) */}
+      {/* Unified Fixed Navbar + Catalog Flex Shell (0px gap under any DPI or viewport) */}
+      <div
+        className={
+          isCatalogOpen
+            ? 'fixed inset-0 z-50 flex flex-col bg-white dark:bg-[#0b0f19] pb-[calc(69px+max(env(safe-area-inset-bottom,0px),8px))] md:pb-0'
+            : 'fixed top-0 left-0 right-0 z-50 flex flex-col'
+        }
+      >
       <header
         ref={headerRef}
         onClick={(e) => {
           if (e.target.closest('a[href]')) handleCloseOverlays();
         }}
-        className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs transition-colors duration-200"
+        className="w-full shrink-0 relative z-20 bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs transition-colors duration-200"
       >
         {/* 1. Top Utility Contact Bar */}
         <div className="hidden md:block bg-white dark:bg-black text-[12px] text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800/80 py-1.5 transition-colors duration-200">
@@ -722,6 +729,8 @@ export default function Header({ onToggleCatalog, onCloseCatalog, isCatalogOpen 
           </div>
         </div>
       </header>
+      {children}
+      </div>
 
       {/* Spacer for fixed Navbar so page content never goes under it */}
       <div

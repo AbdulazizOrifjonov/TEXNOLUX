@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   ChevronRight,
@@ -66,37 +66,16 @@ export default function CategoryDrawer({ isOpen, onClose }) {
   const [previewProducts, setPreviewProducts] = useState([]);
   const [loadingProducts, setLoadingProducts] = useState(false);
   const [catSearch, setCatSearch] = useState('');
-  const [navbarHeight, setNavbarHeight] = useState(112);
   const [isDesktop, setIsDesktop] = useState(
     typeof window !== 'undefined' ? window.innerWidth >= 750 : true
   );
 
-  useLayoutEffect(() => {
-    const syncLayout = () => {
-      setIsDesktop(window.innerWidth >= 750);
-      const headerEl = document.querySelector('header');
-      if (headerEl) {
-        const h = Math.round(headerEl.getBoundingClientRect().height || headerEl.offsetHeight);
-        if (h > 0) {
-          setNavbarHeight(h);
-          document.documentElement.style.setProperty('--nsb-navbar-height', `${h}px`);
-          document.documentElement.style.setProperty('--nsb-header-height', `${h}px`);
-        }
-      }
-    };
-    syncLayout();
-    window.addEventListener('resize', syncLayout);
-    let ro = null;
-    const headerEl = document.querySelector('header');
-    if (typeof ResizeObserver !== 'undefined' && headerEl) {
-      ro = new ResizeObserver(syncLayout);
-      ro.observe(headerEl);
-    }
-    return () => {
-      window.removeEventListener('resize', syncLayout);
-      if (ro) ro.disconnect();
-    };
-  }, [isOpen]);
+  useEffect(() => {
+    const syncBreakpoint = () => setIsDesktop(window.innerWidth >= 750);
+    syncBreakpoint();
+    window.addEventListener('resize', syncBreakpoint);
+    return () => window.removeEventListener('resize', syncBreakpoint);
+  }, []);
 
   // Sahifa o'zgarganda katalogni avtomatik yopish
   useEffect(() => {
@@ -119,16 +98,6 @@ export default function CategoryDrawer({ isOpen, onClose }) {
       const originalHtmlOverscroll = document.documentElement.style.overscrollBehavior;
       document.documentElement.style.overflow = 'hidden';
       document.documentElement.style.overscrollBehavior = 'contain';
-
-      const headerEl = document.querySelector('header');
-      if (headerEl) {
-        const h = Math.round(headerEl.getBoundingClientRect().height || headerEl.offsetHeight);
-        if (h > 0) {
-          setNavbarHeight(h);
-          document.documentElement.style.setProperty('--nsb-navbar-height', `${h}px`);
-          document.documentElement.style.setProperty('--nsb-header-height', `${h}px`);
-        }
-      }
 
       api
         .get('/categories')
@@ -188,14 +157,8 @@ export default function CategoryDrawer({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-x-0 z-40 bg-white dark:bg-[#0b0f19] flex flex-col overflow-hidden animate-fadeIn border-t border-slate-200/80 dark:border-slate-800/80"
-      style={{
-        top: `${navbarHeight}px`,
-        bottom: isDesktop
-          ? '0px'
-          : 'calc(64px + max(env(safe-area-inset-bottom, 0px), 8px))',
-        overscrollBehavior: 'contain'
-      }}
+      className="flex-1 min-h-0 w-full bg-white dark:bg-[#0b0f19] flex flex-col overflow-hidden"
+      style={{ overscrollBehavior: 'contain' }}
       onClick={(e) => e.stopPropagation()}
     >
       {/* 1. Mobile-only Compact Bar (< 768px) - Clean title without duplicate logo */}
@@ -220,7 +183,7 @@ export default function CategoryDrawer({ isOpen, onClose }) {
       )}
 
       {/* 2. Content Area */}
-      <div className="flex-1 w-full max-w-[1920px] mx-auto flex overflow-hidden">
+      <div className="flex-1 min-h-0 w-full max-w-[1920px] mx-auto flex overflow-hidden">
         {/* Left Categories List: Responsive, full width on mobile (< md), sidebar on desktop (md+) */}
         <div className="w-full md:w-80 lg:w-96 shrink-0 border-r-0 md:border-r border-slate-200 dark:border-slate-800 overflow-y-auto p-3 sm:p-4 bg-slate-50/70 dark:bg-black/60 space-y-1.5 pb-16 md:pb-4 overscroll-contain">
           {/* Category Search Input */}

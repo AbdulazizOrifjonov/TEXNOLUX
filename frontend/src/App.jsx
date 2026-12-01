@@ -62,9 +62,10 @@ function AppContent() {
           onToggleCatalog={() => setCatalogOpen((prev) => !prev)}
           onCloseCatalog={() => setCatalogOpen(false)}
           isCatalogOpen={catalogOpen}
-        />
+        >
+          <CategoryDrawer isOpen={catalogOpen} onClose={() => setCatalogOpen(false)} />
+        </Header>
       )}
-      <CategoryDrawer isOpen={catalogOpen} onClose={() => setCatalogOpen(false)} />
 
       <main className="flex-1 w-full max-w-full min-w-0 bg-white dark:bg-black transition-colors duration-200 pb-16 md:pb-0">
         <Routes>
