@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Search,
@@ -40,7 +40,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import api from '../../services/api';
 
-export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
+export default function Header({ onToggleCatalog, onCloseCatalog, isCatalogOpen = false }) {
   const { cartItems, cartTotal, cartCount } = useCart();
   const { wishlist } = useWishlist();
   const { compareList } = useCompare();
@@ -54,7 +54,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [headerHeight, setHeaderHeight] = useState(112);
   const searchRef = useRef(null);
   const mobileSearchRef = useRef(null);
   const headerRef = useRef(null);
@@ -89,12 +89,15 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
     }
   }, [mobileMenuOpen]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const updateHeaderHeight = () => {
       if (headerRef.current) {
-        const height = headerRef.current.getBoundingClientRect().height || headerRef.current.offsetHeight;
-        document.documentElement.style.setProperty('--nsb-navbar-height', `${height}px`);
-        document.documentElement.style.setProperty('--nsb-header-height', `${height}px`);
+        const height = Math.round(headerRef.current.getBoundingClientRect().height || headerRef.current.offsetHeight);
+        if (height > 0) {
+          setHeaderHeight(height);
+          document.documentElement.style.setProperty('--nsb-navbar-height', `${height}px`);
+          document.documentElement.style.setProperty('--nsb-header-height', `${height}px`);
+        }
       }
     };
     updateHeaderHeight();
@@ -167,15 +170,29 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
     }
   };
 
+  const handleCloseOverlays = () => {
+    if (onCloseCatalog) onCloseCatalog();
+    setMobileMenuOpen(false);
+    setShowSuggestions(false);
+  };
+
+  const handleLogoClick = () => {
+    handleCloseOverlays();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const currencyLabel = t('product.currency', 'so‘m');
   const formatPrice = (num) => `${(num || 0).toLocaleString('ru-RU').replace(/,/g, ' ')} ${currencyLabel}`;
 
   return (
     <>
-      {/* Sticky Active Navbar Header (Topbar + Main Header + Kategoriyalar tasmagichi) */}
+      {/* Fixed Active Navbar Header — doimiy ekran tepasida qotib turadi (Katalog ochilganda ham) */}
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs transition-colors duration-200"
+        onClick={(e) => {
+          if (e.target.closest('a[href]')) handleCloseOverlays();
+        }}
+        className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs transition-colors duration-200"
       >
         {/* 1. Top Utility Contact Bar */}
         <div className="hidden md:block bg-white dark:bg-black text-[12px] text-slate-700 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800/80 py-1.5 transition-colors duration-200">
@@ -265,7 +282,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
           <div className="hidden md:flex items-center justify-between md:justify-start gap-3 lg:gap-4 h-18 md:h-20">
             {/* Brand Logo & Catalog Button */}
             <div className="flex items-center gap-2 lg:gap-4 shrink-0">
-              <Link to="/" className="flex items-center group h-12 shrink-0">
+              <Link to="/" onClick={handleLogoClick} className="flex items-center group h-12 shrink-0">
                 <BrandLogo size="md" showTagline />
               </Link>
 
@@ -436,7 +453,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
           {/* 2. MOBILE CLEAN 1-ROW NAVBAR (< md) — [LOGO] + [INPUT] + [= BUTTON] */}
           <div className="flex md:hidden items-center gap-2 h-14 w-full">
             {/* Logo (chapda) */}
-            <Link to="/" className="flex items-center shrink-0">
+            <Link to="/" onClick={handleLogoClick} className="flex items-center shrink-0">
               <BrandLogo size="sm" />
             </Link>
 
@@ -706,6 +723,13 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
         </div>
       </header>
 
+      {/* Spacer for fixed Navbar so page content never goes under it */}
+      <div
+        aria-hidden="true"
+        className="w-full shrink-0"
+        style={{ height: headerHeight > 0 ? `${headerHeight}px` : 'var(--nsb-header-height, 112px)' }}
+      />
+
       {/* Mobile Slide-over Drawer Modal */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-[130] md:hidden flex" role="dialog" aria-modal="true">
@@ -722,7 +746,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
             <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
               <Link
                 to="/"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={handleLogoClick}
                 className="flex items-center"
               >
                 <BrandLogo size="sm" showTagline />

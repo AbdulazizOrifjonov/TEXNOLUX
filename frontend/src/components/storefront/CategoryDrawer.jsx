@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   ChevronRight,
@@ -66,26 +66,37 @@ export default function CategoryDrawer({ isOpen, onClose }) {
   const [previewProducts, setPreviewProducts] = useState([]);
   const [loadingProducts, setLoadingProducts] = useState(false);
   const [catSearch, setCatSearch] = useState('');
+  const [navbarHeight, setNavbarHeight] = useState(112);
   const [isDesktop, setIsDesktop] = useState(
-    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+    typeof window !== 'undefined' ? window.innerWidth >= 750 : true
   );
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsDesktop(window.innerWidth >= 768);
+  useLayoutEffect(() => {
+    const syncLayout = () => {
+      setIsDesktop(window.innerWidth >= 750);
       const headerEl = document.querySelector('header');
       if (headerEl) {
-        const h = headerEl.getBoundingClientRect().height || headerEl.offsetHeight;
+        const h = Math.round(headerEl.getBoundingClientRect().height || headerEl.offsetHeight);
         if (h > 0) {
-          document.documentElement.style.setProperty('--nsb-navbar-height', `${Math.round(h)}px`);
-          document.documentElement.style.setProperty('--nsb-header-height', `${Math.round(h)}px`);
+          setNavbarHeight(h);
+          document.documentElement.style.setProperty('--nsb-navbar-height', `${h}px`);
+          document.documentElement.style.setProperty('--nsb-header-height', `${h}px`);
         }
       }
     };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    syncLayout();
+    window.addEventListener('resize', syncLayout);
+    let ro = null;
+    const headerEl = document.querySelector('header');
+    if (typeof ResizeObserver !== 'undefined' && headerEl) {
+      ro = new ResizeObserver(syncLayout);
+      ro.observe(headerEl);
+    }
+    return () => {
+      window.removeEventListener('resize', syncLayout);
+      if (ro) ro.disconnect();
+    };
+  }, [isOpen]);
 
   // Sahifa o'zgarganda katalogni avtomatik yopish
   useEffect(() => {
@@ -101,25 +112,23 @@ export default function CategoryDrawer({ isOpen, onClose }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Lock body scroll safely and fetch categories on open
+  // Lock background scroll safely and fetch categories on open
   useEffect(() => {
     if (isOpen) {
-      const originalBodyOverflow = document.body.style.overflow;
-      const originalBodyOverscroll = document.body.style.overscrollBehavior;
-      document.body.style.overflow = 'hidden';
-      document.body.style.overscrollBehavior = 'contain';
+      const originalHtmlOverflow = document.documentElement.style.overflow;
+      const originalHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+      document.documentElement.style.overflow = 'hidden';
+      document.documentElement.style.overscrollBehavior = 'contain';
 
-      const updateNavbarHeight = () => {
-        const headerEl = document.querySelector('header');
-        if (headerEl) {
-          const h = headerEl.getBoundingClientRect().height || headerEl.offsetHeight;
-          if (h > 0) {
-            document.documentElement.style.setProperty('--nsb-navbar-height', `${Math.round(h)}px`);
-            document.documentElement.style.setProperty('--nsb-header-height', `${Math.round(h)}px`);
-          }
+      const headerEl = document.querySelector('header');
+      if (headerEl) {
+        const h = Math.round(headerEl.getBoundingClientRect().height || headerEl.offsetHeight);
+        if (h > 0) {
+          setNavbarHeight(h);
+          document.documentElement.style.setProperty('--nsb-navbar-height', `${h}px`);
+          document.documentElement.style.setProperty('--nsb-header-height', `${h}px`);
         }
-      };
-      updateNavbarHeight();
+      }
 
       api
         .get('/categories')
@@ -134,8 +143,8 @@ export default function CategoryDrawer({ isOpen, onClose }) {
         .catch(() => {});
 
       return () => {
-        document.body.style.overflow = originalBodyOverflow || '';
-        document.body.style.overscrollBehavior = originalBodyOverscroll || '';
+        document.documentElement.style.overflow = originalHtmlOverflow || '';
+        document.documentElement.style.overscrollBehavior = originalHtmlOverscroll || '';
       };
     }
   }, [isOpen]);
@@ -181,7 +190,7 @@ export default function CategoryDrawer({ isOpen, onClose }) {
     <div
       className="fixed inset-x-0 z-40 bg-white dark:bg-[#0b0f19] flex flex-col overflow-hidden animate-fadeIn border-t border-slate-200/80 dark:border-slate-800/80"
       style={{
-        top: 'var(--nsb-navbar-height, 104px)',
+        top: `${navbarHeight}px`,
         bottom: isDesktop
           ? '0px'
           : 'calc(64px + max(env(safe-area-inset-bottom, 0px), 8px))',
