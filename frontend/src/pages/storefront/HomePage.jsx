@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Filter, ChevronDown, Send } from 'lucide-react';
-import HeroSection from '../../components/storefront/HeroSection';
+import HeroSection, { HERO_SIDE_CARDS, HeroSideCard } from '../../components/storefront/HeroSection';
 import TrustBadges from '../../components/storefront/TrustBadges';
 import ProductCard from '../../components/storefront/ProductCard';
-import PromoTiles from '../../components/storefront/PromoTiles';
+import PromoTiles, { PROMO_TILES, PromoTileCard } from '../../components/storefront/PromoTiles';
 import ReviewsSection from '../../components/storefront/ReviewsSection';
 import api from '../../services/api';
 
@@ -60,19 +60,125 @@ export default function HomePage() {
 
   const displayedProducts = filteredProducts.slice(0, visibleCount);
 
+  // Split products into batches of 10 (fits both 2-col mobile and 5-col desktop with zero orphan slots)
+  const productChunks = useMemo(() => {
+    const chunkSize = 10;
+    const chunks = [];
+    for (let i = 0; i < displayedProducts.length; i += chunkSize) {
+      chunks.push(displayedProducts.slice(i, i + chunkSize));
+    }
+    return chunks;
+  }, [displayedProducts]);
+
+  // Scattered promo/trust blocks aligned after each batch (or consolidated cleanly after short filtered lists)
+  const renderChunkInterlude = (chunkIdx, isLastChunk) => {
+    const blocks = [];
+
+    // Desktop (>= lg): TrustBadges after batch 1; (< lg): Spotlight card 0 after batch 1
+    if (chunkIdx === 0 && !isLastChunk) {
+      blocks.push(
+        <div key="b0-mobile-card" className="lg:hidden my-6">
+          <HeroSideCard card={HERO_SIDE_CARDS[0]} />
+        </div>,
+        <div key="b0-desktop-trust" className="hidden lg:block my-8">
+          <TrustBadges embedded />
+        </div>
+      );
+    }
+
+    // Batch 2 interlude: Mobile (< md) gets TrustBadges + Tile 0; Tablet/Desktop (>= md) gets 3-col PromoTiles band
+    if (chunkIdx === 1 && !isLastChunk) {
+      blocks.push(
+        <div key="b1-mobile-trust" className="lg:hidden my-6">
+          <TrustBadges embedded />
+        </div>,
+        <div key="b1-mobile-tile0" className="md:hidden my-6">
+          <PromoTileCard tile={PROMO_TILES[0]} />
+        </div>,
+        <div key="b1-desktop-promos" className="hidden md:block my-8">
+          <PromoTiles embedded />
+        </div>
+      );
+    }
+
+    // Batch 3 interlude: (< lg) gets Spotlight card 1; (< md) gets Tile 1
+    if (chunkIdx === 2 && !isLastChunk) {
+      blocks.push(
+        <div key="b2-mobile-card1" className="lg:hidden my-6">
+          <HeroSideCard card={HERO_SIDE_CARDS[1]} />
+        </div>,
+        <div key="b2-mobile-tile1" className="md:hidden my-6">
+          <PromoTileCard tile={PROMO_TILES[1]} />
+        </div>
+      );
+    }
+
+    // Batch 4 interlude: (< md) gets Tile 2
+    if (chunkIdx === 3 && !isLastChunk) {
+      blocks.push(
+        <div key="b3-mobile-tile2" className="md:hidden my-6">
+          <PromoTileCard tile={PROMO_TILES[2]} />
+        </div>
+      );
+    }
+
+    // Graceful catch-all on last chunk if a filter or small catalog ended before some interludes appeared
+    if (isLastChunk) {
+      if (chunkIdx < 1) {
+        blocks.push(
+          <div key="tail-card0" className="lg:hidden mt-6">
+            <HeroSideCard card={HERO_SIDE_CARDS[0]} />
+          </div>,
+          <div key="tail-trust-all" className="mt-6">
+            <TrustBadges embedded />
+          </div>
+        );
+      } else if (chunkIdx === 1) {
+        blocks.push(
+          <div key="tail-trust-lg" className="lg:hidden mt-6">
+            <TrustBadges embedded />
+          </div>
+        );
+      }
+      if (chunkIdx <= 1) {
+        blocks.push(
+          <div key="tail-promos-md" className="hidden md:block mt-6">
+            <PromoTiles embedded />
+          </div>,
+          <div key="tail-tile0-mob" className="md:hidden mt-4">
+            <PromoTileCard tile={PROMO_TILES[0]} />
+          </div>
+        );
+      }
+      if (chunkIdx <= 2) {
+        blocks.push(
+          <div key="tail-card1" className="lg:hidden mt-4">
+            <HeroSideCard card={HERO_SIDE_CARDS[1]} />
+          </div>,
+          <div key="tail-tile1-mob" className="md:hidden mt-4">
+            <PromoTileCard tile={PROMO_TILES[1]} />
+          </div>
+        );
+      }
+      if (chunkIdx <= 3) {
+        blocks.push(
+          <div key="tail-tile2-mob" className="md:hidden mt-4">
+            <PromoTileCard tile={PROMO_TILES[2]} />
+          </div>
+        );
+      }
+    }
+
+    return blocks.length > 0 ? blocks : null;
+  };
+
   return (
     <div className="min-h-screen bg-white dark:bg-[#0b0f19] transition-colors duration-200">
-      {/* 1. Hero Grid Section */}
+      {/* 1. Hero Grid Section (compact carousel on mobile -> immediate access to products!) */}
       <HeroSection />
 
-      {/* 2. Trust Features Bar */}
-      <TrustBadges />
-
-      {/* 3. Promo Triple Tiles */}
-      <PromoTiles />
-
-      {/* 4. Barcha Mahsulotlar Katalogi */}
-      <section className="max-w-[1820px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pb-16">
+      {/* 2. Barcha Mahsulotlar Katalogi with interspersed promo & trust interludes */}
+      <section className="max-w-[1820px] mx-auto px-3 sm:px-6 lg:px-8 xl:px-10 pt-2 sm:pt-3 pb-16">
         <div className="border-b border-slate-200 dark:border-slate-800 pb-5 mb-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
             <div>
@@ -138,11 +244,19 @@ export default function HomePage() {
           </div>
         ) : displayedProducts.length > 0 ? (
           <>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
-              {displayedProducts.map((p) => (
-                <ProductCard key={p._id || p.id} product={p} />
-              ))}
-            </div>
+            {productChunks.map((chunk, chunkIdx) => {
+              const isLastChunk = chunkIdx === productChunks.length - 1;
+              return (
+                <React.Fragment key={chunkIdx}>
+                  <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
+                    {chunk.map((p) => (
+                      <ProductCard key={p._id || p.id} product={p} />
+                    ))}
+                  </div>
+                  {renderChunkInterlude(chunkIdx, isLastChunk)}
+                </React.Fragment>
+              );
+            })}
 
             {visibleCount < filteredProducts.length && (
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">

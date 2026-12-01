@@ -3,6 +3,66 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Truck, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
+export const HERO_SIDE_CARDS = [
+  {
+    to: '/shop?category=kir-yuvish-mashinalari',
+    badge: 'Kir Yuvish Mashinalari',
+    title: 'Avtomat & Inverter Kir Yuvish Mashinalari',
+    desc: '6 kg dan 12 kg gacha Rulls, LG, Samsung va Artel brendlarining rasmiy kafolatli modellari.',
+    cta: 'Katalogga o‘tish',
+    brandLabel: 'OSON NASIYA',
+    gradient: 'from-slate-900 via-[#1f0713] to-slate-950 hover:from-slate-900 hover:to-[#2b091a]',
+    border: 'border-brand-500/30 hover:border-brand-400/70',
+    badgeClass: 'text-pink-300 bg-brand-500/20 border-brand-400/40',
+    dividerClass: 'border-brand-500/20',
+    ctaClass: 'text-white group-hover:text-pink-200',
+    brandClass: 'text-brand-400',
+  },
+  {
+    to: '/shop?category=muzlatgichlar',
+    badge: 'Muzlatgich & Iqlim',
+    title: 'No Frost Muzlatgichlar & Konditsionerlar',
+    desc: 'Uy va ofis uchun tejamkor No Frost muzlatgichlar hamda qish-yoz invertor konditsionerlar.',
+    cta: 'Batafsil ko‘rish',
+    brandLabel: '100% Kafolat',
+    gradient: 'from-slate-900 via-[#1a0812] to-slate-950 hover:from-slate-900 hover:to-[#260919]',
+    border: 'border-slate-700/80 hover:border-pink-400/60',
+    badgeClass: 'text-rose-300 bg-rose-500/20 border-rose-400/40',
+    dividerClass: 'border-rose-500/20',
+    ctaClass: 'text-pink-200 group-hover:underline',
+    brandClass: 'text-pink-400',
+  },
+];
+
+export function HeroSideCard({ card }) {
+  return (
+    <Link
+      to={card.to}
+      className={`group relative rounded-2xl p-4 sm:p-6 bg-gradient-to-br ${card.gradient} border-2 ${card.border} shadow-md flex flex-col justify-between hover:-translate-y-0.5 transition-all`}
+    >
+      <div>
+        <span className={`inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${card.badgeClass}`}>
+          {card.badge}
+        </span>
+        <h3 className="mt-2 text-base sm:text-[19px] font-black tracking-tight text-white leading-snug">
+          {card.title}
+        </h3>
+        <p className="mt-1 text-[12px] text-slate-300 line-clamp-2">
+          {card.desc}
+        </p>
+      </div>
+      <div className={`mt-3 sm:mt-4 pt-3 border-t ${card.dividerClass} flex items-center justify-between`}>
+        <span className={`text-[12px] sm:text-[13px] font-bold inline-flex items-center gap-1 transition-colors ${card.ctaClass}`}>
+          {card.cta} <ArrowRight className="w-3.5 h-3.5 text-brand-400" />
+        </span>
+        <span className={`text-[12px] sm:text-[13px] font-black ${card.brandClass}`}>
+          {card.brandLabel}
+        </span>
+      </div>
+    </Link>
+  );
+}
+
 export default function HeroSection() {
   const { t, lang } = useLanguage();
   const touchStartX = useRef(0);
@@ -220,7 +280,7 @@ export default function HeroSection() {
   const getLoc = (obj) => (typeof obj === 'object' ? obj[lang] || obj.uz : obj);
 
   return (
-    <section className="max-w-[1820px] mx-auto px-3 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 md:pt-6 pb-5 sm:pb-6">
+    <section className="max-w-[1820px] mx-auto px-3 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 md:pt-6 pb-3 sm:pb-6">
       <div className="grid lg:grid-cols-[2fr_1fr] gap-3 sm:gap-3.5 lg:h-[540px]">
         {/* Main Hero Slider with Infinite Smooth Horizontal Carousel Animation */}
         <div
@@ -229,7 +289,7 @@ export default function HeroSection() {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="relative rounded-2xl overflow-hidden shadow-lg select-none group min-h-[370px] sm:min-h-[430px] lg:min-h-0 h-full flex flex-col justify-between bg-slate-900"
+          className="relative rounded-2xl overflow-hidden shadow-lg select-none group min-h-[300px] sm:min-h-[400px] lg:min-h-0 h-full flex flex-col justify-between bg-slate-900"
         >
           {/* Continuous Sliding Track with Hardware Accelerated CSS Transform */}
           <div
@@ -364,59 +424,11 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right 2 Side Promo Tiles (Kir Yuvish & Muzlatgichlar) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 h-full">
-          {/* Tile 1: Kir Yuvish Mashinalari */}
-          <Link
-            to="/shop?category=kir-yuvish-mashinalari"
-            className="group relative rounded-2xl p-4 sm:p-6 bg-gradient-to-br from-slate-900 via-[#1f0713] to-slate-950 hover:from-slate-900 hover:to-[#2b091a] border-2 border-brand-500/30 hover:border-brand-400/70 shadow-md flex flex-col justify-between hover:-translate-y-0.5 transition-all"
-          >
-            <div>
-              <span className="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-pink-300 bg-brand-500/20 px-2.5 py-1 rounded-lg border border-brand-400/40">
-                Kir Yuvish Mashinalari
-              </span>
-              <h3 className="mt-2 text-base sm:text-[19px] font-black tracking-tight text-white leading-snug">
-                Avtomat &amp; Inverter Kir Yuvish Mashinalari
-              </h3>
-              <p className="mt-1 text-[12px] text-slate-300 line-clamp-2">
-                6 kg dan 12 kg gacha Rulls, LG, Samsung va Artel brendlarining rasmiy kafolatli modellari.
-              </p>
-            </div>
-            <div className="mt-3 sm:mt-4 pt-3 border-t border-brand-500/20 flex items-center justify-between">
-              <span className="text-[12px] sm:text-[13px] font-bold text-white group-hover:text-pink-200 inline-flex items-center gap-1 transition-colors">
-                Katalogga o‘tish <ArrowRight className="w-3.5 h-3.5 text-brand-400" />
-              </span>
-              <span className="text-[12px] sm:text-[13px] font-black text-brand-400">
-                OSON NASIYA
-              </span>
-            </div>
-          </Link>
-
-          {/* Tile 2: Muzlatgichlar & Konditsionerlar */}
-          <Link
-            to="/shop?category=muzlatgichlar"
-            className="group relative rounded-2xl p-4 sm:p-6 bg-gradient-to-br from-slate-900 via-[#1a0812] to-slate-950 hover:from-slate-900 hover:to-[#260919] border-2 border-slate-700/80 hover:border-pink-400/60 shadow-md flex flex-col justify-between hover:-translate-y-0.5 transition-all"
-          >
-            <div>
-              <span className="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-rose-300 bg-rose-500/20 px-2.5 py-1 rounded-lg border border-rose-400/40">
-                Muzlatgich &amp; Iqlim
-              </span>
-              <h3 className="mt-2 text-base sm:text-[19px] font-black tracking-tight text-white leading-snug">
-                No Frost Muzlatgichlar &amp; Konditsionerlar
-              </h3>
-              <p className="mt-1 text-[12px] text-slate-300 line-clamp-2">
-                Uy va ofis uchun tejamkor No Frost muzlatgichlar hamda qish-yoz invertor konditsionerlar.
-              </p>
-            </div>
-            <div className="mt-3 sm:mt-4 pt-3 border-t border-rose-500/20 flex items-center justify-between">
-              <span className="text-[12px] sm:text-[13px] font-bold text-pink-200 group-hover:underline inline-flex items-center gap-1">
-                Batafsil ko‘rish <ArrowRight className="w-3.5 h-3.5 text-brand-400" />
-              </span>
-              <span className="text-[12px] sm:text-[13px] font-black text-pink-400">
-                100% Kafolat
-              </span>
-            </div>
-          </Link>
+        {/* Right 2 Side Promo Tiles on desktop (scattered between products on mobile/tablet) */}
+        <div className="hidden lg:grid lg:grid-cols-1 gap-3.5 h-full">
+          {HERO_SIDE_CARDS.map((card, idx) => (
+            <HeroSideCard key={idx} card={card} />
+          ))}
         </div>
       </div>
     </section>
