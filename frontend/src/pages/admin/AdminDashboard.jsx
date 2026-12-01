@@ -616,10 +616,10 @@ export default function AdminDashboard() {
         return (
           <div className="space-y-6">
             {/* Header with Title and Control Pills */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2 border-b border-slate-200/80 dark:border-slate-800 animate-admin-card-1">
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4 pb-3 border-b border-slate-200/80 dark:border-slate-800 animate-admin-card-1">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h1 className="text-xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
                     Platforma Ko‘rsatkichlari (Overview)
                   </h1>
                   <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
@@ -633,8 +633,8 @@ export default function AdminDashboard() {
               </div>
 
               {/* Time Period Filter & Actions */}
-              <div className="flex items-center gap-2 flex-wrap">
-                <div className="flex items-center p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 border border-slate-300/60 dark:border-slate-700 text-xs font-bold shadow-2xs">
+              <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                <div className="flex items-center p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 border border-slate-300/60 dark:border-slate-700 text-xs font-bold shadow-2xs w-full sm:w-auto justify-between sm:justify-start">
                   {[
                     { id: 'today', label: 'Bugun' },
                     { id: '7days', label: '7 kun' },
@@ -645,7 +645,7 @@ export default function AdminDashboard() {
                       key={p.id}
                       type="button"
                       onClick={() => setOverviewPeriod(p.id)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
+                      className={`flex-1 sm:flex-initial px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
                         overviewPeriod === p.id
                           ? 'bg-brand-500 text-white shadow-xs'
                           : 'text-slate-600 dark:text-slate-400 hover:text-brand-500 dark:hover:text-brand-300'
@@ -660,20 +660,20 @@ export default function AdminDashboard() {
                   type="button"
                   onClick={loadDashboardData}
                   disabled={refreshingStats}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold transition-all shadow-2xs cursor-pointer active:scale-95"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold transition-all shadow-2xs cursor-pointer active:scale-95 shrink-0"
                   title="Ma'lumotlarni yangilash"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${refreshingStats ? 'animate-spin text-brand-500' : ''}`} />
-                  <span className="hidden sm:inline">Yangilash</span>
+                  <span className="sm:inline">Yangilash</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={exportOrdersToCSV}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-black shadow-xs shadow-brand-500/20 active:scale-95 transition-all cursor-pointer border border-brand-500 hover:shadow-md"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-black shadow-xs shadow-brand-500/20 active:scale-95 transition-all cursor-pointer border border-brand-500 hover:shadow-md whitespace-nowrap"
                   title="Hisobotni CSV formatida yuklab olish"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-3.5 h-3.5 shrink-0" />
                   <span>Hisobot (CSV)</span>
                 </button>
               </div>
@@ -915,17 +915,17 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Footer Insight */}
-                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
+                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
                   <span>Haftalik jami aylanma: <b className="text-slate-900 dark:text-white font-black">{formatPrice(totalRev)} so‘m</b></span>
                   <span>O‘rtacha kunlik: <b className="text-emerald-600 dark:text-emerald-400 font-extrabold">{formatPrice(Math.round(totalRev / 7))} so‘m</b></span>
                 </div>
               </div>
 
               {/* Right (1 col): Payment Methods & B2B Distribution */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300">
+              <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300">
                 <div>
                   <h2 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2 pb-1">
-                    <PieChart className="w-4 h-4 text-violet-500" />
+                    <PieChart className="w-4 h-4 text-violet-500 shrink-0" />
                     To‘lov Turlari & B2B Ulushi
                   </h2>
                   <p className="text-xs text-slate-400 pb-4 border-b border-slate-100 dark:border-slate-800">
@@ -957,12 +957,12 @@ export default function AdminDashboard() {
 
                       return (
                         <div key={pay._id || i} className="space-y-1.5">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                              <span className={`w-2 h-2 rounded-full ${sharePct > 30 ? 'bg-brand-500' : 'bg-slate-400'}`} />
-                              {methodNames[pay._id] || pay._id}
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 min-w-0 truncate">
+                              <span className={`w-2 h-2 rounded-full shrink-0 ${sharePct > 30 ? 'bg-brand-500' : 'bg-slate-400'}`} />
+                              <span className="truncate">{methodNames[pay._id] || pay._id}</span>
                             </span>
-                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${badgeColors[pay._id] || 'bg-slate-100 text-slate-700'}`}>
+                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-black whitespace-nowrap shrink-0 ${badgeColors[pay._id] || 'bg-slate-100 text-slate-700'}`}>
                               {sharePct}% ({pay.count} ta)
                             </span>
                           </div>
@@ -1388,18 +1388,18 @@ export default function AdminDashboard() {
             /* Dedicated Full In-Page Product Form Panel */
             <div className="space-y-6 animate-fadeIn pb-16">
               {/* Sticky Header with Back Button and Quick Save */}
-              <div className="sticky top-16 z-20 backdrop-blur-md bg-white/95 dark:bg-[#111827]/95 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm transition-colors">
-                <div className="flex items-center gap-3">
+              <div className="sm:sticky sm:top-16 z-20 backdrop-blur-md bg-white/95 dark:bg-[#111827]/95 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-sm transition-colors">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 min-w-0">
                   <button
                     type="button"
                     onClick={handleCancelProductForm}
-                    className="h-10 px-3.5 inline-flex items-center gap-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 font-bold text-xs shadow-2xs transition-colors cursor-pointer"
+                    className="w-fit whitespace-nowrap h-9 sm:h-10 px-3 sm:px-3.5 inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 font-bold text-xs shadow-2xs transition-colors cursor-pointer shrink-0"
                   >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="w-4 h-4 shrink-0" />
                     <span>Ro‘yxatga qaytish</span>
                   </button>
-                  <div>
-                    <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                  <div className="min-w-0">
+                    <h1 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
                       {editingProduct ? 'Mahsulotni Tahrirlash' : 'Yangi Mahsulot Qo‘shish'}
                     </h1>
                     <p className="text-xs text-slate-400 mt-0.5">
@@ -1410,20 +1410,20 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
                   <button
                     type="button"
                     onClick={handleCancelProductForm}
-                    className="h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer text-center"
                   >
                     Bekor qilish
                   </button>
                   <button
                     type="submit"
                     form="product-form-panel"
-                    className="h-10 px-6 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-black text-xs shadow-xs shadow-brand-500/20 active:scale-95 transition-all cursor-pointer flex items-center gap-2 border border-brand-500"
+                    className="h-10 px-5 sm:px-6 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-black text-xs shadow-xs shadow-brand-500/20 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2 border border-brand-500"
                   >
-                    <Save className="w-4 h-4" />
+                    <Save className="w-4 h-4 shrink-0" />
                     <span>Saqlash</span>
                   </button>
                 </div>
@@ -1583,8 +1583,8 @@ export default function AdminDashboard() {
                 <div className="space-y-6 lg:sticky lg:top-36">
                   {/* Image Card (To'liq bo'sh boshlanadigan va ko'p rasm qo'shiladigan) */}
                   <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-                      <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                      <div className="min-w-0">
                         <h3 className="text-sm font-black text-slate-900 dark:text-white">
                           Mahsulot Rasmlari ({productForm.images?.filter(Boolean).length || 0})
                         </h3>
@@ -1592,7 +1592,7 @@ export default function AdminDashboard() {
                           Asosiy va qo‘shimcha rasmlar
                         </p>
                       </div>
-                      <label className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brand-500 hover:bg-brand-600 px-3 py-1.5 rounded-xl border border-brand-500 transition-all shadow-xs shadow-brand-500/20 active:scale-95">
+                      <label className="cursor-pointer inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brand-500 hover:bg-brand-600 px-3 py-1.5 rounded-xl border border-brand-500 transition-all shadow-xs shadow-brand-500/20 active:scale-95 shrink-0">
                         <Upload className="w-3.5 h-3.5" />
                         <span>{uploadingImage ? 'Yuklanmoqda...' : 'Fayl tanlash'}</span>
                         <input
@@ -1631,7 +1631,7 @@ export default function AdminDashboard() {
                       <input
                         type="text"
                         placeholder="Rasm havolasini kiriting..."
-                        className="flex-1 px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white outline-none font-mono text-[11px]"
+                        className="flex-1 min-w-0 px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white outline-none font-mono text-[11px]"
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             e.preventDefault();
@@ -1659,7 +1659,7 @@ export default function AdminDashboard() {
                             input.value = '';
                           }
                         }}
-                        className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors cursor-pointer"
+                        className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors cursor-pointer shrink-0"
                       >
                         Qo‘shish
                       </button>
@@ -1738,7 +1738,7 @@ export default function AdminDashboard() {
                             <span className="font-normal text-[10px] text-slate-400">Bosib asosiy qilib oling</span>
                           </div>
 
-                          <div className="grid grid-cols-4 gap-2">
+                          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                             {productForm.images.filter(Boolean).map((img, idx) => (
                               <div
                                 key={idx}
@@ -1778,7 +1778,7 @@ export default function AdminDashboard() {
                                       images: prev.images.filter((_, i) => i !== idx)
                                     }));
                                   }}
-                                  className="absolute top-1 right-1 w-5 h-5 rounded-md bg-red-600 hover:bg-red-700 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer shadow-xs"
+                                  className="absolute top-1 right-1 w-6 h-6 sm:w-5 sm:h-5 rounded-md bg-red-600 hover:bg-red-700 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer shadow-xs"
                                   title="O‘chirish"
                                 >
                                   <X className="w-3 h-3" />
@@ -1901,6 +1901,24 @@ export default function AdminDashboard() {
                       <span>✨ Yangi kelgan mahsulot</span>
                     </label>
                   </div>
+                </div>
+
+                {/* Mobile Bottom Save Bar */}
+                <div className="sm:hidden lg:col-span-3 grid grid-cols-2 gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={handleCancelProductForm}
+                    className="h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs cursor-pointer"
+                  >
+                    Bekor qilish
+                  </button>
+                  <button
+                    type="submit"
+                    className="h-11 px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-black text-xs shadow-xs shadow-brand-500/20 flex items-center justify-center gap-2 cursor-pointer border border-brand-500"
+                  >
+                    <Save className="w-4 h-4 shrink-0" />
+                    <span>Saqlash</span>
+                  </button>
                 </div>
               </form>
             </div>
@@ -2107,15 +2125,48 @@ export default function AdminDashboard() {
 
       {/* 3. CATEGORIES MANAGEMENT */}
       {activeTab === 'categories' && (
-        <div className="space-y-6">
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight animate-admin-card-1">
+        <div className="space-y-4 sm:space-y-6">
+          <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight animate-admin-card-1">
             Kategoriyalar Boshqaruvi
           </h1>
 
-          <div className="grid lg:grid-cols-[1fr_360px] gap-6 items-start animate-admin-card-2">
-            {/* Categories Table */}
+          <div className="grid lg:grid-cols-[1fr_360px] gap-4 sm:gap-6 items-start animate-admin-card-2">
+            {/* Categories List (Mobile Cards + Desktop Table) */}
             <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
-              <div className="overflow-x-auto w-full max-w-full">
+              {/* Mobile View Cards */}
+              <div className="block md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+                {categories.map((c) => (
+                  <div key={c._id} className="p-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="font-bold text-xs text-slate-900 dark:text-white truncate">{c.name}</div>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                        <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono text-slate-600 dark:text-slate-300 truncate max-w-[180px]">
+                          {c.slug}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-300 font-bold">
+                          {c.icon}
+                        </span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        if (window.confirm('Kategoriyani o‘chirmoqchimisiz?')) {
+                          await api.delete(`/categories/${c._id}`);
+                          loadDashboardData();
+                        }
+                      }}
+                      className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-red-600 dark:text-red-400 cursor-pointer shrink-0 active:scale-95"
+                      title="O‘chirish"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop View Table */}
+              <div className="hidden md:block overflow-x-auto w-full max-w-full">
                 <table className="w-full text-xs text-left min-w-[480px]">
                   <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-extrabold uppercase text-[10px] tracking-wider">
                     <tr>
@@ -2152,7 +2203,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Add Category Form */}
-            <div className="bg-white dark:bg-[#111827] p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+            <div className="bg-white dark:bg-[#111827] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
               <h3 className="font-extrabold text-sm mb-3 text-slate-900 dark:text-white">Yangi Kategoriya</h3>
               <form
                 onSubmit={async (e) => {
@@ -2201,56 +2252,58 @@ export default function AdminDashboard() {
         <div className="space-y-6">
           {selectedOrder ? (
             /* Dedicated Order Details Panel (No Modal) */
-            <div className="space-y-6 animate-fadeIn">
+            <div className="space-y-4 sm:space-y-6 animate-fadeIn">
               {/* Header with Back Button */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-slate-800">
-                <div className="flex items-center gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+                <div className="flex flex-col gap-2.5 min-w-0">
                   <button
                     type="button"
                     onClick={() => setSelectedOrder(null)}
-                    className="h-10 px-3.5 inline-flex items-center gap-2 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 font-bold text-xs shadow-2xs transition-colors cursor-pointer"
+                    className="w-fit whitespace-nowrap h-9 sm:h-10 px-3 sm:px-3.5 inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 font-bold text-xs shadow-2xs transition-colors cursor-pointer shrink-0"
                   >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="w-4 h-4 shrink-0" />
                     <span>Barcha buyurtmalarga qaytish</span>
                   </button>
-                  <div>
-                    <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
-                      Buyurtma #{selectedOrder.orderNumber}
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase bg-pink-100 dark:bg-pink-950 text-pink-700 dark:text-pink-300">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h1 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight break-words">
+                        Buyurtma #{selectedOrder.orderNumber}
+                      </h1>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-black uppercase whitespace-nowrap shrink-0 bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/50">
                         {selectedOrder.orderStatus}
                       </span>
-                    </h1>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    </div>
+                    <p className="text-xs text-slate-400 mt-1">
                       Sana: {new Date(selectedOrder.createdAt).toLocaleString('uz-UZ')}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-2 shadow-2xs"
+                    className="w-full sm:w-auto h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-2xs"
                   >
-                    <Download className="w-3.5 h-3.5" />
+                    <Download className="w-3.5 h-3.5 shrink-0" />
                     <span>Chekni chop etish</span>
                   </button>
                 </div>
               </div>
 
               {/* 2-Column Order Details Layout */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
                 {/* Left (2 Cols): Products in Order */}
-                <div className="lg:col-span-2 p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
-                  <h3 className="text-sm font-black text-slate-900 dark:text-white pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div className="lg:col-span-2 p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+                  <h3 className="text-sm font-black text-slate-900 dark:text-white pb-3 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                     <span>Buyurtma Tarkibi ({selectedOrder.items?.length || 0} xil tovar)</span>
                     <span className="text-xs font-mono font-bold text-slate-400">ID: {selectedOrder._id}</span>
                   </h3>
 
                   <div className="divide-y divide-slate-100 dark:divide-slate-800">
                     {selectedOrder.items?.map((it, idx) => (
-                      <div key={idx} className="py-3.5 flex items-center gap-4">
-                        <div className="w-16 aspect-[3/4] sm:w-20 rounded-xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs shrink-0">
+                      <div key={idx} className="py-3 sm:py-3.5 flex items-start sm:items-center gap-3 sm:gap-4">
+                        <div className="w-14 sm:w-20 aspect-[3/4] rounded-xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs shrink-0">
                           <img
                             src={it.image || 'https://via.placeholder.com/80'}
                             alt={it.title}
@@ -2261,60 +2314,62 @@ export default function AdminDashboard() {
                             }}
                           />
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <h4 className="font-extrabold text-sm text-slate-900 dark:text-white truncate">{it.title}</h4>
-                          <div className="text-xs text-slate-400 mt-1">
-                            {formatPrice(it.price)} so‘m × <b className="text-slate-700 dark:text-slate-300">{it.quantity} dona</b>
+                        <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                          <div className="min-w-0">
+                            <h4 className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white line-clamp-2 sm:truncate">{it.title}</h4>
+                            <div className="text-[11px] sm:text-xs text-slate-400 mt-1">
+                              {formatPrice(it.price)} so‘m × <b className="text-slate-700 dark:text-slate-300">{it.quantity} dona</b>
+                            </div>
                           </div>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <span className="text-sm sm:text-base font-black text-slate-950 dark:text-white">
-                            {formatPrice(it.price * it.quantity)} so‘m
-                          </span>
+                          <div className="sm:text-right shrink-0">
+                            <span className="text-xs sm:text-base font-black text-slate-950 dark:text-white whitespace-nowrap">
+                              {formatPrice(it.price * it.quantity)} so‘m
+                            </span>
+                          </div>
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2">
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Jami To‘lov (QQS bilan):</span>
-                    <span className="text-xl font-black text-[var(--color-primary-600)] dark:text-white">
+                    <span className="text-lg sm:text-xl font-black text-[var(--color-primary-600)] dark:text-brand-400 whitespace-nowrap">
                       {formatPrice(selectedOrder.totalAmount)} so‘m
                     </span>
                   </div>
                 </div>
 
                 {/* Right (1 Col): Customer details & Status change */}
-                <div className="space-y-6">
-                  <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+                <div className="space-y-4 sm:space-y-6">
+                  <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
                     <h3 className="text-sm font-black text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
                       Mijoz Ma’lumotlari
                     </h3>
                     <div className="space-y-3 text-xs">
                       <div>
                         <span className="text-slate-400 font-medium block">F.I.Sh / Korxona nomi:</span>
-                        <span className="font-black text-slate-900 dark:text-white text-sm">{selectedOrder.customerDetails?.fullName}</span>
+                        <span className="font-black text-slate-900 dark:text-white text-sm break-words">{selectedOrder.customerDetails?.fullName}</span>
                       </div>
                       <div>
                         <span className="text-slate-400 font-medium block">Telefon raqami:</span>
                         <a
                           href={`tel:${selectedOrder.customerDetails?.phone?.replace(/\s+/g, '')}`}
-                          className="inline-flex items-center gap-1.5 font-black text-[var(--color-primary-600)] dark:text-white text-sm hover:underline mt-0.5"
+                          className="inline-flex items-center gap-1.5 font-black text-[var(--color-primary-600)] dark:text-brand-400 text-sm hover:underline mt-0.5 break-all"
                         >
-                          <Phone className="w-3.5 h-3.5" />
+                          <Phone className="w-3.5 h-3.5 shrink-0" />
                           {selectedOrder.customerDetails?.phone}
                         </a>
                       </div>
                       <div>
                         <span className="text-slate-400 font-medium block">Yetkazish manzili:</span>
-                        <span className="font-bold text-slate-800 dark:text-slate-200 text-xs">
+                        <span className="font-bold text-slate-800 dark:text-slate-200 text-xs break-words">
                           {selectedOrder.customerDetails?.city}, {selectedOrder.customerDetails?.address}
                         </span>
                       </div>
                       {selectedOrder.customerDetails?.notes && (
                         <div>
                           <span className="text-slate-400 font-medium block">Mijoz izohi:</span>
-                          <span className="text-slate-700 dark:text-slate-300 italic block mt-0.5 p-2 bg-slate-50 dark:bg-slate-800 rounded-lg">
+                          <span className="text-slate-700 dark:text-slate-300 italic block mt-0.5 p-2.5 bg-slate-50 dark:bg-slate-800 rounded-lg break-words">
                             "{selectedOrder.customerDetails?.notes}"
                           </span>
                         </div>
@@ -2610,16 +2665,51 @@ export default function AdminDashboard() {
 
       {/* 6. INVENTORY & STOCK MANAGEMENT */}
       {activeTab === 'inventory' && (
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           <div className="flex items-center justify-between animate-admin-card-1">
             <div>
-              <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Ombor &amp; Qoldiqlar</h1>
+              <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">Ombor &amp; Qoldiqlar</h1>
               <p className="text-xs text-slate-500 dark:text-slate-400">Kam qolgan tovarlarni nazorat qilish</p>
             </div>
           </div>
 
           <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs animate-admin-card-2">
-            <div className="overflow-x-auto w-full max-w-full">
+            {/* Mobile View Inventory Cards */}
+            <div className="block md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+              {products.map((p) => (
+                <div key={p._id} className="p-3.5 space-y-2.5 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="min-w-0 flex-1">
+                      <h4 className="font-bold text-xs text-slate-900 dark:text-white line-clamp-2">{p.title}</h4>
+                      <span className="text-[11px] text-slate-400 block mt-0.5 truncate">{p.category}</span>
+                    </div>
+                    <span className={`px-2 py-0.5 rounded-full font-bold text-[10px] whitespace-nowrap shrink-0 ${
+                      p.stock <= 5 ? 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-black' : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                    }`}>
+                      {p.stock} dona
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100 dark:border-slate-800/70">
+                    <span className="text-[10px] font-medium text-slate-400">Tezkor yangilash:</span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <input
+                        type="number"
+                        defaultValue={p.stock}
+                        onBlur={async (e) => {
+                          const newStock = Number(e.target.value);
+                          await api.put(`/products/${p._id}`, { stock: newStock });
+                          loadDashboardData();
+                        }}
+                        className="w-20 p-1.5 text-center border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 rounded-lg text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-brand-500"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop View Inventory Table */}
+            <div className="hidden md:block overflow-x-auto w-full max-w-full">
               <table className="w-full text-xs text-left min-w-[600px]">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-extrabold uppercase text-[10px] tracking-wider">
                   <tr>
@@ -2667,13 +2757,13 @@ export default function AdminDashboard() {
 
       {/* 7. BANNERS MANAGEMENT (BOSH SAHIFA BANNERLARI) */}
       {activeTab === 'banners' && (
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           <div className="animate-admin-card-1">
-            <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Bosh Sahifa Bannerlari</h1>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">Bosh Sahifa Bannerlari</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bosh sahifadagi interaktiv slaydlar va e'lonlarni boshqarish</p>
           </div>
 
-          <div className="grid lg:grid-cols-[1fr_380px] gap-6 items-start animate-admin-card-2">
+          <div className="grid lg:grid-cols-[1fr_380px] gap-4 sm:gap-6 items-start animate-admin-card-2">
             {/* Active Banners Cards */}
             <div className="space-y-4">
               <div className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -2691,16 +2781,16 @@ export default function AdminDashboard() {
                         alt={b.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 flex flex-col justify-end text-white">
-                        <span className="px-2 py-0.5 rounded-md bg-rose-600 text-white font-black text-[9px] uppercase tracking-wider w-fit mb-1">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3.5 sm:p-4 flex flex-col justify-end text-white">
+                        <span className="px-2 py-0.5 rounded-md bg-brand-500 text-white font-black text-[9px] uppercase tracking-wider w-fit mb-1">
                           {b.badge || 'AKSIYA'}
                         </span>
                         <h4 className="font-black text-sm line-clamp-1">{b.title}</h4>
                         <p className="text-[11px] text-slate-300 line-clamp-2 mt-0.5">{b.subtitle}</p>
                       </div>
                     </div>
-                    <div className="p-3.5 flex items-center justify-between bg-slate-50 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800">
-                      <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate max-w-[180px]">
+                    <div className="p-3 sm:p-3.5 flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800">
+                      <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate min-w-0 flex-1">
                         {b.link}
                       </span>
                       <button
@@ -2710,7 +2800,7 @@ export default function AdminDashboard() {
                             setBanners((prev) => prev.filter((item) => item._id !== b._id));
                           }
                         }}
-                        className="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 text-red-600 dark:text-red-400 cursor-pointer transition-colors"
+                        className="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 text-red-600 dark:text-red-400 cursor-pointer transition-colors shrink-0"
                         title="Bannerni o'chirish"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -2722,7 +2812,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* In-Page Add Banner Form (Dedicated Panel - No Modal!) */}
-            <div className="bg-white dark:bg-[#111827] p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+            <div className="bg-white dark:bg-[#111827] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-pink-100 dark:bg-slate-800/60 text-slate-900 dark:text-white dark:text-white flex items-center justify-center font-bold">
                   <ImageIcon className="w-4 h-4" />
@@ -2779,9 +2869,9 @@ export default function AdminDashboard() {
                   />
                 </div>
                 <div>
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                     <label className="font-bold text-slate-700 dark:text-slate-300 text-xs">Rasm URL manzili yoki Fayl *</label>
-                    <label className="cursor-pointer inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:text-black dark:hover:text-white bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 transition-colors">
+                    <label className="cursor-pointer inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:text-black dark:hover:text-white bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 transition-colors shrink-0">
                       <Upload className="w-3 h-3" />
                       <span>{uploadingImage ? 'Yuklanmoqda...' : 'Fayl tanlash (Supabase)'}</span>
                       <input
@@ -2843,16 +2933,52 @@ export default function AdminDashboard() {
 
       {/* 8. COUPONS MANAGEMENT (CHEGIRMA & KUPONLAR) */}
       {activeTab === 'coupons' && (
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           <div className="animate-admin-card-1">
-            <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Chegirma &amp; Kuponlar</h1>
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">Chegirma &amp; Kuponlar</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Xaridorlar savatda kiritishi mumkin bo‘lgan promo kodlar</p>
           </div>
 
-          <div className="grid lg:grid-cols-[1fr_360px] gap-6 items-start animate-admin-card-2">
-            {/* Coupons Table */}
+          <div className="grid lg:grid-cols-[1fr_360px] gap-4 sm:gap-6 items-start animate-admin-card-2">
+            {/* Coupons List (Mobile Cards + Desktop Table) */}
             <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
-              <div className="overflow-x-auto w-full max-w-full">
+              {/* Mobile View Cards */}
+              <div className="block md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+                {coupons.map((c) => (
+                  <div key={c._id} className="p-3.5 space-y-2 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-900 font-mono font-black text-xs text-brand-600 dark:text-brand-300 truncate">
+                          {c.code}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-extrabold text-[10px] shrink-0">
+                          -{c.discountPercent}%
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (window.confirm('Kuponni o‘chirmoqchimisiz?')) {
+                            try { await api.delete(`/coupons/${c._id}`); } catch (_) {}
+                            setCoupons((prev) => prev.filter((item) => item._id !== c._id));
+                          }
+                        }}
+                        className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-red-600 dark:text-red-400 cursor-pointer shrink-0 active:scale-95"
+                        title="Kuponni o'chirish"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800/70">
+                      <span>Min: <b className="text-slate-700 dark:text-slate-300">{formatPrice(c.minOrderAmount)} so‘m</b></span>
+                      <span className="font-mono">Muddat: {c.expiryDate}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop View Table */}
+              <div className="hidden md:block overflow-x-auto w-full max-w-full">
                 <table className="w-full text-xs text-left min-w-[550px]">
                   <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-extrabold uppercase text-[10px] tracking-wider">
                     <tr>
@@ -2903,7 +3029,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* In-Page Add Coupon Form (Dedicated Panel - No Modal!) */}
-            <div className="bg-white dark:bg-[#111827] p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+            <div className="bg-white dark:bg-[#111827] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-white flex items-center justify-center font-bold">
                   <Tag className="w-4 h-4" />
@@ -2939,8 +3065,8 @@ export default function AdminDashboard() {
                     className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 font-mono font-bold uppercase text-slate-900 dark:text-white outline-none"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                  <div className="min-w-0">
                     <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Chegirma (%)</label>
                     <input
                       type="number"
@@ -2949,16 +3075,16 @@ export default function AdminDashboard() {
                       max="90"
                       value={couponForm.discountPercent}
                       onChange={(e) => setCouponForm({ ...couponForm, discountPercent: Number(e.target.value) })}
-                      className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 font-bold text-slate-900 dark:text-white outline-none"
+                      className="w-full min-w-0 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 font-bold text-slate-900 dark:text-white outline-none"
                     />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Min. Summa (so‘m)</label>
                     <input
                       type="number"
                       value={couponForm.minOrderAmount}
                       onChange={(e) => setCouponForm({ ...couponForm, minOrderAmount: Number(e.target.value) })}
-                      className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 font-bold text-slate-900 dark:text-white outline-none"
+                      className="w-full min-w-0 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 font-bold text-slate-900 dark:text-white outline-none"
                     />
                   </div>
                 </div>
@@ -3091,39 +3217,39 @@ export default function AdminDashboard() {
 
       {/* 10. REPORTS & EXPORTS */}
       {activeTab === 'reports' && (
-        <div className="space-y-6">
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight animate-admin-card-1">
+        <div className="space-y-4 sm:space-y-6">
+          <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight animate-admin-card-1">
             Hisobotlar &amp; Eksport
           </h1>
 
-          <div className="grid md:grid-cols-2 gap-6 animate-admin-card-2">
-            <div className="bg-white dark:bg-[#111827] p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+          <div className="grid md:grid-cols-2 gap-4 sm:gap-6 animate-admin-card-2">
+            <div className="bg-white dark:bg-[#111827] p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
               <h3 className="font-extrabold text-base text-slate-900 dark:text-white">Mahsulotlar Bazasi Eksporti</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 Platformadagi barcha mahsulotlar ro‘yxatini, narxlari va qoldiqlarini JSON formatida yuklab oling.
               </p>
               <button
                 onClick={handleExportData}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs shadow-xs shadow-brand-500/20 active:scale-95 transition-all cursor-pointer border border-brand-500"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs shadow-xs shadow-brand-500/20 active:scale-95 transition-all cursor-pointer border border-brand-500"
               >
-                <Download className="w-4 h-4" /> Mahsulotlarni Yuklab Olish (JSON)
+                <Download className="w-4 h-4 shrink-0" /> Mahsulotlarni Yuklab Olish (JSON)
               </button>
             </div>
 
-            <div className="bg-white dark:bg-[#111827] p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+            <div className="bg-white dark:bg-[#111827] p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
               <h3 className="font-extrabold text-base text-slate-900 dark:text-white">Platforma Tizim Holati</h3>
               <div className="space-y-2 text-xs">
-                <div className="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-slate-500 dark:text-slate-400">Ma'lumotlar bazasi:</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">Supabase PostgreSQL & Storage</span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-2 border-b border-slate-100 dark:border-slate-800">
+                  <span className="text-slate-500 dark:text-slate-400 shrink-0">Ma'lumotlar bazasi:</span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400 sm:text-right break-words">Supabase PostgreSQL & Storage</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-slate-500 dark:text-slate-400">Frontend Hosting:</span>
-                  <span className="font-bold font-mono text-slate-900 dark:text-white">Vercel Edge Network</span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-2 border-b border-slate-100 dark:border-slate-800">
+                  <span className="text-slate-500 dark:text-slate-400 shrink-0">Frontend Hosting:</span>
+                  <span className="font-bold font-mono text-slate-900 dark:text-white sm:text-right break-words">Vercel Edge Network</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-slate-500 dark:text-slate-400">Arxitektura:</span>
-                  <span className="font-bold font-mono text-emerald-500">Serverless Jamstack (Zero Backend Server)</span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-2 border-b border-slate-100 dark:border-slate-800">
+                  <span className="text-slate-500 dark:text-slate-400 shrink-0">Arxitektura:</span>
+                  <span className="font-bold font-mono text-emerald-500 sm:text-right break-words">Serverless Jamstack (Zero Backend Server)</span>
                 </div>
               </div>
             </div>
@@ -3133,7 +3259,7 @@ export default function AdminDashboard() {
 
       {/* 7. SETTINGS */}
       {activeTab === 'settings' && (
-        <div className="max-w-xl bg-white dark:bg-[#111827] p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 animate-admin-card-1">
+        <div className="max-w-xl bg-white dark:bg-[#111827] p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 animate-admin-card-1">
           <h1 className="text-xl font-black text-slate-900 dark:text-white">Do‘kon Sozlamalari</h1>
           <div className="space-y-3 text-xs">
             <div>
@@ -3174,7 +3300,7 @@ export default function AdminDashboard() {
             </div>
             <button
               onClick={() => alert('Sozlamalar saqlandi!')}
-              className="mt-4 px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-xs shadow-brand-500/20 cursor-pointer active:scale-95 border border-brand-500"
+              className="mt-4 w-full sm:w-auto justify-center px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-xs shadow-brand-500/20 cursor-pointer active:scale-95 border border-brand-500"
             >
               <Save className="w-4 h-4" /> Saqlash
             </button>
