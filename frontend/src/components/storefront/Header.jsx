@@ -329,11 +329,11 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                         onClick={() => setShowSuggestions(false)}
                         className="flex items-center gap-4 p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors group"
                       >
-                        <div className="w-20 h-20 shrink-0 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700/80 p-1.5 flex items-center justify-center overflow-hidden">
+                        <div className="w-16 aspect-[3/4] shrink-0 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700/80 overflow-hidden">
                           <img
                             src={p.images?.[0] || 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80'}
                             alt={p.title}
-                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                           />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -476,11 +476,11 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                         onClick={() => setShowSuggestions(false)}
                         className="flex items-center gap-3 p-3 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                       >
-                        <div className="w-14 h-14 shrink-0 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-1 flex items-center justify-center overflow-hidden">
+                        <div className="w-14 aspect-[3/4] shrink-0 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
                           <img
                             src={p.images?.[0] || 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200'}
                             alt={p.title}
-                            className="w-full h-full object-contain"
+                            className="w-full h-full object-cover"
                           />
                         </div>
                         <div className="flex-1 min-w-0">
