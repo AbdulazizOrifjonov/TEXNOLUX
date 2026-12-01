@@ -5,13 +5,20 @@ const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
   const [lang, setLangState] = useState(() => {
-    return localStorage.getItem('nsb_lang') || 'uz';
+    try {
+      const saved = localStorage.getItem('nsb_lang');
+      return ['uz', 'ru', 'en'].includes(saved) ? saved : 'uz';
+    } catch (e) {
+      return 'uz';
+    }
   });
 
   const setLang = (newLang) => {
     if (['uz', 'ru', 'en'].includes(newLang)) {
       setLangState(newLang);
-      localStorage.setItem('nsb_lang', newLang);
+      try {
+        localStorage.setItem('nsb_lang', newLang);
+      } catch (e) {}
       document.documentElement.lang = newLang;
     }
   };

@@ -5,21 +5,16 @@ const ThemeContext = createContext();
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
+      const userExplicit = localStorage.getItem('nsb_theme_user_set') === '1';
       const saved = localStorage.getItem('nsb_theme');
-      if (saved === 'dark' || saved === 'light') return saved;
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
+      if (userExplicit && (saved === 'dark' || saved === 'light')) return saved;
+      return 'light';
     } catch (e) {
       return 'light';
     }
   });
 
   useEffect(() => {
-    try {
-      localStorage.setItem('nsb_theme', theme);
-    } catch (e) {}
-
     const root = document.documentElement;
     if (theme === 'dark') {
       root.classList.add('dark');
@@ -29,7 +24,14 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('nsb_theme', next);
+        localStorage.setItem('nsb_theme_user_set', '1');
+      } catch (e) {}
+      return next;
+    });
   };
 
   return (

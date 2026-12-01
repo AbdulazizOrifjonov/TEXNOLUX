@@ -529,8 +529,8 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
         </div>
         {/* Sub-Navigation Strip (Kategoriyalar tasmagichi - o'z joyiga qaytarildi) */}
         <div className="border-t border-slate-100 dark:border-slate-800/80 bg-white dark:bg-black transition-colors duration-200 py-2 sm:py-2.5">
-          <div className="mx-auto max-w-[1820px] px-4 sm:px-6 lg:px-8 xl:px-10">
-            <nav className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto scrollbar-none py-0.5">
+          <div className="mx-auto max-w-[1820px] px-2.5 sm:px-6 lg:px-8 xl:px-10">
+            <nav className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none py-0.5">
             {/* 1. Aksiyalar kuni */}
             {(() => {
               const isActive = currentTag === 'sale';
@@ -538,7 +538,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 <Link
                   ref={isActive ? activeNavRef : null}
                   to="/shop?tag=sale"
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
                       ? 'bg-rose-600 text-white shadow-md ring-2 ring-rose-500/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
@@ -557,7 +557,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 <Link
                   ref={isActive ? activeNavRef : null}
                   to="/shop?category=kir-yuvish-mashinalari"
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
                       ? 'bg-brand-500 text-white shadow-md ring-2 ring-brand-500/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
@@ -576,7 +576,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 <Link
                   ref={isActive ? activeNavRef : null}
                   to="/shop?category=muzlatgichlar"
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
                       ? 'bg-pink-600 text-white shadow-md ring-2 ring-pink-500/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
@@ -595,7 +595,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 <Link
                   ref={isActive ? activeNavRef : null}
                   to="/shop?category=televizorlar"
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
                       ? 'bg-rose-600 text-white shadow-md ring-2 ring-rose-500/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
@@ -614,7 +614,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 <Link
                   ref={isActive ? activeNavRef : null}
                   to="/shop?category=konditsionerlar"
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
                       ? 'bg-fuchsia-600 text-white shadow-md ring-2 ring-fuchsia-500/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
@@ -633,7 +633,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 <Link
                   ref={isActive ? activeNavRef : null}
                   to="/shop?category=oshxona-texnikasi"
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
                       ? 'bg-amber-600 text-white shadow-md ring-2 ring-amber-500/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
@@ -652,7 +652,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 <Link
                   ref={isActive ? activeNavRef : null}
                   to="/shop?category=uy-tozalash"
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
                       ? 'bg-emerald-600 text-white shadow-md ring-2 ring-emerald-500/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
@@ -671,7 +671,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 <Link
                   ref={isActive ? activeNavRef : null}
                   to="/shop?tag=bestseller"
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
                       ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 shadow-md ring-2 ring-slate-950/20 dark:ring-white/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
@@ -690,7 +690,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 <Link
                   ref={isActive ? activeNavRef : null}
                   to="/delivery"
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-2xs hover:scale-105 active:scale-95 ${
                     isActive
                       ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950 shadow-md ring-2 ring-slate-950/20 dark:ring-white/30 font-black'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'

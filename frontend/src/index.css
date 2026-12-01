@@ -303,5 +303,18 @@ img[alt="WYUE"] {
   background: transparent !important;
 }
 
+/* Hide scrollbars cleanly on horizontal nav strips while preserving touch swipe */
+.scrollbar-none,
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar,
+.scrollbar-hide::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
 
 
