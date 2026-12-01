@@ -152,7 +152,11 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside, { passive: true });
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
   }, []);
 
   const handleSearchSubmit = (e) => {
@@ -255,7 +259,8 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
         </div>
 
         {/* 2. Main Header Row - Spacious, Stable & Fixed */}
-        <div className="mx-auto max-w-[1820px] px-3 sm:px-6 lg:px-8 xl:px-10">
+        <div className="relative w-full">
+        <div className="mx-auto max-w-[1820px] px-2.5 sm:px-6 lg:px-8 xl:px-10">
           {/* 1. DESKTOP HEADER ROW (md+) */}
           <div className="hidden md:flex items-center justify-between md:justify-start gap-3 lg:gap-4 h-18 md:h-20">
             {/* Brand Logo & Catalog Button */}
@@ -431,19 +436,22 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
           {/* 2. MOBILE CLEAN 1-ROW NAVBAR (< md) — [LOGO] + [INPUT] + [= BUTTON] */}
           <div className="flex md:hidden items-center gap-2 h-14 w-full">
             {/* Logo (chapda) */}
-            <Link to="/" className="flex items-center shrink-0 pr-1">
+            <Link to="/" className="flex items-center shrink-0">
               <BrandLogo size="sm" />
             </Link>
 
             {/* Input (o'rtada, to'liq qidiruv) */}
-            <div ref={mobileSearchRef} className="flex-1 relative min-w-0">
+            <div ref={mobileSearchRef} className="flex-1 min-w-0">
               <form onSubmit={handleSearchSubmit} className="relative h-10 flex items-center w-full">
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  onFocus={() => {
+                    if (searchQuery.trim().length > 1) setShowSuggestions(true);
+                  }}
                   placeholder={t('header.searchPlaceholder', "Qidiruv...")}
-                  className="w-full h-10 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 pl-3.5 pr-7 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:border-brand-500 dark:focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 transition-all outline-none font-medium box-border shadow-2xs [&::-webkit-search-cancel-button]:hidden"
+                  className="w-full h-10 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 pl-3.5 pr-8 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:border-brand-500 dark:focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 transition-all outline-none font-medium box-border shadow-2xs [&::-webkit-search-cancel-button]:hidden"
                   autoComplete="off"
                 />
                 {searchQuery && (
@@ -457,18 +465,18 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                 )}
               </form>
 
-              {/* Mobile search suggestions */}
+              {/* Mobile search suggestions — wider than input, 10px margin from left & right screen edges */}
               {showSuggestions && (
-                <div className="absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 z-50 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800 max-h-72 overflow-y-auto">
+                <div className="absolute left-[10px] right-[10px] top-[calc(100%-2px)] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 z-[60] overflow-hidden divide-y divide-slate-100 dark:divide-slate-800 max-h-[65vh] overflow-y-auto">
                   {suggestions.length > 0 ? (
                     suggestions.map((p) => (
                       <Link
                         key={p._id}
                         to={`/product/${p.slug}`}
                         onClick={() => setShowSuggestions(false)}
-                        className="flex items-center gap-3 p-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                        className="flex items-center gap-3 p-3 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                       >
-                        <div className="w-16 h-16 shrink-0 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-1 flex items-center justify-center overflow-hidden">
+                        <div className="w-14 h-14 shrink-0 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-1 flex items-center justify-center overflow-hidden">
                           <img
                             src={p.images?.[0] || 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200'}
                             alt={p.title}
@@ -476,14 +484,21 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="text-[12px] font-medium text-slate-900 dark:text-white truncate">{p.title}</div>
-                          <div className="text-[11px] font-extrabold text-slate-950 dark:text-white">{formatPrice(p.price)}</div>
+                          <div className="text-[10px] uppercase font-bold text-brand-500 dark:text-brand-400 tracking-wider truncate">
+                            {p.category}
+                          </div>
+                          <div className="text-[13px] font-semibold text-slate-900 dark:text-white line-clamp-2 leading-snug mt-0.5">
+                            {p.title}
+                          </div>
+                          <div className="text-[12px] font-black text-slate-950 dark:text-white mt-0.5">
+                            {formatPrice(p.price)}
+                          </div>
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-300 dark:text-slate-600 shrink-0" />
                       </Link>
                     ))
                   ) : (
-                    <div className="p-3 text-center text-xs text-slate-400">{t('header.noProducts')}</div>
+                    <div className="p-4 text-center text-xs text-slate-400">{t('header.noProducts')}</div>
                   )}
                 </div>
               )}
@@ -510,6 +525,7 @@ export default function Header({ onToggleCatalog, isCatalogOpen = false }) {
               )}
             </button>
           </div>
+        </div>
         </div>
         {/* Sub-Navigation Strip (Kategoriyalar tasmagichi - o'z joyiga qaytarildi) */}
         <div className="border-t border-slate-100 dark:border-slate-800/80 bg-white dark:bg-black transition-colors duration-200 py-2 sm:py-2.5">
